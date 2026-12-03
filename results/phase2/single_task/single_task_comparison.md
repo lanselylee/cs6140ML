@@ -71,7 +71,7 @@ Each model starts from pretrained `bert-base-multilingual-cased`, same data / sp
 ## Notes
 
 - Reproducibility: the multitask rerun on Kaggle produced a validation log identical to the original mBERT run and byte-identical test predictions at step 40,000, so the reported baseline (joint-selected, step 40,000) is also the duration-matched comparator. Only the switch-matched comparator (step 43,380) is new.
-- Same direction as the teammate's XLM-R controls: switch-only beats multitask on switch F1 (XLM-R +1.19 pp, mBERT +1.27 pp); multitask is slightly better on duration (XLM-R accuracy +0.30 / macro-F1 +0.24 pp; mBERT +0.34 / +0.49 pp).
+- Same direction as the teammate's XLM-R controls: switch-only beats multitask on switch F1 (XLM-R +1.19 pp, mBERT +1.26 pp); multitask is slightly better on duration (XLM-R accuracy +0.30 / macro-F1 +0.24 pp; mBERT +0.34 / +0.49 pp).
 - Switch-only wins on all 12 pairs and has lower σ (9.44 vs 10.55); the largest gain is Philippines-English (+4.61 pp).
 - One seed, no significance test: the duration gain is small (about 130 more correct of 38,972 switches).
 
