@@ -219,6 +219,7 @@ def main():
     best = {r: -1.0 for r in rules}
     step, t0 = 0, time.time()
     acc = {"loss": 0.0, "sw": 0.0, "dur": 0.0, "n": 0}
+    group_targets = 0
 
     def evaluate(epoch):
         nonlocal best
@@ -262,13 +263,17 @@ def main():
                 raise RuntimeError(f"non-finite loss at step {step}")
             scaler.scale(loss / divisor).backward()
             acc["loss"] += loss.item(); acc["sw"] += l_sw.item(); acc["dur"] += l_dur.item(); acc["n"] += 1
+            if args.task != "multi":  # labels of the trained task in this accumulation group
+                group_targets += int(((swl if args.task == "switch" else durl) >= 0).sum())
             if (i + 1) % args.accumulation != 0 and i + 1 != len(micro):
                 continue
             for grp in opt.param_groups:
                 grp["lr"] = args.lr * lr_factor(step, total, warmup)
-            scaler.unscale_(opt)
-            torch.nn.utils.clip_grad_norm_(trainable, 1.0)
-            scaler.step(opt); scaler.update(); opt.zero_grad(set_to_none=True)
+            if args.task == "multi" or group_targets:  # single-task: skip a group with no targets
+                scaler.unscale_(opt)                    # (as the teammate's XLM-R controls do)
+                torch.nn.utils.clip_grad_norm_(trainable, 1.0)
+                scaler.step(opt); scaler.update()
+            opt.zero_grad(set_to_none=True); group_targets = 0
             step += 1
             if step % args.log_every == 0:
                 n = acc["n"]
