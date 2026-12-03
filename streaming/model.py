@@ -54,4 +54,7 @@ def multitask_loss(sw_logits, dur_logits, sw_labels, dur_labels,
                                              ignore_index=IGNORE)
     else:  # batch without any switch: duration loss is 0 but keep the graph connected
         ce_dur = dur_logits.sum() * 0.0
-    return lambda_sw * ce_sw + lambda_dur * ce_dur, ce_sw.detach(), ce_dur.detach()
+    # a weight of 0 (single-task control) drops that term from the loss entirely; it is
+    # still returned (detached) for logging only
+    terms = [lam * ce for lam, ce in ((lambda_sw, ce_sw), (lambda_dur, ce_dur)) if lam != 0]
+    return sum(terms), ce_sw.detach(), ce_dur.detach()

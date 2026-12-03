@@ -1,0 +1,16 @@
+{
+ "id": "lanselylee/cs6140-mbert-single-task",
+ "title": "cs6140-mbert-single-task",
+ "code_file": "train_mbert_single_task.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "lanselylee/cs6140-phase1-v4"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

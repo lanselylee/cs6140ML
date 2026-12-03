@@ -14,13 +14,23 @@ only difference between the two runs is the backbone:
   Validation every 10,000 optimizer steps and at each epoch end; the checkpoint
   with the best mean of (val switch F1, val duration macro-F1) is kept.
 
+Single-task controls (--task switch | duration), matching the teammate's XLM-R
+controls: start again from pretrained weights, same data / hyper-parameters /
+budget; the inactive head is frozen (requires_grad=False), left out of the
+optimizer and of the loss. Selection per task:
+  multi     best.pt (joint score, the reported baseline) + best_switch.pt (val
+            switch F1) + best_duration.pt (val duration macro-F1), the
+            task-matched multitask comparators
+  switch    best_switch.pt   (highest val switch F1)
+  duration  best_duration.pt (highest val duration macro-F1)
+
 Writes to --out:
   train_log.csv      every 25 optimizer steps: mean total / switch / duration loss
                      over the micro-batches since the last row (multitask loss curves)
   val_log.csv        validation metrics + validation losses at every evaluation
   val_pairs.jsonl    per-pair validation switch F1 at every evaluation
-  best.pt            weights with the best selection score
-  meta.json          run config, best step, threshold (0.5)
+  best*.pt           weights with the best score for each selection rule (above)
+  meta.json          run config, selected step per rule, threshold (0.5)
 Model selection uses ONLY the validation split. Test predictions are made
 separately with predict.py, once, at the end.
 """
@@ -39,6 +49,11 @@ from data import load_windows, load_gold, make_collate, length_bucketed_batches
 from model import MODELS, CausalDualHead, multitask_loss
 
 THRESHOLD = 0.5
+# selection rule -> (checkpoint file, val metric); which rules apply depends on --task
+SELECTIONS = {"joint": ("best.pt", "selection_score"),
+              "switch": ("best_switch.pt", "switch_f1"),
+              "duration": ("best_duration.pt", "duration_macro_f1")}
+TASK_SELECTIONS = {"multi": ["joint", "switch", "duration"], "switch": ["switch"], "duration": ["duration"]}
 
 
 def get_device():
@@ -135,6 +150,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data_root", required=True)
     ap.add_argument("--model", choices=list(MODELS), required=True)
+    ap.add_argument("--task", choices=list(TASK_SELECTIONS), default="multi",
+                    help="multi = dual-head baseline; switch / duration = single-task control")
     ap.add_argument("--out", required=True)
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--batch_size", type=int, default=4, help="micro-batch (windows)")
@@ -166,7 +183,16 @@ def main():
 
     pad_id = AutoConfig.from_pretrained(name).pad_token_id
     model = CausalDualHead(name).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
+    lam_sw, lam_dur = args.lambda_sw, args.lambda_dur
+    if args.task != "multi":  # single-task control: freeze the other head, drop it from loss + optimizer
+        frozen = model.duration_head if args.task == "switch" else model.switch_head
+        for prm in frozen.parameters():
+            prm.requires_grad_(False)
+        lam_sw, lam_dur = (1.0, 0.0) if args.task == "switch" else (0.0, 1.0)
+    trainable = [prm for prm in model.parameters() if prm.requires_grad]
+    print(f"task={args.task} lambda_sw={lam_sw} lambda_dur={lam_dur} "
+          f"trainable params={sum(prm.numel() for prm in trainable):,}", flush=True)
+    opt = torch.optim.AdamW(trainable, lr=args.lr, weight_decay=0.01)
     scaler = torch.amp.GradScaler("cuda", init_scale=128.0, enabled=amp)
 
     micro_per_epoch = math.ceil(len(train_rows) / args.batch_size)
@@ -178,15 +204,20 @@ def main():
     print(f"optimizer steps: {steps_per_epoch}/epoch, {total} total, warm-up {warmup}", flush=True)
 
     collate = make_collate(train_rows, pad_id)
+    rules = TASK_SELECTIONS[args.task]
     meta = dict(vars(args), model_name=name, pad_id=pad_id, device=str(device), threshold=THRESHOLD,
+                trained_tasks=["switch", "duration"] if args.task == "multi" else [args.task],
                 selection="mean of validation switch F1 (p>=0.5) and duration macro-F1",
+                selection_rules={r: dict(checkpoint=SELECTIONS[r][0], val_metric=SELECTIONS[r][1]) for r in rules},
+                selected={},
                 steps_per_epoch=steps_per_epoch, total_steps=total)
     tlog = open(out / "train_log.csv", "w", newline="")
     tw = csv.writer(tlog); tw.writerow(["step", "epoch", "loss", "loss_switch", "loss_duration", "lr", "elapsed_s"])
     vlog_path, plog_path = out / "val_log.csv", out / "val_pairs.jsonl"
     for p in (vlog_path, plog_path):
         p.unlink(missing_ok=True)
-    best, step, t0 = -1.0, 0, time.time()
+    best = {r: -1.0 for r in rules}
+    step, t0 = 0, time.time()
     acc = {"loss": 0.0, "sw": 0.0, "dur": 0.0, "n": 0}
 
     def evaluate(epoch):
@@ -200,11 +231,15 @@ def main():
             w = csv.DictWriter(f, fieldnames=list(m)); new and w.writeheader(); w.writerow(m)
         with open(plog_path, "a") as f:
             f.write(json.dumps(dict(epoch=epoch, step=step, f1_by_pair=by_pair)) + "\n")
-        if m["selection_score"] > best:
-            best = m["selection_score"]
-            torch.save(model.state_dict(), out / "best.pt")
-            meta.update(best_epoch=epoch, best_step=step, best_val=m)
-            json.dump(meta, open(out / "meta.json", "w"), indent=2)
+        for r in rules:
+            ckpt, key = SELECTIONS[r]
+            if m[key] > best[r]:
+                best[r] = m[key]
+                torch.save(model.state_dict(), out / ckpt)
+                meta["selected"][r] = dict(checkpoint=ckpt, epoch=epoch, step=step, val=m)
+                if r == rules[0]:
+                    meta.update(best_epoch=epoch, best_step=step, best_val=m)
+        json.dump(meta, open(out / "meta.json", "w"), indent=2)
         model.train()
 
     done = False
@@ -222,8 +257,7 @@ def main():
             divisor = min(args.accumulation, len(micro) - group_start)
             with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=amp):
                 sw_logits, dur_logits = model(ids, mask)
-            loss, l_sw, l_dur = multitask_loss(sw_logits, dur_logits, swl, durl,
-                                               args.lambda_sw, args.lambda_dur)
+            loss, l_sw, l_dur = multitask_loss(sw_logits, dur_logits, swl, durl, lam_sw, lam_dur)
             if not torch.isfinite(loss):
                 raise RuntimeError(f"non-finite loss at step {step}")
             scaler.scale(loss / divisor).backward()
@@ -233,7 +267,7 @@ def main():
             for grp in opt.param_groups:
                 grp["lr"] = args.lr * lr_factor(step, total, warmup)
             scaler.unscale_(opt)
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            torch.nn.utils.clip_grad_norm_(trainable, 1.0)
             scaler.step(opt); scaler.update(); opt.zero_grad(set_to_none=True)
             step += 1
             if step % args.log_every == 0:
@@ -256,7 +290,9 @@ def main():
         if done:
             break
     tlog.close()
-    print(f"done. best selection score {best:.4f} at epoch {meta.get('best_epoch')} step {meta.get('best_step')}")
+    for r, sel in meta["selected"].items():
+        print(f"done. rule {r}: {sel['checkpoint']} at epoch {sel['epoch']} step {sel['step']} "
+              f"({SELECTIONS[r][1]}={best[r]:.4f})")
 
 
 if __name__ == "__main__":
