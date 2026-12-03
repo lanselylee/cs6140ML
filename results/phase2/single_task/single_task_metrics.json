@@ -1,0 +1,622 @@
+{
+  "switch-only": {
+    "run": "runs_kaggle/single_task/runs/mbert_switch",
+    "selection_rule": "switch",
+    "selected_step": 40000,
+    "val_switch_f1": 0.7462583340249537,
+    "val_duration_macro_f1": null,
+    "val_duration_acc": null,
+    "switch": {
+      "switch_f1": 0.745260712656075,
+      "precision": 0.8080901976071246,
+      "recall": 0.6914964589962024,
+      "accuracy": 0.961720589182529,
+      "tp": 26949,
+      "false_positives": 6400,
+      "false_negatives": 12023,
+      "pair_mean_f1": 0.7476756458070541,
+      "sigma_universality": 0.09441592562612576,
+      "f1_by_pair": {
+        "Arabic-English": 0.7589707684228951,
+        "Chinese-English": 0.739311084305053,
+        "French-English": 0.8329039381670961,
+        "German-English": 0.8000971581248482,
+        "Hindi-English": 0.7264558493174357,
+        "Italian-English": 0.8117302052785924,
+        "Japanese-English": 0.8078185190469397,
+        "Korean-English": 0.8525258011950028,
+        "Malay-English": 0.6675035305193786,
+        "Philippines-English": 0.491778085139081,
+        "Russian-English": 0.68853591160221,
+        "Spanish-English": 0.7944768985661179
+      }
+    },
+    "duration": "N/A"
+  },
+  "multitask (switch-selected)": {
+    "run": "runs_kaggle/single_task/runs/mbert_multi",
+    "selection_rule": "switch",
+    "selected_step": 43380,
+    "val_switch_f1": 0.7352145233128489,
+    "val_duration_macro_f1": 0.6169653790495647,
+    "val_duration_acc": 0.6586325753678361,
+    "switch": {
+      "switch_f1": 0.7326397699399475,
+      "precision": 0.8129262341237565,
+      "recall": 0.6667864107564405,
+      "accuracy": 0.9605923407933477,
+      "tp": 25986,
+      "false_positives": 5980,
+      "false_negatives": 12986,
+      "pair_mean_f1": 0.7334097943926868,
+      "sigma_universality": 0.10547996031014759,
+      "f1_by_pair": {
+        "Arabic-English": 0.7492007104795737,
+        "Chinese-English": 0.7261077027948194,
+        "French-English": 0.8288354898336414,
+        "German-English": 0.7841516771998055,
+        "Hindi-English": 0.7029050080199608,
+        "Italian-English": 0.8019762845849803,
+        "Japanese-English": 0.8013360441475458,
+        "Korean-English": 0.8516759397475913,
+        "Malay-English": 0.6486486486486487,
+        "Philippines-English": 0.4456380208333333,
+        "Russian-English": 0.6698942083557469,
+        "Spanish-English": 0.790547798066595
+      }
+    },
+    "duration": {
+      "duration_accuracy": 0.6596787437134353,
+      "duration_macro_f1": 0.6181106479822721,
+      "n_switches": 38972,
+      "f1_by_class": {
+        "1-2": 0.7198254487751661,
+        "3-6": 0.39876275904732444,
+        "7+": 0.7357437361243261
+      },
+      "confusion": [
+        [
+          10887,
+          1847,
+          1568
+        ],
+        [
+          3084,
+          3223,
+          2982
+        ],
+        [
+          1976,
+          1806,
+          11599
+        ]
+      ],
+      "by_pair": {
+        "Arabic-English": {
+          "n": 3095,
+          "accuracy": 0.6213247172859451,
+          "macro_f1": 0.5930113420139649
+        },
+        "Chinese-English": {
+          "n": 4057,
+          "accuracy": 0.6657628789746117,
+          "macro_f1": 0.5999823007004226
+        },
+        "French-English": {
+          "n": 2748,
+          "accuracy": 0.6630276564774381,
+          "macro_f1": 0.6101468551464843
+        },
+        "German-English": {
+          "n": 1995,
+          "accuracy": 0.6827067669172933,
+          "macro_f1": 0.6253383204352928
+        },
+        "Hindi-English": {
+          "n": 3061,
+          "accuracy": 0.6850702384841555,
+          "macro_f1": 0.5955171417691504
+        },
+        "Italian-English": {
+          "n": 2635,
+          "accuracy": 0.6550284629981025,
+          "macro_f1": 0.603672684231515
+        },
+        "Japanese-English": {
+          "n": 3748,
+          "accuracy": 0.7814834578441836,
+          "macro_f1": 0.6420360728350046
+        },
+        "Korean-English": {
+          "n": 3825,
+          "accuracy": 0.7150326797385621,
+          "macro_f1": 0.672043570658241
+        },
+        "Malay-English": {
+          "n": 3539,
+          "accuracy": 0.615710652726759,
+          "macro_f1": 0.5986051880349813
+        },
+        "Philippines-English": {
+          "n": 4226,
+          "accuracy": 0.5390440132513015,
+          "macro_f1": 0.5324642167915599
+        },
+        "Russian-English": {
+          "n": 3133,
+          "accuracy": 0.6437918927545484,
+          "macro_f1": 0.6206116728742835
+        },
+        "Spanish-English": {
+          "n": 2910,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.6285655653984821
+        }
+      }
+    }
+  },
+  "duration-only": {
+    "run": "runs_kaggle/single_task/runs/mbert_duration",
+    "selection_rule": "duration",
+    "selected_step": 40000,
+    "val_switch_f1": null,
+    "val_duration_macro_f1": 0.6169241903322907,
+    "val_duration_acc": 0.6570377610865316,
+    "switch": "N/A",
+    "duration": {
+      "duration_accuracy": 0.6559324643333675,
+      "duration_macro_f1": 0.6161510532665954,
+      "n_switches": 38972,
+      "f1_by_class": {
+        "1-2": 0.7126154254965787,
+        "3-6": 0.4009255876263549,
+        "7+": 0.7349121466768526
+      },
+      "confusion": [
+        [
+          10727,
+          2019,
+          1556
+        ],
+        [
+          3062,
+          3292,
+          2935
+        ],
+        [
+          2015,
+          1822,
+          11544
+        ]
+      ],
+      "by_pair": {
+        "Arabic-English": {
+          "n": 3095,
+          "accuracy": 0.6193861066235864,
+          "macro_f1": 0.5938023376506175
+        },
+        "Chinese-English": {
+          "n": 4057,
+          "accuracy": 0.6662558540793689,
+          "macro_f1": 0.6063079410936512
+        },
+        "French-English": {
+          "n": 2748,
+          "accuracy": 0.6622998544395924,
+          "macro_f1": 0.6117276107609484
+        },
+        "German-English": {
+          "n": 1995,
+          "accuracy": 0.6771929824561403,
+          "macro_f1": 0.619138876199839
+        },
+        "Hindi-English": {
+          "n": 3061,
+          "accuracy": 0.683110094740281,
+          "macro_f1": 0.5977896368023096
+        },
+        "Italian-English": {
+          "n": 2635,
+          "accuracy": 0.6489563567362429,
+          "macro_f1": 0.5986639816270526
+        },
+        "Japanese-English": {
+          "n": 3748,
+          "accuracy": 0.7812166488794023,
+          "macro_f1": 0.6309842839727998
+        },
+        "Korean-English": {
+          "n": 3825,
+          "accuracy": 0.7079738562091503,
+          "macro_f1": 0.6630883379824996
+        },
+        "Malay-English": {
+          "n": 3539,
+          "accuracy": 0.6044080248657813,
+          "macro_f1": 0.5909561861690934
+        },
+        "Philippines-English": {
+          "n": 4226,
+          "accuracy": 0.5352579271178419,
+          "macro_f1": 0.5301530120996666
+        },
+        "Russian-English": {
+          "n": 3133,
+          "accuracy": 0.6383657835939993,
+          "macro_f1": 0.6168432527511735
+        },
+        "Spanish-English": {
+          "n": 2910,
+          "accuracy": 0.6646048109965635,
+          "macro_f1": 0.6268566453333086
+        }
+      }
+    }
+  },
+  "multitask (duration-selected)": {
+    "run": "runs_kaggle/single_task/runs/mbert_multi",
+    "selection_rule": "duration",
+    "selected_step": 40000,
+    "val_switch_f1": 0.7347813822284909,
+    "val_duration_macro_f1": 0.6200590330497726,
+    "val_duration_acc": 0.6581695647700381,
+    "switch": {
+      "switch_f1": 0.7324507606197747,
+      "precision": 0.8128422567825515,
+      "recall": 0.6665298162783537,
+      "accuracy": 0.9605694849327934,
+      "tp": 25976,
+      "false_positives": 5981,
+      "false_negatives": 12996,
+      "pair_mean_f1": 0.7331322490031672,
+      "sigma_universality": 0.10622535081594821,
+      "f1_by_pair": {
+        "Arabic-English": 0.7512834129934501,
+        "Chinese-English": 0.724435318275154,
+        "French-English": 0.828735419366784,
+        "German-English": 0.7841603519921779,
+        "Hindi-English": 0.7021541748264198,
+        "Italian-English": 0.8027722772277228,
+        "Japanese-English": 0.8030018761726079,
+        "Korean-English": 0.850568489442339,
+        "Malay-English": 0.6489003050248836,
+        "Philippines-English": 0.4424807723776796,
+        "Russian-English": 0.6696492483894059,
+        "Spanish-English": 0.7894453419493808
+      }
+    },
+    "duration": {
+      "duration_accuracy": 0.6593708303397311,
+      "duration_macro_f1": 0.6210917083709212,
+      "n_switches": 38972,
+      "f1_by_class": {
+        "1-2": 0.7188921728157275,
+        "3-6": 0.40906904017320184,
+        "7+": 0.7353139121238342
+      },
+      "confusion": [
+        [
+          10824,
+          1986,
+          1492
+        ],
+        [
+          3030,
+          3401,
+          2858
+        ],
+        [
+          1957,
+          1952,
+          11472
+        ]
+      ],
+      "by_pair": {
+        "Arabic-English": {
+          "n": 3095,
+          "accuracy": 0.6193861066235864,
+          "macro_f1": 0.5935360069706351
+        },
+        "Chinese-English": {
+          "n": 4057,
+          "accuracy": 0.6623120532413113,
+          "macro_f1": 0.6030613919572447
+        },
+        "French-English": {
+          "n": 2748,
+          "accuracy": 0.663391557496361,
+          "macro_f1": 0.6139212352668144
+        },
+        "German-English": {
+          "n": 1995,
+          "accuracy": 0.6776942355889725,
+          "macro_f1": 0.6232866859415319
+        },
+        "Hindi-English": {
+          "n": 3061,
+          "accuracy": 0.6886638353479255,
+          "macro_f1": 0.5998462669242833
+        },
+        "Italian-English": {
+          "n": 2635,
+          "accuracy": 0.6565464895635673,
+          "macro_f1": 0.6090067541334169
+        },
+        "Japanese-English": {
+          "n": 3748,
+          "accuracy": 0.7817502668089648,
+          "macro_f1": 0.6441470595130607
+        },
+        "Korean-English": {
+          "n": 3825,
+          "accuracy": 0.712156862745098,
+          "macro_f1": 0.6696921627721757
+        },
+        "Malay-English": {
+          "n": 3539,
+          "accuracy": 0.6165583498163323,
+          "macro_f1": 0.6034021754383518
+        },
+        "Philippines-English": {
+          "n": 4226,
+          "accuracy": 0.5421202082347374,
+          "macro_f1": 0.5379605363161052
+        },
+        "Russian-English": {
+          "n": 3133,
+          "accuracy": 0.6441110756463454,
+          "macro_f1": 0.6242152229099545
+        },
+        "Spanish-English": {
+          "n": 2910,
+          "accuracy": 0.6649484536082474,
+          "macro_f1": 0.6276107897739861
+        }
+      }
+    }
+  },
+  "multitask rerun (joint-selected)": {
+    "run": "runs_kaggle/single_task/runs/mbert_multi",
+    "selection_rule": "joint",
+    "selected_step": 40000,
+    "val_switch_f1": 0.7347813822284909,
+    "val_duration_macro_f1": 0.6200590330497726,
+    "val_duration_acc": 0.6581695647700381,
+    "switch": {
+      "switch_f1": 0.7324507606197747,
+      "precision": 0.8128422567825515,
+      "recall": 0.6665298162783537,
+      "accuracy": 0.9605694849327934,
+      "tp": 25976,
+      "false_positives": 5981,
+      "false_negatives": 12996,
+      "pair_mean_f1": 0.7331322490031672,
+      "sigma_universality": 0.10622535081594821,
+      "f1_by_pair": {
+        "Arabic-English": 0.7512834129934501,
+        "Chinese-English": 0.724435318275154,
+        "French-English": 0.828735419366784,
+        "German-English": 0.7841603519921779,
+        "Hindi-English": 0.7021541748264198,
+        "Italian-English": 0.8027722772277228,
+        "Japanese-English": 0.8030018761726079,
+        "Korean-English": 0.850568489442339,
+        "Malay-English": 0.6489003050248836,
+        "Philippines-English": 0.4424807723776796,
+        "Russian-English": 0.6696492483894059,
+        "Spanish-English": 0.7894453419493808
+      }
+    },
+    "duration": {
+      "duration_accuracy": 0.6593708303397311,
+      "duration_macro_f1": 0.6210917083709212,
+      "n_switches": 38972,
+      "f1_by_class": {
+        "1-2": 0.7188921728157275,
+        "3-6": 0.40906904017320184,
+        "7+": 0.7353139121238342
+      },
+      "confusion": [
+        [
+          10824,
+          1986,
+          1492
+        ],
+        [
+          3030,
+          3401,
+          2858
+        ],
+        [
+          1957,
+          1952,
+          11472
+        ]
+      ],
+      "by_pair": {
+        "Arabic-English": {
+          "n": 3095,
+          "accuracy": 0.6193861066235864,
+          "macro_f1": 0.5935360069706351
+        },
+        "Chinese-English": {
+          "n": 4057,
+          "accuracy": 0.6623120532413113,
+          "macro_f1": 0.6030613919572447
+        },
+        "French-English": {
+          "n": 2748,
+          "accuracy": 0.663391557496361,
+          "macro_f1": 0.6139212352668144
+        },
+        "German-English": {
+          "n": 1995,
+          "accuracy": 0.6776942355889725,
+          "macro_f1": 0.6232866859415319
+        },
+        "Hindi-English": {
+          "n": 3061,
+          "accuracy": 0.6886638353479255,
+          "macro_f1": 0.5998462669242833
+        },
+        "Italian-English": {
+          "n": 2635,
+          "accuracy": 0.6565464895635673,
+          "macro_f1": 0.6090067541334169
+        },
+        "Japanese-English": {
+          "n": 3748,
+          "accuracy": 0.7817502668089648,
+          "macro_f1": 0.6441470595130607
+        },
+        "Korean-English": {
+          "n": 3825,
+          "accuracy": 0.712156862745098,
+          "macro_f1": 0.6696921627721757
+        },
+        "Malay-English": {
+          "n": 3539,
+          "accuracy": 0.6165583498163323,
+          "macro_f1": 0.6034021754383518
+        },
+        "Philippines-English": {
+          "n": 4226,
+          "accuracy": 0.5421202082347374,
+          "macro_f1": 0.5379605363161052
+        },
+        "Russian-English": {
+          "n": 3133,
+          "accuracy": 0.6441110756463454,
+          "macro_f1": 0.6242152229099545
+        },
+        "Spanish-English": {
+          "n": 2910,
+          "accuracy": 0.6649484536082474,
+          "macro_f1": 0.6276107897739861
+        }
+      }
+    }
+  },
+  "multitask reported baseline (joint-selected)": {
+    "run": "results/phase2/mbert",
+    "selection_rule": "joint",
+    "selected_step": 40000,
+    "val_switch_f1": 0.7347813822284909,
+    "val_duration_macro_f1": 0.6200590330497726,
+    "val_duration_acc": 0.6581695647700381,
+    "switch": {
+      "switch_f1": 0.7324507606197747,
+      "precision": 0.8128422567825515,
+      "recall": 0.6665298162783537,
+      "accuracy": 0.9605694849327934,
+      "tp": 25976,
+      "false_positives": 5981,
+      "false_negatives": 12996,
+      "pair_mean_f1": 0.7331322490031672,
+      "sigma_universality": 0.10622535081594821,
+      "f1_by_pair": {
+        "Arabic-English": 0.7512834129934501,
+        "Chinese-English": 0.724435318275154,
+        "French-English": 0.828735419366784,
+        "German-English": 0.7841603519921779,
+        "Hindi-English": 0.7021541748264198,
+        "Italian-English": 0.8027722772277228,
+        "Japanese-English": 0.8030018761726079,
+        "Korean-English": 0.850568489442339,
+        "Malay-English": 0.6489003050248836,
+        "Philippines-English": 0.4424807723776796,
+        "Russian-English": 0.6696492483894059,
+        "Spanish-English": 0.7894453419493808
+      }
+    },
+    "duration": {
+      "duration_accuracy": 0.6593708303397311,
+      "duration_macro_f1": 0.6210917083709212,
+      "n_switches": 38972,
+      "f1_by_class": {
+        "1-2": 0.7188921728157275,
+        "3-6": 0.40906904017320184,
+        "7+": 0.7353139121238342
+      },
+      "confusion": [
+        [
+          10824,
+          1986,
+          1492
+        ],
+        [
+          3030,
+          3401,
+          2858
+        ],
+        [
+          1957,
+          1952,
+          11472
+        ]
+      ],
+      "by_pair": {
+        "Arabic-English": {
+          "n": 3095,
+          "accuracy": 0.6193861066235864,
+          "macro_f1": 0.5935360069706351
+        },
+        "Chinese-English": {
+          "n": 4057,
+          "accuracy": 0.6623120532413113,
+          "macro_f1": 0.6030613919572447
+        },
+        "French-English": {
+          "n": 2748,
+          "accuracy": 0.663391557496361,
+          "macro_f1": 0.6139212352668144
+        },
+        "German-English": {
+          "n": 1995,
+          "accuracy": 0.6776942355889725,
+          "macro_f1": 0.6232866859415319
+        },
+        "Hindi-English": {
+          "n": 3061,
+          "accuracy": 0.6886638353479255,
+          "macro_f1": 0.5998462669242833
+        },
+        "Italian-English": {
+          "n": 2635,
+          "accuracy": 0.6565464895635673,
+          "macro_f1": 0.6090067541334169
+        },
+        "Japanese-English": {
+          "n": 3748,
+          "accuracy": 0.7817502668089648,
+          "macro_f1": 0.6441470595130607
+        },
+        "Korean-English": {
+          "n": 3825,
+          "accuracy": 0.712156862745098,
+          "macro_f1": 0.6696921627721757
+        },
+        "Malay-English": {
+          "n": 3539,
+          "accuracy": 0.6165583498163323,
+          "macro_f1": 0.6034021754383518
+        },
+        "Philippines-English": {
+          "n": 4226,
+          "accuracy": 0.5421202082347374,
+          "macro_f1": 0.5379605363161052
+        },
+        "Russian-English": {
+          "n": 3133,
+          "accuracy": 0.6441110756463454,
+          "macro_f1": 0.6242152229099545
+        },
+        "Spanish-English": {
+          "n": 2910,
+          "accuracy": 0.6649484536082474,
+          "macro_f1": 0.6276107897739861
+        }
+      }
+    }
+  }
+}

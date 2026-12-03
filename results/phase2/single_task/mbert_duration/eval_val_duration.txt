@@ -1,0 +1,46 @@
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2438.10it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: google-bert/bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+checkpoint best_duration.pt (rule duration, step 40000)
+wrote 478427 word rows -> /kaggle/working/runs/mbert_duration/preds_val_duration.csv (threshold 0.5)
+========================================================
+Model: google-bert/bert-base-multilingual-cased
+========================================================
+A. Performance metrics
+  1. Anticipatory F1          0.187
+  2. Duration Accuracy        0.657
+  3. Macro-Average Accuracy   0.552
+       Extra-sentential / Tag switching0.566
+       Intersentential         0.538
+       Intrasentential         0.552
+B. Variance analysis
+  1. Pair-specific F1
+       Arabic-English          0.209
+       Chinese-English         0.190
+       French-English          0.141
+       German-English          0.172
+       Hindi-English           0.282
+       Italian-English         0.139
+       Japanese-English        0.228
+       Korean-English          0.319
+       Malay-English           0.180
+       Philippines-English     0.176
+       Russian-English         0.201
+       Spanish-English         0.144
+  2. sigma_universality       0.053
+
+2-type macro accuracy (inter+intra only): 0.5449
+switch head untrained: switch metrics set to N/A

@@ -1,0 +1,115 @@
+device=cuda amp=True model=google-bert/bert-base-multilingual-cased
+train windows=231347 val windows=28773
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 3018.01it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: google-bert/bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+task=switch lambda_sw=1.0 lambda_dur=0.0 trainable params=177,264,386
+optimizer steps: 14460/epoch, 43380 total, warm-up 1301
+ep1 step 500/43380 loss 0.1637 (sw 0.1637 dur 1.1688) 121s, ETA 173 min
+ep1 step 1000/43380 loss 0.1122 (sw 0.1122 dur 1.1248) 239s, ETA 169 min
+ep1 step 1500/43380 loss 0.1481 (sw 0.1481 dur 1.1269) 355s, ETA 165 min
+ep1 step 2000/43380 loss 0.1393 (sw 0.1393 dur 1.1143) 472s, ETA 163 min
+ep1 step 2500/43380 loss 0.1334 (sw 0.1334 dur 1.1114) 589s, ETA 160 min
+ep1 step 3000/43380 loss 0.1196 (sw 0.1196 dur 1.0892) 706s, ETA 158 min
+ep1 step 3500/43380 loss 0.1353 (sw 0.1353 dur 1.0790) 822s, ETA 156 min
+ep1 step 4000/43380 loss 0.1189 (sw 0.1189 dur 1.0680) 939s, ETA 154 min
+ep1 step 4500/43380 loss 0.1202 (sw 0.1202 dur 1.0715) 1055s, ETA 152 min
+ep1 step 5000/43380 loss 0.1263 (sw 0.1263 dur 1.1068) 1171s, ETA 150 min
+ep1 step 5500/43380 loss 0.1235 (sw 0.1235 dur 1.0647) 1288s, ETA 148 min
+ep1 step 6000/43380 loss 0.1096 (sw 0.1096 dur 1.0569) 1405s, ETA 146 min
+ep1 step 6500/43380 loss 0.1119 (sw 0.1119 dur 1.0769) 1522s, ETA 144 min
+ep1 step 7000/43380 loss 0.1366 (sw 0.1366 dur 1.0804) 1639s, ETA 142 min
+ep1 step 7500/43380 loss 0.1076 (sw 0.1076 dur 1.0737) 1756s, ETA 140 min
+ep1 step 8000/43380 loss 0.1242 (sw 0.1242 dur 1.0850) 1878s, ETA 138 min
+ep1 step 8500/43380 loss 0.1304 (sw 0.1304 dur 1.0860) 1999s, ETA 137 min
+ep1 step 9000/43380 loss 0.1109 (sw 0.1109 dur 1.0869) 2125s, ETA 135 min
+ep1 step 9500/43380 loss 0.1036 (sw 0.1036 dur 1.0924) 2248s, ETA 134 min
+ep1 step 10000/43380 loss 0.1109 (sw 0.1109 dur 1.0804) 2367s, ETA 132 min
+VAL {"epoch": 1, "step": 10000, "switch_f1": 0.735485869580523, "duration_acc": 0.4143173165963577, "duration_macro_f1": 0.33585569285060196, "selection_score": 0.5356707812155624, "pair_mean_f1": 0.738388457273598, "pair_std_f1": 0.09960736941247542, "val_loss_switch": 0.11613978819374114, "val_loss_duration": 1.0863078521938896, "n_positions": 478427, "switch_rate": 0.08125795575918583}
+ep1 step 10500/43380 loss 0.1105 (sw 0.1105 dur 1.0880) 2500s, ETA 130 min
+ep1 step 11000/43380 loss 0.1244 (sw 0.1244 dur 1.0794) 2622s, ETA 129 min
+ep1 step 11500/43380 loss 0.1169 (sw 0.1169 dur 1.0651) 2750s, ETA 127 min
+ep1 step 12000/43380 loss 0.1240 (sw 0.1240 dur 1.0644) 2877s, ETA 125 min
+ep1 step 12500/43380 loss 0.1162 (sw 0.1162 dur 1.0624) 3003s, ETA 124 min
+ep1 step 13000/43380 loss 0.1130 (sw 0.1130 dur 1.0508) 3128s, ETA 122 min
+ep1 step 13500/43380 loss 0.1055 (sw 0.1055 dur 1.0858) 3253s, ETA 120 min
+ep1 step 14000/43380 loss 0.1176 (sw 0.1176 dur 1.0980) 3377s, ETA 118 min
+VAL {"epoch": 1, "step": 14460, "switch_f1": 0.7375989728225979, "duration_acc": 0.4220341598929931, "duration_macro_f1": 0.34981483353575277, "selection_score": 0.5437069031791754, "pair_mean_f1": 0.7393147201916309, "pair_std_f1": 0.1029177918830134, "val_loss_switch": 0.11347906712203971, "val_loss_duration": 1.0799436884194271, "n_positions": 478427, "switch_rate": 0.08125795575918583}
+ep2 step 14500/43380 loss 0.1043 (sw 0.1043 dur 1.0794) 3515s, ETA 117 min
+ep2 step 15000/43380 loss 0.1085 (sw 0.1085 dur 1.0804) 3638s, ETA 115 min
+ep2 step 15500/43380 loss 0.1048 (sw 0.1048 dur 1.0622) 3761s, ETA 113 min
+ep2 step 16000/43380 loss 0.1120 (sw 0.1120 dur 1.0794) 3885s, ETA 111 min
+ep2 step 16500/43380 loss 0.1122 (sw 0.1122 dur 1.0648) 4009s, ETA 109 min
+ep2 step 17000/43380 loss 0.0967 (sw 0.0967 dur 1.0521) 4133s, ETA 107 min
+ep2 step 17500/43380 loss 0.1044 (sw 0.1044 dur 1.0667) 4257s, ETA 105 min
+ep2 step 18000/43380 loss 0.0997 (sw 0.0997 dur 1.0671) 4379s, ETA 103 min
+ep2 step 18500/43380 loss 0.1072 (sw 0.1072 dur 1.0746) 4502s, ETA 101 min
+ep2 step 19000/43380 loss 0.1126 (sw 0.1126 dur 1.0646) 4625s, ETA 99 min
+ep2 step 19500/43380 loss 0.1190 (sw 0.1190 dur 1.0525) 4749s, ETA 97 min
+ep2 step 20000/43380 loss 0.1045 (sw 0.1045 dur 1.0711) 4872s, ETA 95 min
+VAL {"epoch": 2, "step": 20000, "switch_f1": 0.7381847398777583, "duration_acc": 0.4057773433480811, "duration_macro_f1": 0.32149642862877453, "selection_score": 0.5298405842532664, "pair_mean_f1": 0.7390644948230713, "pair_std_f1": 0.10530484820283842, "val_loss_switch": 0.11346039097492705, "val_loss_duration": 1.073720624483911, "n_positions": 478427, "switch_rate": 0.08125795575918583}
+ep2 step 20500/43380 loss 0.1053 (sw 0.1053 dur 1.0646) 5010s, ETA 93 min
+ep2 step 21000/43380 loss 0.1023 (sw 0.1023 dur 1.0708) 5133s, ETA 91 min
+ep2 step 21500/43380 loss 0.0956 (sw 0.0956 dur 1.0605) 5257s, ETA 89 min
+ep2 step 22000/43380 loss 0.1111 (sw 0.1111 dur 1.0661) 5381s, ETA 87 min
+ep2 step 22500/43380 loss 0.1112 (sw 0.1112 dur 1.0676) 5504s, ETA 85 min
+ep2 step 23000/43380 loss 0.1185 (sw 0.1185 dur 1.0588) 5627s, ETA 83 min
+ep2 step 23500/43380 loss 0.1039 (sw 0.1039 dur 1.0557) 5750s, ETA 81 min
+ep2 step 24000/43380 loss 0.1025 (sw 0.1025 dur 1.0629) 5872s, ETA 79 min
+ep2 step 24500/43380 loss 0.1197 (sw 0.1197 dur 1.0709) 5994s, ETA 77 min
+ep2 step 25000/43380 loss 0.1077 (sw 0.1077 dur 1.0514) 6117s, ETA 75 min
+ep2 step 25500/43380 loss 0.1063 (sw 0.1063 dur 1.0712) 6241s, ETA 73 min
+ep2 step 26000/43380 loss 0.1035 (sw 0.1035 dur 1.0573) 6364s, ETA 71 min
+ep2 step 26500/43380 loss 0.1071 (sw 0.1071 dur 1.0535) 6487s, ETA 69 min
+ep2 step 27000/43380 loss 0.1015 (sw 0.1015 dur 1.0633) 6610s, ETA 67 min
+ep2 step 27500/43380 loss 0.1140 (sw 0.1140 dur 1.0583) 6734s, ETA 65 min
+ep2 step 28000/43380 loss 0.1118 (sw 0.1118 dur 1.0605) 6858s, ETA 63 min
+ep2 step 28500/43380 loss 0.1076 (sw 0.1076 dur 1.0524) 6982s, ETA 61 min
+VAL {"epoch": 2, "step": 28920, "switch_f1": 0.7448362194867515, "duration_acc": 0.4052628871283054, "duration_macro_f1": 0.302413480351237, "selection_score": 0.5236248499189943, "pair_mean_f1": 0.746854845712298, "pair_std_f1": 0.09984856482246003, "val_loss_switch": 0.1116418329737266, "val_loss_duration": 1.0740333303574587, "n_positions": 478427, "switch_rate": 0.08125795575918583}
+ep3 step 29000/43380 loss 0.0997 (sw 0.0997 dur 1.0736) 7120s, ETA 59 min
+ep3 step 29500/43380 loss 0.1022 (sw 0.1022 dur 1.0816) 7243s, ETA 57 min
+ep3 step 30000/43380 loss 0.1026 (sw 0.1026 dur 1.0924) 7368s, ETA 55 min
+VAL {"epoch": 3, "step": 30000, "switch_f1": 0.7442998336432136, "duration_acc": 0.4052371643173166, "duration_macro_f1": 0.3104433359866809, "selection_score": 0.5273715848149473, "pair_mean_f1": 0.7470098777561649, "pair_std_f1": 0.0967224808064873, "val_loss_switch": 0.11262678207163584, "val_loss_duration": 1.077310877114194, "n_positions": 478427, "switch_rate": 0.08125795575918583}
+ep3 step 30500/43380 loss 0.0929 (sw 0.0929 dur 1.0605) 7503s, ETA 53 min
+ep3 step 31000/43380 loss 0.0995 (sw 0.0995 dur 1.0602) 7627s, ETA 51 min
+ep3 step 31500/43380 loss 0.0834 (sw 0.0834 dur 1.0494) 7751s, ETA 49 min
+ep3 step 32000/43380 loss 0.0897 (sw 0.0897 dur 1.0559) 7873s, ETA 47 min
+ep3 step 32500/43380 loss 0.1050 (sw 0.1050 dur 1.0681) 7997s, ETA 45 min
+ep3 step 33000/43380 loss 0.1057 (sw 0.1057 dur 1.0679) 8120s, ETA 43 min
+ep3 step 33500/43380 loss 0.0971 (sw 0.0971 dur 1.0586) 8243s, ETA 41 min
+ep3 step 34000/43380 loss 0.1020 (sw 0.1020 dur 1.0718) 8366s, ETA 38 min
+ep3 step 34500/43380 loss 0.1094 (sw 0.1094 dur 1.0742) 8490s, ETA 36 min
+ep3 step 35000/43380 loss 0.0942 (sw 0.0942 dur 1.0588) 8613s, ETA 34 min
+ep3 step 35500/43380 loss 0.0969 (sw 0.0969 dur 1.0388) 8736s, ETA 32 min
+ep3 step 36000/43380 loss 0.1043 (sw 0.1043 dur 1.0631) 8859s, ETA 30 min
+ep3 step 36500/43380 loss 0.0896 (sw 0.0896 dur 1.0739) 8982s, ETA 28 min
+ep3 step 37000/43380 loss 0.0988 (sw 0.0988 dur 1.0584) 9106s, ETA 26 min
+ep3 step 37500/43380 loss 0.1042 (sw 0.1042 dur 1.0576) 9229s, ETA 24 min
+ep3 step 38000/43380 loss 0.1015 (sw 0.1015 dur 1.0839) 9353s, ETA 22 min
+ep3 step 38500/43380 loss 0.0900 (sw 0.0900 dur 1.0549) 9476s, ETA 20 min
+ep3 step 39000/43380 loss 0.0982 (sw 0.0982 dur 1.0741) 9600s, ETA 18 min
+ep3 step 39500/43380 loss 0.0988 (sw 0.0988 dur 1.0528) 9722s, ETA 16 min
+ep3 step 40000/43380 loss 0.0992 (sw 0.0992 dur 1.0553) 9847s, ETA 14 min
+VAL {"epoch": 3, "step": 40000, "switch_f1": 0.7462583340249537, "duration_acc": 0.4097643790513427, "duration_macro_f1": 0.3183742229507713, "selection_score": 0.5323162784878624, "pair_mean_f1": 0.74900289286145, "pair_std_f1": 0.09500425420888477, "val_loss_switch": 0.11339148514859225, "val_loss_duration": 1.0744473064543105, "n_positions": 478427, "switch_rate": 0.08125795575918583}
+ep3 step 40500/43380 loss 0.1022 (sw 0.1022 dur 1.0672) 9984s, ETA 12 min
+ep3 step 41000/43380 loss 0.0919 (sw 0.0919 dur 1.0562) 10107s, ETA 10 min
+ep3 step 41500/43380 loss 0.0933 (sw 0.0933 dur 1.0767) 10230s, ETA 8 min
+ep3 step 42000/43380 loss 0.1071 (sw 0.1071 dur 1.0371) 10354s, ETA 6 min
+ep3 step 42500/43380 loss 0.0975 (sw 0.0975 dur 1.0602) 10476s, ETA 4 min
+ep3 step 43000/43380 loss 0.1107 (sw 0.1107 dur 1.0635) 10600s, ETA 2 min
+VAL {"epoch": 3, "step": 43380, "switch_f1": 0.7452351320738887, "duration_acc": 0.4088126350447577, "duration_macro_f1": 0.31887677996026925, "selection_score": 0.532055956017079, "pair_mean_f1": 0.7479758546278679, "pair_std_f1": 0.09546418566740728, "val_loss_switch": 0.11307680405936887, "val_loss_duration": 1.0755240339005798, "n_positions": 478427, "switch_rate": 0.08125795575918583}
+done. rule switch: best_switch.pt at epoch 3 step 40000 (switch_f1=0.7463)
