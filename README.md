@@ -31,15 +31,16 @@ python streaming/bootstrap_ci.py --xlmr_preds results/phase2/single_task/mbert_m
     --mbert_preds results/phase2/single_task/mbert_switch/preds_test_switch.csv.gz \
     --a_name "mBERT multitask(sw-sel)" --b_name "mBERT switch-only" \
     --json results/phase2/final/bootstrap_mbert_switchonly_vs_multitask.json
-python streaming/qualitative.py            # zh-en cases, XLM-R vs mBERT per-word probabilities
 python streaming/final_figures.py
+python streaming/qualitative.py --cases zh:7899:s2@13 ja:7524:s1@19 ko:1051:s1@6 zh:1845:s3@6 ja:6526:s2@12 ko:6520:s0@8 zh:34:s2@6
 python streaming/write_final_report.py     # writes results/phase2/final/mBERT_Final_Report.md
+python streaming/report_html.py            # self-contained HTML copy
 
 # 3. checks that need the trained weights (best.pt, ~700 MB, not committed; kept in the Kaggle
 #    kernel output lanselylee/cs6140-mbert-single-task, folder runs/mbert_multi)
 python streaming/tests/test_causal.py                                   # unit no-peek test
 python streaming/tests/test_nopeek_real.py --run RUN --out results/phase2/final/nopeek_real.json
-cd streaming && python demo.py --run RUN --device cpu --text "我今天下午有一个 meeting，然后 we can grab lunch together"
+cd streaming && python demo.py --run RUN --device cpu --delay 0.4 --id zh:4329:s0   # or --text "any sentence"
 ```
 
 Main metrics are scored with the group's unmodified `cs_eval.py`; `final_report.py` asserts

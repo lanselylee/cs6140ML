@@ -1,71 +1,62 @@
-$ python streaming/demo.py --run runs/kaggle_weights/runs/mbert_multi --device cpu --text "我今天下午有一个 meeting，然后 we can grab lunch together 如果你有空的话。"
-
+$ python streaming/demo.py --run RUN --device cpu --id zh:4329:s0
 model google-bert/bert-base-multilingual-cased (step 40000), device cpu, switch threshold 0.5
+test sentence zh:4329:s0 (Chinese-English, Extra-sentential / Tag switching)
+  t  word              P(switch next)                       model says                true answer           result
+  1  你                         0.000                       -                         -
+  2  知道《                     0.018                       -                         -
+  3  阿荣                       0.011                       -                         -
+  4  与                         0.072  #                    -                         -
+  5  阿玉》                     0.003                       -                         -
+  6  吗？                       0.644  #############        SWITCH -> 7+ words        SWITCH -> 1-2 words   correct, duration wrong
+  7  so                         0.009                       -                         -
+  8  interesting!               0.900  ##################   (end of text)
+[8 words on cpu: mean 39.4 ms/word, median 40.6 ms, max 55.9 ms]
 
-  t  word              P(switch next)                       anticipated duration
-  1  我                         0.000                       
-  2  今天下午                   0.010                       
-  3  有                         0.010                       
-  4  一个                       0.041  #                    
-  5  meeting，                  0.950  ###################  SWITCH -> 7+ words (0.48)
-  6  然后                       0.102  ##                   
-  7  we                         0.001                       
-  8  can                        0.003                       
-  9  grab                       0.014                       
- 10  lunch                      0.034  #                    
- 11  together                   0.164  ###                  
- 12  如果                       0.066  #                    
- 13  你                         0.037  #                    
- 14  有空                       0.050  #                    
- 15  的话。                     0.383  ########             
-[15 words on cpu: mean 34.7 ms/word, median 33.8 ms, max 54.7 ms]
-
-$ python streaming/demo.py --run runs/kaggle_weights/runs/mbert_multi --device cpu --text "Ayer fui al mercado con mi hermana and we bought so many fresh vegetables para la cena de esta noche."
-
+$ python streaming/demo.py --run RUN --device cpu --id zh:7899:s2
 model google-bert/bert-base-multilingual-cased (step 40000), device cpu, switch threshold 0.5
+test sentence zh:7899:s2 (Chinese-English, Intersentential)
+  t  word              P(switch next)                       model says                true answer           result
+  1  她                         0.000                       -                         -
+  2  很                         0.010                       -                         -
+  3  清楚                       0.009                       -                         -
+  4  制作                       0.011                       -                         -
+  5  一部                       0.028  #                    -                         -
+  6  成功                       0.003                       -                         -
+  7  的                         0.027  #                    -                         -
+  8  动画                       0.011                       -                         -
+  9  需要                       0.054  #                    -                         -
+ 10  大量                       0.042  #                    -                         -
+ 11  的                         0.052  #                    -                         -
+ 12  资金                       0.026  #                    -                         -
+ 13  和                         0.020                       -                         -
+ 14  努力。                     0.994  #################### SWITCH -> 7+ words        SWITCH -> 7+ words    correct, duration right
+ 15  The                        0.000                       -                         -
+ 16  budget                     0.000                       -                         -
+ 17  for                        0.001                       -                         -
+ 18  Arcane                     0.000                       -                         -
+ 19  was                        0.000                       -                         -
+ 20  incredibly                 0.000                       -                         -
+ 21  high,                      0.004                       -                         -
+ 22  about $                    0.006                       -                         -
+ 23  250                        0.001                       -                         -
+ 24  million.                   0.931  ###################  (end of text)
+[24 words on cpu: mean 38.9 ms/word, median 38.7 ms, max 59.0 ms]
 
-  t  word              P(switch next)                       anticipated duration
-  1  Ayer                       0.000                       
-  2  fui                        0.004                       
-  3  al                         0.015                       
-  4  mercado                    0.005                       
-  5  con                        0.010                       
-  6  mi                         0.005                       
-  7  hermana                    0.007                       
-  8  and                        0.033  #                    
-  9  we                         0.010                       
- 10  bought                     0.009                       
- 11  so                         0.011                       
- 12  many                       0.055  #                    
- 13  fresh                      0.062  #                    
- 14  vegetables                 0.168  ###                  
- 15  para                       0.005                       
- 16  la                         0.005                       
- 17  cena                       0.008                       
- 18  de                         0.040  #                    
- 19  esta                       0.012                       
- 20  noche.                     0.750  ###############      SWITCH -> 7+ words (0.60)
-[20 words on cpu: mean 33.1 ms/word, median 32.2 ms, max 52.4 ms]
-
-$ python streaming/demo.py --run runs/kaggle_weights/runs/mbert_multi --device cpu --text "Je pense que this project is really interesting, mais on doit le finir avant vendredi."
-
+$ python streaming/demo.py --run RUN --device cpu --id zh:34:s2
 model google-bert/bert-base-multilingual-cased (step 40000), device cpu, switch threshold 0.5
-
-  t  word              P(switch next)                       anticipated duration
-  1  Je                         0.000                       
-  2  pense                      0.000                       
-  3  que                        0.004                       
-  4  this                       0.002                       
-  5  project                    0.092  ##                   
-  6  is                         0.023                       
-  7  really                     0.011                       
-  8  interesting,               0.493  ##########           
-  9  mais                       0.126  ###                  
- 10  on                         0.004                       
- 11  doit                       0.001                       
- 12  le                         0.003                       
- 13  finir                      0.006                       
- 14  avant                      0.005                       
- 15  vendredi.                  0.597  ############         SWITCH -> 3-6 words (0.65)
-[15 words on cpu: mean 39.1 ms/word, median 37.9 ms, max 57.6 ms]
+test sentence zh:34:s2 (Chinese-English, Extra-sentential / Tag switching)
+  t  word              P(switch next)                       model says                true answer           result
+  1  武汉三镇                   0.002                       -                         -
+  2  的                         0.005                       -                         -
+  3  防守                       0.001                       -                         -
+  4  也                         0.000                       -                         -
+  5  很                         0.004                       -                         -
+  6  强，                       0.318  ######               -                         SWITCH -> 1-2 words   MISSED
+  7  but                        0.020                       -                         SWITCH -> 1-2 words   MISSED
+  8  长春                       0.026  #                    -                         SWITCH -> 3-6 words   MISSED
+  9  still                      0.005                       -                         -
+ 10  managed                    0.005                       -                         -
+ 11  to                         0.003                       -                         -
+ 12  score.                     0.952  ###################  (end of text)
+[12 words on cpu: mean 39.6 ms/word, median 39.5 ms, max 51.5 ms]
 

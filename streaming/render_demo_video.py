@@ -16,23 +16,21 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-SENTENCES = [
-    "我今天下午有一个 meeting，然后 we can grab lunch together 如果你有空的话。",
-    "Ayer fui al mercado con mi hermana and we bought so many fresh vegetables para la cena de esta noche.",
-    "Je pense que this project is really interesting, mais on doit le finir avant vendredi.",
-]
+# test-set sentences: two correct sentence-boundary switches, one sentence with missed intra-sentence switches
+TEST_IDS = ["zh:4329:s0", "zh:7899:s2", "zh:34:s2"]
 NOISE = ("UNEXPECTED", "Loading", "Key  ", "-----", "Notes:", "can be ignored", "LOAD REPORT", "Redirects")
-W, H, FS, LH, CW = 1280, 720, 17, 24, 10.2
+W, H, FS, LH, CW = 1600, 900, 18, 25, 10.8
 BG, FG, DIM, ACC, GRN = (24, 26, 33), (220, 223, 228), (130, 136, 150), (255, 196, 92), (126, 211, 140)
+RED = (240, 113, 113)
 
 
 def record(run, delay):
     events, t0 = [], time.perf_counter()
-    for s in SENTENCES:
-        cmd = f'$ python streaming/demo.py --run {run} --device cpu --delay {delay} --text "{s}"'
+    for rid in TEST_IDS:
+        cmd = f'$ python streaming/demo.py --run RUN --device cpu --delay {delay} --id {rid}'
         events.append((time.perf_counter() - t0, cmd, "cmd"))
         p = subprocess.Popen([sys.executable, "-u", "demo.py", "--run", str(Path(run).resolve()), "--device", "cpu",
-                              "--delay", str(delay), "--text", s], cwd=Path(__file__).parent,
+                              "--delay", str(delay), "--id", rid], cwd=Path(__file__).parent,
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in p.stdout:
             line = line.rstrip("\n")
@@ -48,7 +46,7 @@ def compress_loading(events, max_gap=1.2):
     out, shift, prev = [], 0.0, 0.0
     for t, line, kind in events:
         gap = t - prev
-        if gap > max_gap and (line.startswith("model ") or kind == "cmd"):
+        if gap > max_gap and (line.startswith(("model ", "test sentence")) or kind == "cmd"):
             shift += gap - max_gap
         prev = t
         out.append((t - shift, line, kind))
@@ -77,7 +75,8 @@ def render(events, out, fps=12, tail=2.5):
                         "model-loading wait shortened)", font=small, fill=DIM)
         y = 48
         for line, kind in lines:
-            col = ACC if kind == "cmd" else GRN if "SWITCH" in line else DIM if line.startswith(("[", "model")) else FG
+            col = (ACC if kind == "cmd" else RED if ("MISSED" in line or "FALSE ALARM" in line)
+                   else GRN if "correct" in line else DIM if line.startswith(("[", "model", "test sentence")) else FG)
             x = 16.0
             for ch in line:
                 font = cjk if width(ch) == 2 else mono

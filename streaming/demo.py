@@ -6,6 +6,7 @@ word, print the next-word switch probability and the anticipated burst duration.
   python streaming/demo.py --run RUN                     # interactive: type a sentence per line
   python streaming/demo.py --run RUN --text "..." --delay 0.4   # reveal one word at a time
   python streaming/demo.py --run RUN --text "..." --json        # one JSON object per word
+  python streaming/demo.py --run RUN --id zh:4329:s0 --delay 0.4  # a test sentence + its true answers
 
 --run is a training output folder holding best.pt and meta.json (train.py writes both).
 
@@ -135,25 +136,56 @@ def pad(s, width):
     return s + " " * max(1, width - w)
 
 
-def stream(text, model, tok, meta, device, delay=0.0, as_json=False, lang="auto"):
+def load_test_record(data_root, rid):
+    """A test sentence from the shared labels: text plus the gold switch / duration per word."""
+    with open(Path(data_root) / "labels" / "test_labels.jsonl", encoding="utf-8") as f:
+        for line in f:
+            r = json.loads(line)
+            if r["id"] == rid:
+                return r
+    raise SystemExit(f"id {rid} not found in the test labels")
+
+
+def stream(text, model, tok, meta, device, delay=0.0, as_json=False, lang="auto", gold=None):
+    """gold: optional test record (from load_test_record); adds the true answer per word."""
     words, pieces = word_pieces(text, tok, lang)
+    if gold is not None and words != gold["words"]:
+        raise SystemExit("segmentation does not match the labelled words for this record")
     thr = meta.get("threshold", 0.5)
     if not as_json:
-        print(f"\n{'t':>3}  {'word':<18}{'P(switch next)':>14}  {'':<20} anticipated duration")
+        head = f"\n{'t':>3}  {'word':<18}{'P(switch next)':>14}  {'':<20} {'model says':<26}"
+        if gold is not None:
+            head += f"{'true answer':<22}result"
+        print(head)
     times = []
     for t in range(len(words)):
         t0 = time.perf_counter()
         p, pd = predict_prefix(model, tok, pieces[:t + 1], device)
         times.append(time.perf_counter() - t0)
         k = max(range(3), key=lambda i: pd[i])
+        last = t == len(words) - 1  # no next word: a switch prediction has nothing to switch to
+        g_sw = None if gold is None or last else gold["sw"][t]
         if as_json:
-            print(json.dumps(dict(t=t + 1, word=words[t], p_switch=round(p, 4), switch=p >= thr,
-                                  duration=DUR_BINS[k], p_duration=[round(v, 4) for v in pd]),
-                             ensure_ascii=False), flush=True)
+            row = dict(t=t + 1, word=words[t], p_switch=round(p, 4), switch=(p >= thr) and not last,
+                       duration=DUR_BINS[k], p_duration=[round(v, 4) for v in pd], end_of_text=last)
+            if gold is not None:
+                row.update(true_switch=g_sw, true_duration=DUR_BINS[gold["dur"][t]] if g_sw == 1 else None)
+            print(json.dumps(row, ensure_ascii=False), flush=True)
         else:
             bar = "#" * round(p * 20)
-            flag = f"SWITCH -> {DUR_BINS[k]} ({pd[k]:.2f})" if p >= thr else ""
-            print(f"{t + 1:>3}  {pad(words[t], 18)}{p:>14.3f}  {bar:<20} {flag}", flush=True)
+            if last:
+                flag = "(end of text)"
+            else:
+                flag = f"SWITCH -> {DUR_BINS[k]}" if p >= thr else "-"
+            line = f"{t + 1:>3}  {pad(words[t], 18)}{p:>14.3f}  {bar:<20} {flag:<26}"
+            if gold is not None and not last:
+                truth = f"SWITCH -> {DUR_BINS[gold['dur'][t]]}" if g_sw == 1 else "-"
+                pred = p >= thr
+                res = {(1, True): "correct", (1, False): "MISSED", (0, True): "FALSE ALARM", (0, False): ""}[(g_sw, pred)]
+                if res == "correct":
+                    res += ", duration right" if k == gold["dur"][t] else ", duration wrong"
+                line += f"{truth:<22}{res}"
+            print(line.rstrip(), flush=True)
         if delay:
             time.sleep(delay)
     if times:
@@ -172,6 +204,9 @@ def main():
     ap.add_argument("--lang", choices=["auto", "zh", "ja", "other"], default="auto",
                     help="word segmentation: jieba for zh, fugashi for ja (auto: from the script)")
     ap.add_argument("--device", help="cpu / cuda / mps (default: best available)")
+    ap.add_argument("--id", help="stream a test sentence by id (e.g. zh:4329:s0) and show the true answer")
+    ap.add_argument("--data_root", default=str(Path(__file__).resolve().parents[1] / "data" / "Shared_Phase1_Common12_v4"),
+                    help="shared Phase 1 folder (for --id)")
     args = ap.parse_args()
 
     device = torch.device(args.device) if args.device else get_device()
@@ -179,6 +214,12 @@ def main():
     if not args.json:
         print(f"model {meta['model_name']} (step {meta.get('best_step', '?')}), device {device}, "
               f"switch threshold {meta.get('threshold', 0.5)}", file=sys.stderr)
+    if args.id:
+        r = load_test_record(args.data_root, args.id)
+        if not args.json:
+            print(f"test sentence {r['id']} ({r['pair']}, {r['cs_type']})", file=sys.stderr)
+        stream(r["text"], model, tok, meta, device, args.delay, args.json, args.lang, gold=r)
+        return
     if args.text is not None:
         stream(args.text, model, tok, meta, device, args.delay, args.json, args.lang)
         return

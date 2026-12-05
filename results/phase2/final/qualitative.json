@@ -1,199 +1,208 @@
 {
-  "auto_picked": true,
+  "auto_picked": false,
   "cases": [
     {
-      "category": "A success at sentence boundary",
-      "id": "zh:4329:s0",
-      "word_idx": 5,
-      "cs_type": "Extra-sentential / Tag switching",
-      "prefix": "你 知道《 阿荣 与 阿玉》 吗？",
-      "next_words": "so interesting!",
-      "sw_true": 1,
-      "dur_true": 0,
-      "p_xlmr": 0.8398653864860535,
-      "p_mbert": 0.6436933875083923,
-      "dur_pred_xlmr": 2,
-      "dur_pred_mbert": 2,
-      "per_word": [
-        {
-          "word_idx": 0,
-          "word": "你",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.0008864989504218,
-          "p_mbert": 0.0003089472011197
-        },
-        {
-          "word_idx": 1,
-          "word": "知道《",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.0473377183079719,
-          "p_mbert": 0.0179345365613698
-        },
-        {
-          "word_idx": 2,
-          "word": "阿荣",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.0119380401447415,
-          "p_mbert": 0.0113756014034152
-        },
-        {
-          "word_idx": 3,
-          "word": "与",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.0539489760994911,
-          "p_mbert": 0.0723084807395935
-        },
-        {
-          "word_idx": 4,
-          "word": "阿玉》",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.0160754211246967,
-          "p_mbert": 0.0025409925729036
-        },
-        {
-          "word_idx": 5,
-          "word": "吗？",
-          "lang": "zh",
-          "sw_true": 1,
-          "p_xlmr": 0.8398653864860535,
-          "p_mbert": 0.6436933875083923
-        },
-        {
-          "word_idx": 6,
-          "word": "so",
-          "lang": "en",
-          "sw_true": 0,
-          "p_xlmr": 0.0029292420949786,
-          "p_mbert": 0.008796120993793
-        },
-        {
-          "word_idx": 7,
-          "word": "interesting!",
-          "lang": "en",
-          "sw_true": null,
-          "p_xlmr": null,
-          "p_mbert": null
-        }
-      ]
-    },
-    {
-      "category": "B false alarm at sentence boundary",
-      "id": "zh:6459:s7",
-      "word_idx": 5,
+      "category": "XLM-R TP (correct switch) / mBERT TP (correct switch)",
+      "id": "zh:7899:s2",
+      "word_idx": 13,
+      "pair": "Chinese-English",
       "cs_type": "Intersentential",
-      "prefix": "\"He really stood out, didn't he?",
-      "next_words": "His contribution was",
-      "sw_true": 0,
-      "dur_true": -1,
-      "p_xlmr": 0.7321611642837524,
-      "p_mbert": 0.4228323101997375,
+      "prefix": "她 很 清楚 制作 一部 成功 的 动画 需要 大量 的 资金 和 努力。",
+      "next_words": "The budget for",
+      "sw_true": 1,
+      "dur_true": 2,
+      "p_xlmr": 0.9911527037620544,
+      "p_mbert": 0.9936733245849608,
       "dur_pred_xlmr": 2,
       "dur_pred_mbert": 2,
       "per_word": [
         {
           "word_idx": 0,
-          "word": "\"He",
-          "lang": "en",
+          "word": "她",
+          "lang": "zh",
           "sw_true": 0,
-          "p_xlmr": 0.0021531414240598,
-          "p_mbert": 0.0017240936867892
+          "p_xlmr": 0.001629308797419,
+          "p_mbert": 0.0001699752756394
         },
         {
           "word_idx": 1,
-          "word": "really",
-          "lang": "en",
+          "word": "很",
+          "lang": "zh",
           "sw_true": 0,
-          "p_xlmr": 0.0086777172982692,
-          "p_mbert": 0.0026470983866602
+          "p_xlmr": 0.0104083139449357,
+          "p_mbert": 0.0096523044630885
         },
         {
           "word_idx": 2,
-          "word": "stood",
-          "lang": "en",
+          "word": "清楚",
+          "lang": "zh",
           "sw_true": 0,
-          "p_xlmr": 0.0065642488189041,
-          "p_mbert": 0.0033569515217095
+          "p_xlmr": 0.0209642387926578,
+          "p_mbert": 0.0088988840579986
         },
         {
           "word_idx": 3,
-          "word": "out,",
-          "lang": "en",
+          "word": "制作",
+          "lang": "zh",
           "sw_true": 0,
-          "p_xlmr": 0.4897933006286621,
-          "p_mbert": 0.3776984512805938
+          "p_xlmr": 0.032558973878622,
+          "p_mbert": 0.0108603322878479
         },
         {
           "word_idx": 4,
-          "word": "didn't",
-          "lang": "en",
+          "word": "一部",
+          "lang": "zh",
           "sw_true": 0,
-          "p_xlmr": 0.0008864989504218,
-          "p_mbert": 0.0004765612829942
+          "p_xlmr": 0.0694154724478721,
+          "p_mbert": 0.0283821243792772
         },
         {
           "word_idx": 5,
-          "word": "he?",
-          "lang": "en",
+          "word": "成功",
+          "lang": "zh",
           "sw_true": 0,
-          "p_xlmr": 0.7321611642837524,
-          "p_mbert": 0.4228323101997375
+          "p_xlmr": 0.0104992324486374,
+          "p_mbert": 0.003081363858655
         },
         {
           "word_idx": 6,
-          "word": "His",
-          "lang": "en",
+          "word": "的",
+          "lang": "zh",
           "sw_true": 0,
-          "p_xlmr": 0.0014750633854418,
-          "p_mbert": 0.0006287840078584
+          "p_xlmr": 0.0549038499593734,
+          "p_mbert": 0.0274546071887016
         },
         {
           "word_idx": 7,
-          "word": "contribution",
-          "lang": "en",
+          "word": "动画",
+          "lang": "zh",
           "sw_true": 0,
-          "p_xlmr": 0.0137555636465549,
-          "p_mbert": 0.0169799905270338
+          "p_xlmr": 0.011233708821237,
+          "p_mbert": 0.0114637967199087
         },
         {
           "word_idx": 8,
-          "word": "was",
-          "lang": "en",
+          "word": "需要",
+          "lang": "zh",
           "sw_true": 0,
-          "p_xlmr": 0.0033115192782133,
-          "p_mbert": 0.0045296167954802
+          "p_xlmr": 0.0591558814048767,
+          "p_mbert": 0.0542989410459995
         },
         {
           "word_idx": 9,
-          "word": "crucial",
-          "lang": "en",
+          "word": "大量",
+          "lang": "zh",
           "sw_true": 0,
-          "p_xlmr": 0.0563400946557521,
-          "p_mbert": 0.0463350377976894
+          "p_xlmr": 0.0502373650670051,
+          "p_mbert": 0.0421271137893199
         },
         {
           "word_idx": 10,
-          "word": "to",
-          "lang": "en",
+          "word": "的",
+          "lang": "zh",
           "sw_true": 0,
-          "p_xlmr": 0.0055012381635606,
-          "p_mbert": 0.0035243409220129
+          "p_xlmr": 0.1641811579465866,
+          "p_mbert": 0.0522792190313339
         },
         {
           "word_idx": 11,
-          "word": "our",
-          "lang": "en",
+          "word": "资金",
+          "lang": "zh",
           "sw_true": 0,
-          "p_xlmr": 0.0015792594058439,
-          "p_mbert": 0.0007916296017356
+          "p_xlmr": 0.0218019876629114,
+          "p_mbert": 0.0257360599935054
         },
         {
           "word_idx": 12,
-          "word": "win.\"",
+          "word": "和",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0535021536052227,
+          "p_mbert": 0.019966036081314
+        },
+        {
+          "word_idx": 13,
+          "word": "努力。",
+          "lang": "zh",
+          "sw_true": 1,
+          "p_xlmr": 0.9911527037620544,
+          "p_mbert": 0.9936733245849608
+        },
+        {
+          "word_idx": 14,
+          "word": "The",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0003275842755101,
+          "p_mbert": 0.000178828195203
+        },
+        {
+          "word_idx": 15,
+          "word": "budget",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0008847707067616,
+          "p_mbert": 0.0001609308237675
+        },
+        {
+          "word_idx": 16,
+          "word": "for",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.000879606232047,
+          "p_mbert": 0.0007539328653365
+        },
+        {
+          "word_idx": 17,
+          "word": "Arcane",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0013302016304805,
+          "p_mbert": 9.79976830421947e-05
+        },
+        {
+          "word_idx": 18,
+          "word": "was",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0001888783008325,
+          "p_mbert": 0.0001774367847247
+        },
+        {
+          "word_idx": 19,
+          "word": "incredibly",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0002144401223631,
+          "p_mbert": 6.352188938762993e-05
+        },
+        {
+          "word_idx": 20,
+          "word": "high,",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0181595124304294,
+          "p_mbert": 0.0041420166380703
+        },
+        {
+          "word_idx": 21,
+          "word": "about $",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0151890497654676,
+          "p_mbert": 0.0055982484482228
+        },
+        {
+          "word_idx": 22,
+          "word": "250",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0052916049025952,
+          "p_mbert": 0.0008183335303328
+        },
+        {
+          "word_idx": 23,
+          "word": "million.",
           "lang": "en",
           "sw_true": null,
           "p_xlmr": null,
@@ -202,9 +211,911 @@
       ]
     },
     {
-      "category": "C missed switch after 'but'",
+      "category": "XLM-R TP (correct switch) / mBERT TP (correct switch)",
+      "id": "ja:7524:s1",
+      "word_idx": 19,
+      "pair": "Japanese-English",
+      "cs_type": "Intrasentential",
+      "prefix": "予防 の 継続 が 大切 だ と わかっ て い て も、 忙しい と つい 忘れ がち だ よ ね,",
+      "next_words": "so maybe we",
+      "sw_true": 1,
+      "dur_true": 2,
+      "p_xlmr": 0.9974836707115172,
+      "p_mbert": 0.9987863898277284,
+      "dur_pred_xlmr": 0,
+      "dur_pred_mbert": 0,
+      "per_word": [
+        {
+          "word_idx": 0,
+          "word": "予防",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0018785203574225,
+          "p_mbert": 0.0042729363776743
+        },
+        {
+          "word_idx": 1,
+          "word": "の",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0045296167954802,
+          "p_mbert": 0.0090903835371136
+        },
+        {
+          "word_idx": 2,
+          "word": "継続",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0007657963433302,
+          "p_mbert": 0.0014895173953846
+        },
+        {
+          "word_idx": 3,
+          "word": "が",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0096709933131933,
+          "p_mbert": 0.0062655340880155
+        },
+        {
+          "word_idx": 4,
+          "word": "大切",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0008525666780769,
+          "p_mbert": 0.0013327986234799
+        },
+        {
+          "word_idx": 5,
+          "word": "だ",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0002835130726452,
+          "p_mbert": 0.0001448244147468
+        },
+        {
+          "word_idx": 6,
+          "word": "と",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0023459075018763,
+          "p_mbert": 0.0007568814326077
+        },
+        {
+          "word_idx": 7,
+          "word": "わかっ",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0002042230189545,
+          "p_mbert": 0.0001753699616529
+        },
+        {
+          "word_idx": 8,
+          "word": "て",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0027629986871033,
+          "p_mbert": 0.0015158916357904
+        },
+        {
+          "word_idx": 9,
+          "word": "い",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0002074383955914,
+          "p_mbert": 0.0005484791472554
+        },
+        {
+          "word_idx": 10,
+          "word": "て",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0039607873186469,
+          "p_mbert": 0.0111150126904249
+        },
+        {
+          "word_idx": 11,
+          "word": "も、",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.4989319145679474,
+          "p_mbert": 0.4258738160133362
+        },
+        {
+          "word_idx": 12,
+          "word": "忙しい",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0031726830638945,
+          "p_mbert": 0.0022256707306951
+        },
+        {
+          "word_idx": 13,
+          "word": "と",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.006797531619668,
+          "p_mbert": 0.0035312068648636
+        },
+        {
+          "word_idx": 14,
+          "word": "つい",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0018494504038244,
+          "p_mbert": 0.0005907104350626
+        },
+        {
+          "word_idx": 15,
+          "word": "忘れ",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0003256710770074,
+          "p_mbert": 0.0003822166763711
+        },
+        {
+          "word_idx": 16,
+          "word": "がち",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0002571419754531,
+          "p_mbert": 0.0002287133247591
+        },
+        {
+          "word_idx": 17,
+          "word": "だ",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0003528132510837,
+          "p_mbert": 0.0001918521302286
+        },
+        {
+          "word_idx": 18,
+          "word": "よ",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0005747861578129,
+          "p_mbert": 0.0004124558763578
+        },
+        {
+          "word_idx": 19,
+          "word": "ね,",
+          "lang": "ja",
+          "sw_true": 1,
+          "p_xlmr": 0.9974836707115172,
+          "p_mbert": 0.9987863898277284
+        },
+        {
+          "word_idx": 20,
+          "word": "so",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0021239663474261,
+          "p_mbert": 0.0013939501950517
+        },
+        {
+          "word_idx": 21,
+          "word": "maybe",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0294514801353216,
+          "p_mbert": 0.0134541541337966
+        },
+        {
+          "word_idx": 22,
+          "word": "we",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 7.572842878289521e-05,
+          "p_mbert": 0.0002332232252229
+        },
+        {
+          "word_idx": 23,
+          "word": "should",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0002791188308037,
+          "p_mbert": 0.0004247131000738
+        },
+        {
+          "word_idx": 24,
+          "word": "develop",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0016261349665001,
+          "p_mbert": 0.0132994931191205
+        },
+        {
+          "word_idx": 25,
+          "word": "a",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0006474657566286,
+          "p_mbert": 0.0012231791624799
+        },
+        {
+          "word_idx": 26,
+          "word": "better",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0005549408961087,
+          "p_mbert": 0.0011291545815765
+        },
+        {
+          "word_idx": 27,
+          "word": "reminder",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0111688114702701,
+          "p_mbert": 0.014559518545866
+        },
+        {
+          "word_idx": 28,
+          "word": "system.",
+          "lang": "en",
+          "sw_true": null,
+          "p_xlmr": null,
+          "p_mbert": null
+        }
+      ]
+    },
+    {
+      "category": "XLM-R TP (correct switch) / mBERT TP (correct switch)",
+      "id": "ko:1051:s1",
+      "word_idx": 6,
+      "pair": "Korean-English",
+      "cs_type": "Intrasentential",
+      "prefix": "미오치치가 갈비뼈가 안 부러졌다고 해서 정말 다행이야,",
+      "next_words": "honestly I was",
+      "sw_true": 1,
+      "dur_true": 2,
+      "p_xlmr": 0.9966495633125304,
+      "p_mbert": 0.987472116947174,
+      "dur_pred_xlmr": 0,
+      "dur_pred_mbert": 0,
+      "per_word": [
+        {
+          "word_idx": 0,
+          "word": "미오치치가",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0488577783107757,
+          "p_mbert": 0.0423641912639141
+        },
+        {
+          "word_idx": 1,
+          "word": "갈비뼈가",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0213077049702405,
+          "p_mbert": 0.004700060468167
+        },
+        {
+          "word_idx": 2,
+          "word": "안",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0016452717827633,
+          "p_mbert": 0.000537876447197
+        },
+        {
+          "word_idx": 3,
+          "word": "부러졌다고",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0011902251280844,
+          "p_mbert": 0.0004076526092831
+        },
+        {
+          "word_idx": 4,
+          "word": "해서",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0194938704371452,
+          "p_mbert": 0.0049149491824209
+        },
+        {
+          "word_idx": 5,
+          "word": "정말",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0177803896367549,
+          "p_mbert": 0.0202353186905384
+        },
+        {
+          "word_idx": 6,
+          "word": "다행이야,",
+          "lang": "ko",
+          "sw_true": 1,
+          "p_xlmr": 0.9966495633125304,
+          "p_mbert": 0.987472116947174
+        },
+        {
+          "word_idx": 7,
+          "word": "honestly",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.4850851595401764,
+          "p_mbert": 0.5743798613548279
+        },
+        {
+          "word_idx": 8,
+          "word": "I",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0001918521302286,
+          "p_mbert": 0.000111479042971
+        },
+        {
+          "word_idx": 9,
+          "word": "was",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0001740054431138,
+          "p_mbert": 0.00014942092821
+        },
+        {
+          "word_idx": 10,
+          "word": "so",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0002868540759664,
+          "p_mbert": 0.0003690176818054
+        },
+        {
+          "word_idx": 11,
+          "word": "worried",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0092500960454344,
+          "p_mbert": 0.0038170497864484
+        },
+        {
+          "word_idx": 12,
+          "word": "about",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0021157036535441,
+          "p_mbert": 0.0020072420593351
+        },
+        {
+          "word_idx": 13,
+          "word": "him.",
+          "lang": "en",
+          "sw_true": null,
+          "p_xlmr": null,
+          "p_mbert": null
+        }
+      ]
+    },
+    {
+      "category": "XLM-R FP (false alarm) / mBERT FP (false alarm)",
+      "id": "zh:1845:s3",
+      "word_idx": 6,
+      "pair": "Chinese-English",
+      "cs_type": "Intrasentential",
+      "prefix": "如果 天气 好 的话， 我会 拍些 照片，",
+      "next_words": "然后 share them",
+      "sw_true": 0,
+      "dur_true": -1,
+      "p_xlmr": 0.8755211234092712,
+      "p_mbert": 0.5225067138671875,
+      "dur_pred_xlmr": 0,
+      "dur_pred_mbert": 1,
+      "per_word": [
+        {
+          "word_idx": 0,
+          "word": "如果",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0307630337774753,
+          "p_mbert": 0.0290631894022226
+        },
+        {
+          "word_idx": 1,
+          "word": "天气",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0020951859187334,
+          "p_mbert": 0.001257044263184
+        },
+        {
+          "word_idx": 2,
+          "word": "好",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0020033332984894,
+          "p_mbert": 0.0015548133524134
+        },
+        {
+          "word_idx": 3,
+          "word": "的话，",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.2723147273063659,
+          "p_mbert": 0.1191004365682601
+        },
+        {
+          "word_idx": 4,
+          "word": "我会",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0107351634651422,
+          "p_mbert": 0.0334313660860061
+        },
+        {
+          "word_idx": 5,
+          "word": "拍些",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.1173696517944336,
+          "p_mbert": 0.065964937210083
+        },
+        {
+          "word_idx": 6,
+          "word": "照片，",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.8755211234092712,
+          "p_mbert": 0.5225067138671875
+        },
+        {
+          "word_idx": 7,
+          "word": "然后",
+          "lang": "zh",
+          "sw_true": 1,
+          "p_xlmr": 0.3246099650859833,
+          "p_mbert": 0.2256724834442138
+        },
+        {
+          "word_idx": 8,
+          "word": "share",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.5079949498176575,
+          "p_mbert": 0.0807915404438972
+        },
+        {
+          "word_idx": 9,
+          "word": "them",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.2313536405563354,
+          "p_mbert": 0.0581850856542587
+        },
+        {
+          "word_idx": 10,
+          "word": "with",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0337165370583534,
+          "p_mbert": 0.0119380401447415
+        },
+        {
+          "word_idx": 11,
+          "word": "my",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0117778433486819,
+          "p_mbert": 0.0037948340177536
+        },
+        {
+          "word_idx": 12,
+          "word": "friends。",
+          "lang": "en",
+          "sw_true": null,
+          "p_xlmr": null,
+          "p_mbert": null
+        }
+      ]
+    },
+    {
+      "category": "XLM-R FP (false alarm) / mBERT FP (false alarm)",
+      "id": "ja:6526:s2",
+      "word_idx": 12,
+      "pair": "Japanese-English",
+      "cs_type": "Intersentential",
+      "prefix": "多く の 聴衆 が その 意見 に 耳 を 傾け て い た。",
+      "next_words": "その 日 の",
+      "sw_true": 0,
+      "dur_true": -1,
+      "p_xlmr": 0.9883801937103271,
+      "p_mbert": 0.9901592135429382,
+      "dur_pred_xlmr": 2,
+      "dur_pred_mbert": 2,
+      "per_word": [
+        {
+          "word_idx": 0,
+          "word": "多く",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0014982576249167,
+          "p_mbert": 0.0006070755189284
+        },
+        {
+          "word_idx": 1,
+          "word": "の",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0083967000246047,
+          "p_mbert": 0.0121706295758485
+        },
+        {
+          "word_idx": 2,
+          "word": "聴衆",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0017787249526008,
+          "p_mbert": 0.0005254230927675
+        },
+        {
+          "word_idx": 3,
+          "word": "が",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0143370311707258,
+          "p_mbert": 0.0355443954467773
+        },
+        {
+          "word_idx": 4,
+          "word": "その",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0168177522718906,
+          "p_mbert": 0.0177803896367549
+        },
+        {
+          "word_idx": 5,
+          "word": "意見",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0009454623213969,
+          "p_mbert": 0.0001072088125511
+        },
+        {
+          "word_idx": 6,
+          "word": "に",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.004953306633979,
+          "p_mbert": 0.0012918456923216
+        },
+        {
+          "word_idx": 7,
+          "word": "耳",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0006891950615681,
+          "p_mbert": 0.0001628275203984
+        },
+        {
+          "word_idx": 8,
+          "word": "を",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0024774451740086,
+          "p_mbert": 0.0005162725574336
+        },
+        {
+          "word_idx": 9,
+          "word": "傾け",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0002902344567701,
+          "p_mbert": 8.38230480439961e-05
+        },
+        {
+          "word_idx": 10,
+          "word": "て",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0024201942142099,
+          "p_mbert": 0.0021997978910803
+        },
+        {
+          "word_idx": 11,
+          "word": "い",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.000137654642458,
+          "p_mbert": 0.0002673825947567
+        },
+        {
+          "word_idx": 12,
+          "word": "た。",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.9883801937103271,
+          "p_mbert": 0.9901592135429382
+        },
+        {
+          "word_idx": 13,
+          "word": "その",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.2160115391016006,
+          "p_mbert": 0.2430131286382675
+        },
+        {
+          "word_idx": 14,
+          "word": "日",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0793529003858566,
+          "p_mbert": 0.2298808097839355
+        },
+        {
+          "word_idx": 15,
+          "word": "の",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.2068139463663101,
+          "p_mbert": 0.1366659998893737
+        },
+        {
+          "word_idx": 16,
+          "word": "スピーチ",
+          "lang": "ja",
+          "sw_true": 0,
+          "p_xlmr": 0.0229993034154176,
+          "p_mbert": 0.060668371617794
+        },
+        {
+          "word_idx": 17,
+          "word": "は、",
+          "lang": "ja",
+          "sw_true": 1,
+          "p_xlmr": 0.4934695959091186,
+          "p_mbert": 0.5634680390357971
+        },
+        {
+          "word_idx": 18,
+          "word": "political",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0684751719236373,
+          "p_mbert": 0.0027308969292789
+        },
+        {
+          "word_idx": 19,
+          "word": "strategy",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.8132384419441223,
+          "p_mbert": 0.8446013927459717
+        },
+        {
+          "word_idx": 20,
+          "word": "and",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.030967516824603,
+          "p_mbert": 0.001512938295491
+        },
+        {
+          "word_idx": 21,
+          "word": "personal",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0780078992247581,
+          "p_mbert": 0.000219953348278
+        },
+        {
+          "word_idx": 22,
+          "word": "conviction",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.7671669721603394,
+          "p_mbert": 0.6272950172424316
+        },
+        {
+          "word_idx": 23,
+          "word": "seemed",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0056969597935676,
+          "p_mbert": 0.0008492456981912
+        },
+        {
+          "word_idx": 24,
+          "word": "to",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0028504556976258,
+          "p_mbert": 0.000537876447197
+        },
+        {
+          "word_idx": 25,
+          "word": "blend",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0121941324323415,
+          "p_mbert": 0.0016135006444528
+        },
+        {
+          "word_idx": 26,
+          "word": "together",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0415011011064052,
+          "p_mbert": 0.0396760292351245
+        },
+        {
+          "word_idx": 27,
+          "word": "seamlessly.",
+          "lang": "en",
+          "sw_true": null,
+          "p_xlmr": null,
+          "p_mbert": null
+        }
+      ]
+    },
+    {
+      "category": "XLM-R FP (false alarm) / mBERT FP (false alarm)",
+      "id": "ko:6520:s0",
+      "word_idx": 8,
+      "pair": "Korean-English",
+      "cs_type": "Intrasentential",
+      "prefix": "여자 선수들은 경기력 향상을 위해 훈련 계획을 조정할 예정이다.",
+      "next_words": "특히 팀 미팅에서는",
+      "sw_true": 0,
+      "dur_true": -1,
+      "p_xlmr": 0.9942250847816468,
+      "p_mbert": 0.9878645539283752,
+      "dur_pred_xlmr": 2,
+      "dur_pred_mbert": 2,
+      "per_word": [
+        {
+          "word_idx": 0,
+          "word": "여자",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0037217084318399,
+          "p_mbert": 0.0071076317690312
+        },
+        {
+          "word_idx": 1,
+          "word": "선수들은",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0348808877170085,
+          "p_mbert": 0.0275590997189283
+        },
+        {
+          "word_idx": 2,
+          "word": "경기력",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0019304943270981,
+          "p_mbert": 0.0009057333809323
+        },
+        {
+          "word_idx": 3,
+          "word": "향상을",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0010670424671843,
+          "p_mbert": 0.0007900861673988
+        },
+        {
+          "word_idx": 4,
+          "word": "위해",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0347823947668075,
+          "p_mbert": 0.0282209850847721
+        },
+        {
+          "word_idx": 5,
+          "word": "훈련",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0011902251280844,
+          "p_mbert": 0.0012843082658946
+        },
+        {
+          "word_idx": 6,
+          "word": "계획을",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0009510131203569,
+          "p_mbert": 0.0013750480720773
+        },
+        {
+          "word_idx": 7,
+          "word": "조정할",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0005452766199596,
+          "p_mbert": 0.0001998830703087
+        },
+        {
+          "word_idx": 8,
+          "word": "예정이다.",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.9942250847816468,
+          "p_mbert": 0.9878645539283752
+        },
+        {
+          "word_idx": 9,
+          "word": "특히",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.6591172814369202,
+          "p_mbert": 0.6913931369781494
+        },
+        {
+          "word_idx": 10,
+          "word": "팀",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.0097838751971721,
+          "p_mbert": 0.0217188354581594
+        },
+        {
+          "word_idx": 11,
+          "word": "미팅에서는",
+          "lang": "ko",
+          "sw_true": 1,
+          "p_xlmr": 0.3763079047203064,
+          "p_mbert": 0.2061738818883896
+        },
+        {
+          "word_idx": 12,
+          "word": "injury",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.4273967146873474,
+          "p_mbert": 0.4472188651561737
+        },
+        {
+          "word_idx": 13,
+          "word": "prevention",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.8567823767662048,
+          "p_mbert": 0.8346765637397766
+        },
+        {
+          "word_idx": 14,
+          "word": "strategies",
+          "lang": "en",
+          "sw_true": 1,
+          "p_xlmr": 0.9368072748184204,
+          "p_mbert": 0.9560223817825316
+        },
+        {
+          "word_idx": 15,
+          "word": "를",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.008429286070168,
+          "p_mbert": 0.0105297118425369
+        },
+        {
+          "word_idx": 16,
+          "word": "강조할",
+          "lang": "ko",
+          "sw_true": 0,
+          "p_xlmr": 0.001674399478361,
+          "p_mbert": 0.0004148787120357
+        },
+        {
+          "word_idx": 17,
+          "word": "것이다.",
+          "lang": "ko",
+          "sw_true": null,
+          "p_xlmr": null,
+          "p_mbert": null
+        }
+      ]
+    },
+    {
+      "category": "XLM-R FN (missed switch) / mBERT FN (missed switch)",
       "id": "zh:34:s2",
       "word_idx": 6,
+      "pair": "Chinese-English",
       "cs_type": "Extra-sentential / Tag switching",
       "prefix": "武汉三镇 的 防守 也 很 强， but",
       "next_words": "长春 still managed",
@@ -312,220 +1223,41 @@
           "p_mbert": null
         }
       ]
-    },
-    {
-      "category": "D missed short insertion after 'the'",
-      "id": "zh:1590:s3",
-      "word_idx": 13,
-      "cs_type": "Extra-sentential / Tag switching",
-      "prefix": "未来 的 外交 策略 必须 保持 灵活 和 审慎， so I will weigh the",
-      "next_words": "利弊 carefully before",
-      "sw_true": 1,
-      "dur_true": 0,
-      "p_xlmr": 0.001071214210242,
-      "p_mbert": 0.0008542320574633,
-      "dur_pred_xlmr": 1,
-      "dur_pred_mbert": 0,
-      "per_word": [
-        {
-          "word_idx": 0,
-          "word": "未来",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.0047551998868584,
-          "p_mbert": 0.0147569831460714
-        },
-        {
-          "word_idx": 1,
-          "word": "的",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.022586042061448,
-          "p_mbert": 0.0394904054701328
-        },
-        {
-          "word_idx": 2,
-          "word": "外交",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.0011604195460677,
-          "p_mbert": 0.0007336116977967
-        },
-        {
-          "word_idx": 3,
-          "word": "策略",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.0132994931191205,
-          "p_mbert": 0.0176613982766866
-        },
-        {
-          "word_idx": 4,
-          "word": "必须",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.0110721606761217,
-          "p_mbert": 0.0076956474222242
-        },
-        {
-          "word_idx": 5,
-          "word": "保持",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.0631348937749862,
-          "p_mbert": 0.0440186522901058
-        },
-        {
-          "word_idx": 6,
-          "word": "灵活",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.0074606435373425,
-          "p_mbert": 0.029145972803235
-        },
-        {
-          "word_idx": 7,
-          "word": "和",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.0379280447959899,
-          "p_mbert": 0.0116872573271393
-        },
-        {
-          "word_idx": 8,
-          "word": "审慎，",
-          "lang": "zh",
-          "sw_true": 1,
-          "p_xlmr": 0.7509639263153076,
-          "p_mbert": 0.5523265600204468
-        },
-        {
-          "word_idx": 9,
-          "word": "so",
-          "lang": "en",
-          "sw_true": 0,
-          "p_xlmr": 0.0088644986972212,
-          "p_mbert": 0.0102288089692592
-        },
-        {
-          "word_idx": 10,
-          "word": "I",
-          "lang": "en",
-          "sw_true": 0,
-          "p_xlmr": 0.0006011794903315,
-          "p_mbert": 0.0005976693355478
-        },
-        {
-          "word_idx": 11,
-          "word": "will",
-          "lang": "en",
-          "sw_true": 0,
-          "p_xlmr": 0.0002178162976633,
-          "p_mbert": 0.0001145690039265
-        },
-        {
-          "word_idx": 12,
-          "word": "weigh",
-          "lang": "en",
-          "sw_true": 0,
-          "p_xlmr": 0.0004878571780864,
-          "p_mbert": 0.0017173837404698
-        },
-        {
-          "word_idx": 13,
-          "word": "the",
-          "lang": "en",
-          "sw_true": 1,
-          "p_xlmr": 0.001071214210242,
-          "p_mbert": 0.0008542320574633
-        },
-        {
-          "word_idx": 14,
-          "word": "利弊",
-          "lang": "zh",
-          "sw_true": 1,
-          "p_xlmr": 0.0120887178927659,
-          "p_mbert": 0.049085184931755
-        },
-        {
-          "word_idx": 15,
-          "word": "carefully",
-          "lang": "en",
-          "sw_true": 0,
-          "p_xlmr": 0.0169637016952037,
-          "p_mbert": 0.0120537793263793
-        },
-        {
-          "word_idx": 16,
-          "word": "before",
-          "lang": "en",
-          "sw_true": 1,
-          "p_xlmr": 0.0045296167954802,
-          "p_mbert": 0.0051596225239336
-        },
-        {
-          "word_idx": 17,
-          "word": "做出",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.0097084771841764,
-          "p_mbert": 0.0133508499711751
-        },
-        {
-          "word_idx": 18,
-          "word": "最终",
-          "lang": "zh",
-          "sw_true": 0,
-          "p_xlmr": 0.005786154884845,
-          "p_mbert": 0.0059919515624642
-        },
-        {
-          "word_idx": 19,
-          "word": "决定。",
-          "lang": "zh",
-          "sw_true": null,
-          "p_xlmr": null,
-          "p_mbert": null
-        }
-      ]
     }
   ],
-  "category_summary": {
-    "A success at sentence boundary": {
-      "n_positions": 1077,
-      "mbert_same_decision": 1070,
-      "mbert_same_decision_rate": 0.9935004642525533,
-      "mean_p_xlmr": 0.969539119063867,
-      "mean_p_mbert": 0.9650292674714255
-    },
-    "B false alarm at sentence boundary": {
-      "n_positions": 35,
-      "mbert_same_decision": 32,
-      "mbert_same_decision_rate": 0.9142857142857143,
-      "mean_p_xlmr": 0.8814734424863543,
-      "mean_p_mbert": 0.8334736185414451
-    },
-    "C missed switch after 'but'": {
-      "n_positions": 3,
-      "mbert_same_decision": 3,
-      "mbert_same_decision_rate": 1.0,
-      "mean_p_xlmr": 0.01733726800496997,
-      "mean_p_mbert": 0.016680233219328
-    },
-    "D missed short insertion after 'the'": {
-      "n_positions": 1,
-      "mbert_same_decision": 1,
-      "mbert_same_decision_rate": 1.0,
-      "mean_p_xlmr": 0.001071214210242,
-      "mean_p_mbert": 0.0008542320574633
-    }
-  },
+  "category_summary": {},
   "error_overlap": {
-    "zh_en_positions": 53728,
-    "xlmr_errors": 2219,
-    "mbert_errors": 2013,
-    "both_wrong": 1654,
-    "share_of_xlmr_errors_also_mbert": 0.7453808021631365,
-    "share_of_mbert_errors_also_xlmr": 0.821659215101838
+    "Chinese-English": {
+      "positions": 53728,
+      "xlmr_errors": 2219,
+      "mbert_errors": 2013,
+      "both_wrong": 1654,
+      "share_of_xlmr_errors_also_mbert": 0.7453808021631365,
+      "share_of_mbert_errors_also_xlmr": 0.821659215101838
+    },
+    "Japanese-English": {
+      "positions": 61046,
+      "xlmr_errors": 1415,
+      "mbert_errors": 1365,
+      "both_wrong": 1182,
+      "share_of_xlmr_errors_also_mbert": 0.8353356890459364,
+      "share_of_mbert_errors_also_xlmr": 0.865934065934066
+    },
+    "Korean-English": {
+      "positions": 36881,
+      "xlmr_errors": 1138,
+      "mbert_errors": 1104,
+      "both_wrong": 978,
+      "share_of_xlmr_errors_also_mbert": 0.859402460456942,
+      "share_of_mbert_errors_also_xlmr": 0.8858695652173914
+    },
+    "all case pairs": {
+      "positions": 151655,
+      "xlmr_errors": 4772,
+      "mbert_errors": 4482,
+      "both_wrong": 3814,
+      "share_of_xlmr_errors_also_mbert": 0.7992455993294216,
+      "share_of_mbert_errors_also_xlmr": 0.8509593931280678
+    }
   }
 }

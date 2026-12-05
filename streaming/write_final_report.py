@@ -19,7 +19,7 @@ Q = json.load(open(F / "qualitative.json"))
 NP = json.load(open(F / "nopeek_real.json"))
 TYPES = ["Intersentential", "Intrasentential", "Extra-sentential / Tag switching"]
 SHORT = {"Intersentential": "Inter", "Intrasentential": "Intra", "Extra-sentential / Tag switching": "Tag"}
-# XLM-R switch-only, from the teammate's report (pooled / 12-pair mean / sigma). To be confirmed by the XLM-R owner.
+# XLM-R switch-only, from the teammate's report (pooled / 12-pair mean / sigma); confirmed by the XLM-R owner.
 XLMR_SW_ONLY = (74.34, 74.57, 9.86)
 
 
@@ -214,11 +214,11 @@ w("| configuration | XLM-R pooled F1 | XLM-R 12-pair mean | XLM-R σ | mBERT poo
 w("|---|---|---|---|---|---|---|")
 w(f"| dual-head | {p(sw(x)['anticipatory_f1'])} | {p(sw(x)['pair_mean_f1'])} | {p(sw(x)['sigma_universality'])} | "
   f"{p(sw(d)['anticipatory_f1'])} | {p(sw(d)['pair_mean_f1'])} | {p(sw(d)['sigma_universality'])} |")
-w(f"| switch-only | {XLMR_SW_ONLY[0]:.2f}* | {XLMR_SW_ONLY[1]:.2f}* | {XLMR_SW_ONLY[2]:.2f}* | "
+w(f"| switch-only | {XLMR_SW_ONLY[0]:.2f} | {XLMR_SW_ONLY[1]:.2f} | {XLMR_SW_ONLY[2]:.2f} | "
   f"{p(sw(so)['anticipatory_f1'])} | {p(sw(so)['pair_mean_f1'])} | {p(sw(so)['sigma_universality'])} |")
 w("")
-w("\\* From the XLM-R report; to be confirmed by the XLM-R owner (we do not have the XLM-R switch-only predictions, so "
-  "these three values are not recomputed here and no bootstrap is run for the switch-only comparison).")
+w("XLM-R switch-only values are from the XLM-R report (confirmed by the XLM-R owner); we do not have those predictions, "
+  "so no bootstrap is run for the switch-only comparison.")
 w("")
 ahead = sum(sw(d)["per_pair_f1"][k] > sw(x)["per_pair_f1"][k] for k in sw(d)["per_pair_f1"])
 best = max(sw(d)["per_pair_f1"], key=sw(d)["per_pair_f1"].get)
@@ -301,18 +301,33 @@ w("The middle bin (3–6 words) is the weak class for every model: it is confuse
 w("")
 
 # 8 Qualitative
-w("## 8. Qualitative analysis (Chinese–English)")
+import csv  # noqa: E402
+
+GLOSS = {r["id"]: r["english_gloss_draft"] for r in csv.DictReader(open(F / "xlmr_cases.csv", encoding="utf-8-sig"))}
+GLOSS["zh:34:s2"] = "Wuhan Three Towns' defence was also strong, but Changchun still managed to score."
+w("## 8. Qualitative analysis (Chinese / Japanese / Korean – English)")
 w("")
-w("> **Pending the XLM-R owner's case ids.** The four cases in `Case_Analysis.html` were not available to us, so the "
-  "cases below are stand-ins chosen by the same four descriptions, **using XLM-R's predictions only** (shortest "
-  "matching sentence; mBERT never influenced the choice). Once the exact ids arrive, run "
-  "`python streaming/qualitative.py --cases <id>@<word_idx> ...` to regenerate this section for those positions.")
+w("Cases: the six CJK–English cases finalised by the XLM-R owner (3 correct switches, 3 false alarms; picked from the "
+  "XLM-R baseline's predictions for clear local language boundaries, not randomly sampled), plus `zh:34:s2` as a "
+  "missed-switch example. mBERT played no part in the selection. English glosses are from the XLM-R case sheet "
+  "(`xlmr_cases.csv`). The XLM-R probabilities below equal the ones in that sheet, so both reports use the same predictions.")
 w("")
-for c in Q["cases"]:
-    w(f"### {c['category']} — `{c['id']}`, word {c['word_idx']}")
+w("| # | case | pair (record type) | boundary: word t → next word | true switch | P XLM-R | P mBERT | XLM-R | mBERT |")
+w("|---|---|---|---|---|---|---|---|---|")
+for i, c in enumerate(Q["cases"], 1):
+    nxt = c["next_words"].split(" ")[0]
+    ox, om = c["category"].split(" / ")
+    w(f"| {i} | `{c['id']}` @{c['word_idx']} | {c['pair'].replace('-English', '')} ({SHORT.get(c['cs_type'], c['cs_type'])}) | "
+      f"{c['per_word'][c['word_idx']]['word']} → {nxt} | {c['sw_true']} | {c['p_xlmr']:.4f} | {c['p_mbert']:.4f} | "
+      f"{ox.replace('XLM-R ', '')} | {om.replace('mBERT ', '')} |")
+w("")
+w("Per-word switch probabilities (P = probability that the NEXT word is in the other language; ← t marks the case position):")
+w("")
+for i, c in enumerate(Q["cases"], 1):
+    w(f"### Case {i}: {c['category']} — `{c['id']}`, word {c['word_idx']}")
     w("")
-    w(f"Visible prefix: `{c['prefix']}` → unseen continuation: `{c['next_words']} …` · true switch = {c['sw_true']} · "
-      f"P(switch) XLM-R **{c['p_xlmr']:.4f}**, mBERT **{c['p_mbert']:.4f}**")
+    w(f"Visible prefix: `{c['prefix']}` → unseen continuation: `{c['next_words']} …`  ")
+    w(f"Gloss: *{GLOSS.get(c['id'], '')}*")
     w("")
     w("| idx | word | lang | true switch next | P XLM-R | P mBERT |")
     w("|---|---|---|---|---|---|")
@@ -323,23 +338,26 @@ for c in Q["cases"]:
         ts = "–" if q["sw_true"] is None else q["sw_true"]
         w(f"| {q['word_idx']} | {q['word']}{mark} | {q['lang']} | {ts} | {fx} | {fm} |")
     w("")
-w("Do the two models fail in the same place? Over all Chinese–English test positions of each category:")
+w("Do the two models fail in the same place? Error overlap over **all** test positions of the three pairs:")
 w("")
-w("| category | positions | mBERT makes the same decision as XLM-R | mean P XLM-R | mean P mBERT |")
-w("|---|---|---|---|---|")
-for k, v in Q["category_summary"].items():
-    if v["n_positions"]:
-        w(f"| {k} | {v['n_positions']:,} | {v['mbert_same_decision']:,} ({p(v['mbert_same_decision_rate'])}%) | "
-          f"{v['mean_p_xlmr']:.4f} | {v['mean_p_mbert']:.4f} |")
-o = Q["error_overlap"]
+w("| pair | positions | XLM-R errors | mBERT errors | both wrong | share of XLM-R errors | share of mBERT errors |")
+w("|---|---|---|---|---|---|---|")
+for k, v in Q["error_overlap"].items():
+    w(f"| {k} | {v['positions']:,} | {v['xlmr_errors']:,} | {v['mbert_errors']:,} | {v['both_wrong']:,} | "
+      f"{p(v['share_of_xlmr_errors_also_mbert'])}% | {p(v['share_of_mbert_errors_also_xlmr'])}% |")
+o = Q["error_overlap"]["all case pairs"]
+same = sum(c["category"].split(" / ")[0].split(" ")[1] == c["category"].split(" / ")[1].split(" ")[1] for c in Q["cases"])
 w("")
-w(f"Over all {o['zh_en_positions']:,} Chinese–English positions, XLM-R makes {o['xlmr_errors']:,} errors and mBERT "
-  f"{o['mbert_errors']:,}; {o['both_wrong']:,} are shared ({p(o['share_of_xlmr_errors_also_mbert'])}% of XLM-R's "
-  f"errors, {p(o['share_of_mbert_errors_also_xlmr'])}% of mBERT's). The two backbones largely fail at the same "
-  f"places: both fire on sentence-final punctuation (including false alarms where the next sentence stays in the "
-  f"same language) and both give near-zero probability to a switch right after a function word such as *but* or "
-  f"*the*. mBERT's probabilities at sentence boundaries are slightly lower on average, consistent with its higher precision "
-  f"and lower recall. Cases are illustrative, not a random sample; labels are silver.")
+w(f"**Yes, largely in the same places.** mBERT reaches the same outcome as XLM-R on {same} of {len(Q['cases'])} cases, "
+  f"and over all Chinese/Japanese/Korean–English test positions {p(o['share_of_xlmr_errors_also_mbert'])}% of XLM-R's "
+  f"errors are also mBERT errors ({p(o['share_of_mbert_errors_also_xlmr'])}% the other way). The cases show the shared "
+  f"pattern: both models fire on sentence- or clause-final punctuation (。 . , ，). That is right when the next "
+  f"sentence starts in English (cases 1–3). It is a false alarm when English only begins a few words later (case 4: "
+  f"照片， → 然后 → share; case 5: た。 → その日のスピーチは、 → political …; case 6: 예정이다. → 특히 … → injury "
+  f"prevention): the models anticipate a switch but cannot place it exactly. Without a punctuation cue (case 7: "
+  f"强， → but → 长春), short intra-sentence insertions get near-zero probability from both. The one visible "
+  f"difference is confidence: mBERT is less sure on case 4 (0.52 vs 0.88), consistent with its higher precision and "
+  f"lower recall overall. Cases are illustrative, not a random sample; labels are silver.")
 w("")
 
 # 9 Figures
@@ -364,15 +382,22 @@ w("`streaming/demo.py` reads text word by word and, after each word, runs the mo
 w("")
 w("```bash")
 w("cd streaming")
-w('python demo.py --run ../runs/kaggle_weights/runs/mbert_multi --device cpu \\')
-w('    --text "我今天下午有一个 meeting，然后 we can grab lunch together 如果你有空的话。"')
+w('python demo.py --run ../runs/kaggle_weights/runs/mbert_multi --device cpu --delay 0.4 --id zh:4329:s0   # test sentence + true answers')
+w('python demo.py --run ../runs/kaggle_weights/runs/mbert_multi --device cpu --text "我今天下午有一个 meeting，然后 we can grab lunch"   # any text')
 w("```")
 w("")
 w("CPU speed (MacBook Air M2, fanless, fp32, prefix re-encoded at every word, no KV cache): **≈ 33–39 ms per word** "
   "when run back-to-back on 15–20-word sentences, 45 ms/word mean on a 120-word input, up to ~70 ms/word when the "
-  "words are paced with `--delay`. Model loading takes a few seconds. Outputs of the three prepared prefixes "
-  "(zh–en, es–en, fr–en) are in `results/phase2/final/demo_outputs.txt`; a 27-second replay video of a real CPU run "
-  "is `results/phase2/final/demo_cpu.mp4`.")
+  "words are paced with `--delay`. Model loading takes a few seconds.")
+w("")
+w("With `--id`, the demo streams a test sentence and adds the **true answer** (does the next word really switch, and "
+  "the true duration bin) and a result column (correct / MISSED / FALSE ALARM). The last word has no next word, so it "
+  "is shown as `(end of text)` instead of a switch prediction. The demo uses three test sentences: two correct "
+  "sentence-boundary switches (`zh:4329:s0` 吗？ → so interesting!, switch right but duration bin wrong; `zh:7899:s2` "
+  "努力。 → The budget …, switch and duration right) and one sentence whose three intra-sentence switches are all "
+  "missed (`zh:34:s2` 强， → but → 长春 → still …). Outputs are in `results/phase2/final/demo_outputs.txt`; a 25-second "
+  "replay video of a real CPU run is `results/phase2/final/demo_cpu.mp4` (rendered from the recorded output with "
+  "the original per-word timing, not a screen capture; only the model-loading wait is shortened).")
 w("")
 
 # 10 Limitations
@@ -387,7 +412,7 @@ w("- **cs_type is record-level**, inherited from the source record, not an event
 w("- **No decoder model.** The planned Qwen2.5-3B (decoder-only) comparison was not run, so the report compares two "
   "encoder backbones made causal with a mask, not encoder vs decoder paradigms.")
 w("- SwitchLingua is a synthetic (LLM-generated) dataset; no claim is made about real conversational speech or text.")
-w("- XLM-R switch-only summary numbers are taken from the teammate's report, not recomputed.")
+w("- XLM-R switch-only summary numbers (confirmed by the XLM-R owner) are taken from their report, not recomputed here.")
 w("")
 w("## Files")
 w("")

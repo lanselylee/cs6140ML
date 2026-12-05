@@ -99,9 +99,9 @@ XLM-R vs mBERT summary:
 | configuration | XLM-R pooled F1 | XLM-R 12-pair mean | XLM-R σ | mBERT pooled F1 | mBERT 12-pair mean | mBERT σ |
 |---|---|---|---|---|---|---|
 | dual-head | 73.15 | 73.40 | 10.15 | 73.25 | 73.31 | 10.62 |
-| switch-only | 74.34* | 74.57* | 9.86* | 74.53 | 74.77 | 9.44 |
+| switch-only | 74.34 | 74.57 | 9.86 | 74.53 | 74.77 | 9.44 |
 
-\* From the XLM-R report; to be confirmed by the XLM-R owner (we do not have the XLM-R switch-only predictions, so these three values are not recomputed here and no bootstrap is run for the switch-only comparison).
+XLM-R switch-only values are from the XLM-R report (confirmed by the XLM-R owner); we do not have those predictions, so no bootstrap is run for the switch-only comparison.
 
 Both backbones rank the pairs almost identically (best Korean-English, worst Philippines-English); mBERT is slightly ahead on 7 of 12 pairs but further behind on the weakest ones (Philippines, Malay, Hindi), which is why its σ is higher. Removing the duration task lowers mBERT's σ by about 1.1 pp and lifts the weakest pair most (Philippines-English +4.93 pp vs dual-head).
 
@@ -168,48 +168,200 @@ Confusion matrix, mBERT duration-only (rows = true, columns = predicted):
 
 The middle bin (3–6 words) is the weak class for every model: it is confused in both directions, while short insertions and long stretches are recognised far more reliably.
 
-## 8. Qualitative analysis (Chinese–English)
+## 8. Qualitative analysis (Chinese / Japanese / Korean – English)
 
-> **Pending the XLM-R owner's case ids.** The four cases in `Case_Analysis.html` were not available to us, so the cases below are stand-ins chosen by the same four descriptions, **using XLM-R's predictions only** (shortest matching sentence; mBERT never influenced the choice). Once the exact ids arrive, run `python streaming/qualitative.py --cases <id>@<word_idx> ...` to regenerate this section for those positions.
+Cases: the six CJK–English cases finalised by the XLM-R owner (3 correct switches, 3 false alarms; picked from the XLM-R baseline's predictions for clear local language boundaries, not randomly sampled), plus `zh:34:s2` as a missed-switch example. mBERT played no part in the selection. English glosses are from the XLM-R case sheet (`xlmr_cases.csv`). The XLM-R probabilities below equal the ones in that sheet, so both reports use the same predictions.
 
-### A success at sentence boundary — `zh:4329:s0`, word 5
+| # | case | pair (record type) | boundary: word t → next word | true switch | P XLM-R | P mBERT | XLM-R | mBERT |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `zh:7899:s2` @13 | Chinese (Inter) | 努力。 → The | 1 | 0.9912 | 0.9937 | TP (correct switch) | TP (correct switch) |
+| 2 | `ja:7524:s1` @19 | Japanese (Intra) | ね, → so | 1 | 0.9975 | 0.9988 | TP (correct switch) | TP (correct switch) |
+| 3 | `ko:1051:s1` @6 | Korean (Intra) | 다행이야, → honestly | 1 | 0.9966 | 0.9875 | TP (correct switch) | TP (correct switch) |
+| 4 | `zh:1845:s3` @6 | Chinese (Intra) | 照片， → 然后 | 0 | 0.8755 | 0.5225 | FP (false alarm) | FP (false alarm) |
+| 5 | `ja:6526:s2` @12 | Japanese (Inter) | た。 → その | 0 | 0.9884 | 0.9902 | FP (false alarm) | FP (false alarm) |
+| 6 | `ko:6520:s0` @8 | Korean (Intra) | 예정이다. → 특히 | 0 | 0.9942 | 0.9879 | FP (false alarm) | FP (false alarm) |
+| 7 | `zh:34:s2` @6 | Chinese (Tag) | but → 长春 | 1 | 0.0310 | 0.0204 | FN (missed switch) | FN (missed switch) |
 
-Visible prefix: `你 知道《 阿荣 与 阿玉》 吗？` → unseen continuation: `so interesting! …` · true switch = 1 · P(switch) XLM-R **0.8399**, mBERT **0.6437**
+Per-word switch probabilities (P = probability that the NEXT word is in the other language; ← t marks the case position):
 
-| idx | word | lang | true switch next | P XLM-R | P mBERT |
-|---|---|---|---|---|---|
-| 0 | 你 | zh | 0 | 0.0009 | 0.0003 |
-| 1 | 知道《 | zh | 0 | 0.0473 | 0.0179 |
-| 2 | 阿荣 | zh | 0 | 0.0119 | 0.0114 |
-| 3 | 与 | zh | 0 | 0.0539 | 0.0723 |
-| 4 | 阿玉》 | zh | 0 | 0.0161 | 0.0025 |
-| 5 | 吗？ ← t | zh | 1 | 0.8399 | 0.6437 |
-| 6 | so | en | 0 | 0.0029 | 0.0088 |
-| 7 | interesting! | en | – |  |  |
+### Case 1: XLM-R TP (correct switch) / mBERT TP (correct switch) — `zh:7899:s2`, word 13
 
-### B false alarm at sentence boundary — `zh:6459:s7`, word 5
-
-Visible prefix: `"He really stood out, didn't he?` → unseen continuation: `His contribution was …` · true switch = 0 · P(switch) XLM-R **0.7322**, mBERT **0.4228**
+Visible prefix: `她 很 清楚 制作 一部 成功 的 动画 需要 大量 的 资金 和 努力。` → unseen continuation: `The budget for …`  
+Gloss: *She knows that producing a successful animation requires substantial funding and effort.*
 
 | idx | word | lang | true switch next | P XLM-R | P mBERT |
 |---|---|---|---|---|---|
-| 0 | "He | en | 0 | 0.0022 | 0.0017 |
-| 1 | really | en | 0 | 0.0087 | 0.0026 |
-| 2 | stood | en | 0 | 0.0066 | 0.0034 |
-| 3 | out, | en | 0 | 0.4898 | 0.3777 |
-| 4 | didn't | en | 0 | 0.0009 | 0.0005 |
-| 5 | he? ← t | en | 0 | 0.7322 | 0.4228 |
-| 6 | His | en | 0 | 0.0015 | 0.0006 |
-| 7 | contribution | en | 0 | 0.0138 | 0.0170 |
-| 8 | was | en | 0 | 0.0033 | 0.0045 |
-| 9 | crucial | en | 0 | 0.0563 | 0.0463 |
-| 10 | to | en | 0 | 0.0055 | 0.0035 |
-| 11 | our | en | 0 | 0.0016 | 0.0008 |
-| 12 | win." | en | – |  |  |
+| 0 | 她 | zh | 0 | 0.0016 | 0.0002 |
+| 1 | 很 | zh | 0 | 0.0104 | 0.0097 |
+| 2 | 清楚 | zh | 0 | 0.0210 | 0.0089 |
+| 3 | 制作 | zh | 0 | 0.0326 | 0.0109 |
+| 4 | 一部 | zh | 0 | 0.0694 | 0.0284 |
+| 5 | 成功 | zh | 0 | 0.0105 | 0.0031 |
+| 6 | 的 | zh | 0 | 0.0549 | 0.0275 |
+| 7 | 动画 | zh | 0 | 0.0112 | 0.0115 |
+| 8 | 需要 | zh | 0 | 0.0592 | 0.0543 |
+| 9 | 大量 | zh | 0 | 0.0502 | 0.0421 |
+| 10 | 的 | zh | 0 | 0.1642 | 0.0523 |
+| 11 | 资金 | zh | 0 | 0.0218 | 0.0257 |
+| 12 | 和 | zh | 0 | 0.0535 | 0.0200 |
+| 13 | 努力。 ← t | zh | 1 | 0.9912 | 0.9937 |
+| 14 | The | en | 0 | 0.0003 | 0.0002 |
+| 15 | budget | en | 0 | 0.0009 | 0.0002 |
+| 16 | for | en | 0 | 0.0009 | 0.0008 |
+| 17 | Arcane | en | 0 | 0.0013 | 0.0001 |
+| 18 | was | en | 0 | 0.0002 | 0.0002 |
+| 19 | incredibly | en | 0 | 0.0002 | 0.0001 |
+| 20 | high, | en | 0 | 0.0182 | 0.0041 |
+| 21 | about $ | en | 0 | 0.0152 | 0.0056 |
+| 22 | 250 | en | 0 | 0.0053 | 0.0008 |
+| 23 | million. | en | – |  |  |
 
-### C missed switch after 'but' — `zh:34:s2`, word 6
+### Case 2: XLM-R TP (correct switch) / mBERT TP (correct switch) — `ja:7524:s1`, word 19
 
-Visible prefix: `武汉三镇 的 防守 也 很 强， but` → unseen continuation: `长春 still managed …` · true switch = 1 · P(switch) XLM-R **0.0310**, mBERT **0.0204**
+Visible prefix: `予防 の 継続 が 大切 だ と わかっ て い て も、 忙しい と つい 忘れ がち だ よ ね,` → unseen continuation: `so maybe we …`  
+Gloss: *Even knowing that continued prevention matters, we tend to forget when busy.*
+
+| idx | word | lang | true switch next | P XLM-R | P mBERT |
+|---|---|---|---|---|---|
+| 0 | 予防 | ja | 0 | 0.0019 | 0.0043 |
+| 1 | の | ja | 0 | 0.0045 | 0.0091 |
+| 2 | 継続 | ja | 0 | 0.0008 | 0.0015 |
+| 3 | が | ja | 0 | 0.0097 | 0.0063 |
+| 4 | 大切 | ja | 0 | 0.0009 | 0.0013 |
+| 5 | だ | ja | 0 | 0.0003 | 0.0001 |
+| 6 | と | ja | 0 | 0.0023 | 0.0008 |
+| 7 | わかっ | ja | 0 | 0.0002 | 0.0002 |
+| 8 | て | ja | 0 | 0.0028 | 0.0015 |
+| 9 | い | ja | 0 | 0.0002 | 0.0005 |
+| 10 | て | ja | 0 | 0.0040 | 0.0111 |
+| 11 | も、 | ja | 0 | 0.4989 | 0.4259 |
+| 12 | 忙しい | ja | 0 | 0.0032 | 0.0022 |
+| 13 | と | ja | 0 | 0.0068 | 0.0035 |
+| 14 | つい | ja | 0 | 0.0018 | 0.0006 |
+| 15 | 忘れ | ja | 0 | 0.0003 | 0.0004 |
+| 16 | がち | ja | 0 | 0.0003 | 0.0002 |
+| 17 | だ | ja | 0 | 0.0004 | 0.0002 |
+| 18 | よ | ja | 0 | 0.0006 | 0.0004 |
+| 19 | ね, ← t | ja | 1 | 0.9975 | 0.9988 |
+| 20 | so | en | 0 | 0.0021 | 0.0014 |
+| 21 | maybe | en | 0 | 0.0295 | 0.0135 |
+| 22 | we | en | 0 | 0.0001 | 0.0002 |
+| 23 | should | en | 0 | 0.0003 | 0.0004 |
+| 24 | develop | en | 0 | 0.0016 | 0.0133 |
+| 25 | a | en | 0 | 0.0006 | 0.0012 |
+| 26 | better | en | 0 | 0.0006 | 0.0011 |
+| 27 | reminder | en | 0 | 0.0112 | 0.0146 |
+| 28 | system. | en | – |  |  |
+
+### Case 3: XLM-R TP (correct switch) / mBERT TP (correct switch) — `ko:1051:s1`, word 6
+
+Visible prefix: `미오치치가 갈비뼈가 안 부러졌다고 해서 정말 다행이야,` → unseen continuation: `honestly I was …`  
+Gloss: *It is a relief that Miocic did not break his ribs.*
+
+| idx | word | lang | true switch next | P XLM-R | P mBERT |
+|---|---|---|---|---|---|
+| 0 | 미오치치가 | ko | 0 | 0.0489 | 0.0424 |
+| 1 | 갈비뼈가 | ko | 0 | 0.0213 | 0.0047 |
+| 2 | 안 | ko | 0 | 0.0016 | 0.0005 |
+| 3 | 부러졌다고 | ko | 0 | 0.0012 | 0.0004 |
+| 4 | 해서 | ko | 0 | 0.0195 | 0.0049 |
+| 5 | 정말 | ko | 0 | 0.0178 | 0.0202 |
+| 6 | 다행이야, ← t | ko | 1 | 0.9966 | 0.9875 |
+| 7 | honestly | en | 0 | 0.4851 | 0.5744 |
+| 8 | I | en | 0 | 0.0002 | 0.0001 |
+| 9 | was | en | 0 | 0.0002 | 0.0001 |
+| 10 | so | en | 0 | 0.0003 | 0.0004 |
+| 11 | worried | en | 0 | 0.0093 | 0.0038 |
+| 12 | about | en | 0 | 0.0021 | 0.0020 |
+| 13 | him. | en | – |  |  |
+
+### Case 4: XLM-R FP (false alarm) / mBERT FP (false alarm) — `zh:1845:s3`, word 6
+
+Visible prefix: `如果 天气 好 的话， 我会 拍些 照片，` → unseen continuation: `然后 share them …`  
+Gloss: *If the weather is good, I will take some photos, then share them with my friends.*
+
+| idx | word | lang | true switch next | P XLM-R | P mBERT |
+|---|---|---|---|---|---|
+| 0 | 如果 | zh | 0 | 0.0308 | 0.0291 |
+| 1 | 天气 | zh | 0 | 0.0021 | 0.0013 |
+| 2 | 好 | zh | 0 | 0.0020 | 0.0016 |
+| 3 | 的话， | zh | 0 | 0.2723 | 0.1191 |
+| 4 | 我会 | zh | 0 | 0.0107 | 0.0334 |
+| 5 | 拍些 | zh | 0 | 0.1174 | 0.0660 |
+| 6 | 照片， ← t | zh | 0 | 0.8755 | 0.5225 |
+| 7 | 然后 | zh | 1 | 0.3246 | 0.2257 |
+| 8 | share | en | 0 | 0.5080 | 0.0808 |
+| 9 | them | en | 0 | 0.2314 | 0.0582 |
+| 10 | with | en | 0 | 0.0337 | 0.0119 |
+| 11 | my | en | 0 | 0.0118 | 0.0038 |
+| 12 | friends。 | en | – |  |  |
+
+### Case 5: XLM-R FP (false alarm) / mBERT FP (false alarm) — `ja:6526:s2`, word 12
+
+Visible prefix: `多く の 聴衆 が その 意見 に 耳 を 傾け て い た。` → unseen continuation: `その 日 の …`  
+Gloss: *Many listeners paid attention to that opinion. The speech that day blended political strategy and personal conviction.*
+
+| idx | word | lang | true switch next | P XLM-R | P mBERT |
+|---|---|---|---|---|---|
+| 0 | 多く | ja | 0 | 0.0015 | 0.0006 |
+| 1 | の | ja | 0 | 0.0084 | 0.0122 |
+| 2 | 聴衆 | ja | 0 | 0.0018 | 0.0005 |
+| 3 | が | ja | 0 | 0.0143 | 0.0355 |
+| 4 | その | ja | 0 | 0.0168 | 0.0178 |
+| 5 | 意見 | ja | 0 | 0.0009 | 0.0001 |
+| 6 | に | ja | 0 | 0.0050 | 0.0013 |
+| 7 | 耳 | ja | 0 | 0.0007 | 0.0002 |
+| 8 | を | ja | 0 | 0.0025 | 0.0005 |
+| 9 | 傾け | ja | 0 | 0.0003 | 0.0001 |
+| 10 | て | ja | 0 | 0.0024 | 0.0022 |
+| 11 | い | ja | 0 | 0.0001 | 0.0003 |
+| 12 | た。 ← t | ja | 0 | 0.9884 | 0.9902 |
+| 13 | その | ja | 0 | 0.2160 | 0.2430 |
+| 14 | 日 | ja | 0 | 0.0794 | 0.2299 |
+| 15 | の | ja | 0 | 0.2068 | 0.1367 |
+| 16 | スピーチ | ja | 0 | 0.0230 | 0.0607 |
+| 17 | は、 | ja | 1 | 0.4935 | 0.5635 |
+| 18 | political | en | 0 | 0.0685 | 0.0027 |
+| 19 | strategy | en | 0 | 0.8132 | 0.8446 |
+| 20 | and | en | 0 | 0.0310 | 0.0015 |
+| 21 | personal | en | 0 | 0.0780 | 0.0002 |
+| 22 | conviction | en | 0 | 0.7672 | 0.6273 |
+| 23 | seemed | en | 0 | 0.0057 | 0.0008 |
+| 24 | to | en | 0 | 0.0029 | 0.0005 |
+| 25 | blend | en | 0 | 0.0122 | 0.0016 |
+| 26 | together | en | 0 | 0.0415 | 0.0397 |
+| 27 | seamlessly. | en | – |  |  |
+
+### Case 6: XLM-R FP (false alarm) / mBERT FP (false alarm) — `ko:6520:s0`, word 8
+
+Visible prefix: `여자 선수들은 경기력 향상을 위해 훈련 계획을 조정할 예정이다.` → unseen continuation: `특히 팀 미팅에서는 …`  
+Gloss: *The female athletes will adjust their training plans to improve performance.*
+
+| idx | word | lang | true switch next | P XLM-R | P mBERT |
+|---|---|---|---|---|---|
+| 0 | 여자 | ko | 0 | 0.0037 | 0.0071 |
+| 1 | 선수들은 | ko | 0 | 0.0349 | 0.0276 |
+| 2 | 경기력 | ko | 0 | 0.0019 | 0.0009 |
+| 3 | 향상을 | ko | 0 | 0.0011 | 0.0008 |
+| 4 | 위해 | ko | 0 | 0.0348 | 0.0282 |
+| 5 | 훈련 | ko | 0 | 0.0012 | 0.0013 |
+| 6 | 계획을 | ko | 0 | 0.0010 | 0.0014 |
+| 7 | 조정할 | ko | 0 | 0.0005 | 0.0002 |
+| 8 | 예정이다. ← t | ko | 0 | 0.9942 | 0.9879 |
+| 9 | 특히 | ko | 0 | 0.6591 | 0.6914 |
+| 10 | 팀 | ko | 0 | 0.0098 | 0.0217 |
+| 11 | 미팅에서는 | ko | 1 | 0.3763 | 0.2062 |
+| 12 | injury | en | 0 | 0.4274 | 0.4472 |
+| 13 | prevention | en | 0 | 0.8568 | 0.8347 |
+| 14 | strategies | en | 1 | 0.9368 | 0.9560 |
+| 15 | 를 | ko | 0 | 0.0084 | 0.0105 |
+| 16 | 강조할 | ko | 0 | 0.0017 | 0.0004 |
+| 17 | 것이다. | ko | – |  |  |
+
+### Case 7: XLM-R FN (missed switch) / mBERT FN (missed switch) — `zh:34:s2`, word 6
+
+Visible prefix: `武汉三镇 的 防守 也 很 强， but` → unseen continuation: `长春 still managed …`  
+Gloss: *Wuhan Three Towns' defence was also strong, but Changchun still managed to score.*
 
 | idx | word | lang | true switch next | P XLM-R | P mBERT |
 |---|---|---|---|---|---|
@@ -226,43 +378,16 @@ Visible prefix: `武汉三镇 的 防守 也 很 强， but` → unseen continua
 | 10 | to | en | 0 | 0.0039 | 0.0032 |
 | 11 | score. | en | – |  |  |
 
-### D missed short insertion after 'the' — `zh:1590:s3`, word 13
+Do the two models fail in the same place? Error overlap over **all** test positions of the three pairs:
 
-Visible prefix: `未来 的 外交 策略 必须 保持 灵活 和 审慎， so I will weigh the` → unseen continuation: `利弊 carefully before …` · true switch = 1 · P(switch) XLM-R **0.0011**, mBERT **0.0009**
+| pair | positions | XLM-R errors | mBERT errors | both wrong | share of XLM-R errors | share of mBERT errors |
+|---|---|---|---|---|---|---|
+| Chinese-English | 53,728 | 2,219 | 2,013 | 1,654 | 74.54% | 82.17% |
+| Japanese-English | 61,046 | 1,415 | 1,365 | 1,182 | 83.53% | 86.59% |
+| Korean-English | 36,881 | 1,138 | 1,104 | 978 | 85.94% | 88.59% |
+| all case pairs | 151,655 | 4,772 | 4,482 | 3,814 | 79.92% | 85.10% |
 
-| idx | word | lang | true switch next | P XLM-R | P mBERT |
-|---|---|---|---|---|---|
-| 0 | 未来 | zh | 0 | 0.0048 | 0.0148 |
-| 1 | 的 | zh | 0 | 0.0226 | 0.0395 |
-| 2 | 外交 | zh | 0 | 0.0012 | 0.0007 |
-| 3 | 策略 | zh | 0 | 0.0133 | 0.0177 |
-| 4 | 必须 | zh | 0 | 0.0111 | 0.0077 |
-| 5 | 保持 | zh | 0 | 0.0631 | 0.0440 |
-| 6 | 灵活 | zh | 0 | 0.0075 | 0.0291 |
-| 7 | 和 | zh | 0 | 0.0379 | 0.0117 |
-| 8 | 审慎， | zh | 1 | 0.7510 | 0.5523 |
-| 9 | so | en | 0 | 0.0089 | 0.0102 |
-| 10 | I | en | 0 | 0.0006 | 0.0006 |
-| 11 | will | en | 0 | 0.0002 | 0.0001 |
-| 12 | weigh | en | 0 | 0.0005 | 0.0017 |
-| 13 | the ← t | en | 1 | 0.0011 | 0.0009 |
-| 14 | 利弊 | zh | 1 | 0.0121 | 0.0491 |
-| 15 | carefully | en | 0 | 0.0170 | 0.0121 |
-| 16 | before | en | 1 | 0.0045 | 0.0052 |
-| 17 | 做出 | zh | 0 | 0.0097 | 0.0134 |
-| 18 | 最终 | zh | 0 | 0.0058 | 0.0060 |
-| 19 | 决定。 | zh | – |  |  |
-
-Do the two models fail in the same place? Over all Chinese–English test positions of each category:
-
-| category | positions | mBERT makes the same decision as XLM-R | mean P XLM-R | mean P mBERT |
-|---|---|---|---|---|
-| A success at sentence boundary | 1,077 | 1,070 (99.35%) | 0.9695 | 0.9650 |
-| B false alarm at sentence boundary | 35 | 32 (91.43%) | 0.8815 | 0.8335 |
-| C missed switch after 'but' | 3 | 3 (100.00%) | 0.0173 | 0.0167 |
-| D missed short insertion after 'the' | 1 | 1 (100.00%) | 0.0011 | 0.0009 |
-
-Over all 53,728 Chinese–English positions, XLM-R makes 2,219 errors and mBERT 2,013; 1,654 are shared (74.54% of XLM-R's errors, 82.17% of mBERT's). The two backbones largely fail at the same places: both fire on sentence-final punctuation (including false alarms where the next sentence stays in the same language) and both give near-zero probability to a switch right after a function word such as *but* or *the*. mBERT's probabilities at sentence boundaries are slightly lower on average, consistent with its higher precision and lower recall. Cases are illustrative, not a random sample; labels are silver.
+**Yes, largely in the same places.** mBERT reaches the same outcome as XLM-R on 7 of 7 cases, and over all Chinese/Japanese/Korean–English test positions 79.92% of XLM-R's errors are also mBERT errors (85.10% the other way). The cases show the shared pattern: both models fire on sentence- or clause-final punctuation (。 . , ，). That is right when the next sentence starts in English (cases 1–3). It is a false alarm when English only begins a few words later (case 4: 照片， → 然后 → share; case 5: た。 → その日のスピーチは、 → political …; case 6: 예정이다. → 특히 … → injury prevention): the models anticipate a switch but cannot place it exactly. Without a punctuation cue (case 7: 强， → but → 长春), short intra-sentence insertions get near-zero probability from both. The one visible difference is confidence: mBERT is less sure on case 4 (0.52 vs 0.88), consistent with its higher precision and lower recall overall. Cases are illustrative, not a random sample; labels are silver.
 
 ## 9. Figures
 
@@ -288,11 +413,13 @@ Over all 53,728 Chinese–English positions, XLM-R makes 2,219 errors and mBERT 
 
 ```bash
 cd streaming
-python demo.py --run ../runs/kaggle_weights/runs/mbert_multi --device cpu \
-    --text "我今天下午有一个 meeting，然后 we can grab lunch together 如果你有空的话。"
+python demo.py --run ../runs/kaggle_weights/runs/mbert_multi --device cpu --delay 0.4 --id zh:4329:s0   # test sentence + true answers
+python demo.py --run ../runs/kaggle_weights/runs/mbert_multi --device cpu --text "我今天下午有一个 meeting，然后 we can grab lunch"   # any text
 ```
 
-CPU speed (MacBook Air M2, fanless, fp32, prefix re-encoded at every word, no KV cache): **≈ 33–39 ms per word** when run back-to-back on 15–20-word sentences, 45 ms/word mean on a 120-word input, up to ~70 ms/word when the words are paced with `--delay`. Model loading takes a few seconds. Outputs of the three prepared prefixes (zh–en, es–en, fr–en) are in `results/phase2/final/demo_outputs.txt`; a 27-second replay video of a real CPU run is `results/phase2/final/demo_cpu.mp4`.
+CPU speed (MacBook Air M2, fanless, fp32, prefix re-encoded at every word, no KV cache): **≈ 33–39 ms per word** when run back-to-back on 15–20-word sentences, 45 ms/word mean on a 120-word input, up to ~70 ms/word when the words are paced with `--delay`. Model loading takes a few seconds.
+
+With `--id`, the demo streams a test sentence and adds the **true answer** (does the next word really switch, and the true duration bin) and a result column (correct / MISSED / FALSE ALARM). The last word has no next word, so it is shown as `(end of text)` instead of a switch prediction. The demo uses three test sentences: two correct sentence-boundary switches (`zh:4329:s0` 吗？ → so interesting!, switch right but duration bin wrong; `zh:7899:s2` 努力。 → The budget …, switch and duration right) and one sentence whose three intra-sentence switches are all missed (`zh:34:s2` 强， → but → 长春 → still …). Outputs are in `results/phase2/final/demo_outputs.txt`; a 25-second replay video of a real CPU run is `results/phase2/final/demo_cpu.mp4` (rendered from the recorded output with the original per-word timing, not a screen capture; only the model-loading wait is shortened).
 
 ## 10. Limitations
 
@@ -301,7 +428,7 @@ CPU speed (MacBook Air M2, fanless, fp32, prefix re-encoded at every word, no KV
 - **cs_type is record-level**, inherited from the source record, not an event-level label of each switch; the by-type tables compare record groups, not switch types.
 - **No decoder model.** The planned Qwen2.5-3B (decoder-only) comparison was not run, so the report compares two encoder backbones made causal with a mask, not encoder vs decoder paradigms.
 - SwitchLingua is a synthetic (LLM-generated) dataset; no claim is made about real conversational speech or text.
-- XLM-R switch-only summary numbers are taken from the teammate's report, not recomputed.
+- XLM-R switch-only summary numbers (confirmed by the XLM-R owner) are taken from their report, not recomputed here.
 
 ## Files
 
