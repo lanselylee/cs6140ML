@@ -432,4 +432,4 @@ With `--id`, the demo streams a test sentence and adds the **true answer** (does
 
 ## Files
 
-`results/phase2/final/`: `performance_mbert_{dual_head,switch_only,duration_only}.json` (team format), `metrics_all.json` (every number above, unrounded), `per_pair_f1.csv`, `bootstrap_*.json`, `qualitative.{json,md}`, `nopeek_real.json`, `demo_outputs.txt`, `demo_cpu.mp4`, `figures/`. Predictions: `results/phase2/mbert/preds_{val,test}.csv.gz`, `results/phase2/single_task/*/preds_*.csv.gz`.
+`results/phase2/final/`: `performance_mbert_{dual_head,switch_only,duration_only}.json` (team format; field names and order identical to the XLM-R `performance_json/`), `metrics_all.json` (every number above, unrounded), `per_pair_f1.csv`, `bootstrap_*.json`, `qualitative.{json,md}`, `nopeek_real.json`, `demo_outputs.txt`, `demo_cpu.mp4`, `figures/`. Predictions: `results/phase2/mbert/preds_{val,test}.csv.gz`, `results/phase2/single_task/*/preds_*.csv.gz`.

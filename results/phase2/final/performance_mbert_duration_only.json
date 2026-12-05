@@ -2,36 +2,57 @@
   "model": "google-bert/bert-base-multilingual-cased",
   "config": "duration_only",
   "checkpoint_step": 40000,
-  "selection_rule": "max val duration macro-F1; evaluated every 10k steps + epoch ends",
-  "threshold": 0.5,
+  "selection_rule": "validation duration macro-F1",
+  "threshold": null,
   "seed": 6130,
   "data": "Shared_Phase1_Common12_v4",
   "test": {
-    "n_positions": 481277,
-    "n_true_switches": 38972,
     "anticipatory_f1": null,
-    "precision": null,
-    "recall": null,
     "duration_accuracy": 0.6559324643333675,
     "duration_macro_f1": 0.6161510532665954,
     "macro_avg_accuracy_3type": null,
     "macro_avg_accuracy_2type": null,
-    "per_pair_f1": null,
     "pair_mean_f1": null,
     "sigma_universality": null,
+    "per_pair_f1": null,
     "per_type": {
-      "Intersentential": {
+      "Extra-sentential / Tag switching": {
+        "positions": 13206,
+        "true_switches": 13206,
+        "switch_rate": 1.0,
         "f1": null,
-        "accuracy": null
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "always_no_switch_accuracy": null,
+        "duration_accuracy": 0.6803725579282145
+      },
+      "Intersentential": {
+        "positions": 10612,
+        "true_switches": 10612,
+        "switch_rate": 1.0,
+        "f1": null,
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "always_no_switch_accuracy": null,
+        "duration_accuracy": 0.8095552205050885
       },
       "Intrasentential": {
+        "positions": 15154,
+        "true_switches": 15154,
+        "switch_rate": 1.0,
         "f1": null,
-        "accuracy": null
-      },
-      "Extra-sentential / Tag switching": {
-        "f1": null,
-        "accuracy": null
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "always_no_switch_accuracy": null,
+        "duration_accuracy": 0.5270555628876864
       }
-    }
+    },
+    "n_positions": 481277,
+    "n_true_switches": 38972,
+    "precision": null,
+    "recall": null
   }
 }

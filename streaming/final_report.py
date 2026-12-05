@@ -50,10 +50,10 @@ FILES = {
 TRAINED = {"dual_head": ("switch", "duration"), "switch_only": ("switch",), "duration_only": ("duration",),
            "multi_switch_selected": ("switch", "duration")}
 STEP = {"dual_head": 40000, "switch_only": 40000, "duration_only": 40000, "multi_switch_selected": 43380}
-RULE = {
-    "dual_head": "max mean(val switch F1 @0.5, val duration macro-F1); evaluated every 10k steps + epoch ends",
-    "switch_only": "max val switch F1 @0.5; evaluated every 10k steps + epoch ends",
-    "duration_only": "max val duration macro-F1; evaluated every 10k steps + epoch ends",
+RULE = {  # same wording as the XLM-R performance JSONs
+    "dual_head": "mean of validation switch F1 and duration macro-F1",
+    "switch_only": "validation switch F1",
+    "duration_only": "validation duration macro-F1",
     "multi_switch_selected": "dual-head run, checkpoint with max val switch F1 @0.5",
 }
 
@@ -102,7 +102,8 @@ def duration_block(df):
 
 
 def metrics(df, trained):
-    m = {"n_positions": int(len(df)), "n_true_switches": int(df.sw_true.sum())}
+    m = {"n_positions": int(len(df)), "n_true_switches": int(df.sw_true.sum()),
+         "n_switches_by_type": {t: int(df[df.cs_type == t].sw_true.sum()) for t in TYPES}}
     m["switch"] = switch_block(df) if "switch" in trained else None
     m["duration"] = duration_block(df) if "duration" in trained else None
     return m
@@ -122,31 +123,46 @@ def cs_eval_check(cs_eval, path, m):
     return out
 
 
+def _per_type(m, t):
+    """Per-type block in the same layout as the XLM-R performance JSONs."""
+    sw, du = m["switch"], m["duration"]
+    if sw:
+        pt = sw["per_type"][t]
+        n, k = pt["n_positions"], pt["n_switches"]
+        return {"positions": n, "true_switches": k, "switch_rate": k / n, "f1": pt["f1"], "accuracy": pt["accuracy"],
+                "precision": pt["precision"], "recall": pt["recall"], "always_no_switch_accuracy": 1 - k / n,
+                "duration_accuracy": du["per_type_duration_accuracy"][t] if du else None}
+    # duration-only: like the XLM-R file, positions = the true-switch positions duration is scored on
+    k = m["n_switches_by_type"][t]
+    return {"positions": k, "true_switches": k, "switch_rate": 1.0, "f1": None, "accuracy": None, "precision": None,
+            "recall": None, "always_no_switch_accuracy": None, "duration_accuracy": du["per_type_duration_accuracy"][t]}
+
+
 def perf_json(name, m):
+    """Team Performance JSON; field names and order match the XLM-R supplement's performance_json/."""
     sw, du = m["switch"], m["duration"]
     return {
         "model": MODEL,
         "config": name,
         "checkpoint_step": STEP[name],
         "selection_rule": RULE[name],
-        "threshold": 0.5,
+        "threshold": 0.5 if sw else None,
         "seed": 6130,
         "data": "Shared_Phase1_Common12_v4",
         "test": {
-            "n_positions": m["n_positions"],
-            "n_true_switches": m["n_true_switches"],
             "anticipatory_f1": sw and sw["anticipatory_f1"],
-            "precision": sw and sw["precision"],
-            "recall": sw and sw["recall"],
             "duration_accuracy": du and du["duration_accuracy"],
             "duration_macro_f1": du and du["duration_macro_f1"],
             "macro_avg_accuracy_3type": sw and sw["macro_avg_accuracy_3type"],
             "macro_avg_accuracy_2type": sw and sw["macro_avg_accuracy_2type"],
-            "per_pair_f1": sw and sw["per_pair_f1"],
             "pair_mean_f1": sw and sw["pair_mean_f1"],
             "sigma_universality": sw and sw["sigma_universality"],
-            "per_type": {t: ({"f1": sw["per_type"][t]["f1"], "accuracy": sw["per_type"][t]["accuracy"]}
-                             if sw else {"f1": None, "accuracy": None}) for t in TYPES},
+            "per_pair_f1": sw and sw["per_pair_f1"],
+            "per_type": {t: _per_type(m, t) for t in sorted(TYPES)},
+            "n_positions": m["n_positions"],
+            "n_true_switches": m["n_true_switches"],
+            "precision": sw and sw["precision"],
+            "recall": sw and sw["recall"],
         },
     }
 

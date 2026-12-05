@@ -3,6 +3,11 @@
     "dual_head/val": {
       "n_positions": 478427,
       "n_true_switches": 38876,
+      "n_switches_by_type": {
+        "Intersentential": 10044,
+        "Intrasentential": 15241,
+        "Extra-sentential / Tag switching": 13591
+      },
       "switch": {
         "anticipatory_f1": 0.7347813822284909,
         "precision": 0.8133899575318511,
@@ -141,6 +146,11 @@
     "dual_head/test": {
       "n_positions": 481277,
       "n_true_switches": 38972,
+      "n_switches_by_type": {
+        "Intersentential": 10612,
+        "Intrasentential": 15154,
+        "Extra-sentential / Tag switching": 13206
+      },
       "switch": {
         "anticipatory_f1": 0.7324507606197747,
         "precision": 0.8128422567825515,
@@ -279,6 +289,11 @@
     "switch_only/val": {
       "n_positions": 478427,
       "n_true_switches": 38876,
+      "n_switches_by_type": {
+        "Intersentential": 10044,
+        "Intrasentential": 15241,
+        "Extra-sentential / Tag switching": 13591
+      },
       "switch": {
         "anticipatory_f1": 0.7462583340249537,
         "precision": 0.8071997127296666,
@@ -337,6 +352,11 @@
     "switch_only/test": {
       "n_positions": 481277,
       "n_true_switches": 38972,
+      "n_switches_by_type": {
+        "Intersentential": 10612,
+        "Intrasentential": 15154,
+        "Extra-sentential / Tag switching": 13206
+      },
       "switch": {
         "anticipatory_f1": 0.745260712656075,
         "precision": 0.8080901976071246,
@@ -395,6 +415,11 @@
     "duration_only/val": {
       "n_positions": 478427,
       "n_true_switches": 38876,
+      "n_switches_by_type": {
+        "Intersentential": 10044,
+        "Intrasentential": 15241,
+        "Extra-sentential / Tag switching": 13591
+      },
       "switch": null,
       "duration": {
         "duration_accuracy": 0.6570377610865316,
@@ -481,6 +506,11 @@
     "duration_only/test": {
       "n_positions": 481277,
       "n_true_switches": 38972,
+      "n_switches_by_type": {
+        "Intersentential": 10612,
+        "Intrasentential": 15154,
+        "Extra-sentential / Tag switching": 13206
+      },
       "switch": null,
       "duration": {
         "duration_accuracy": 0.6559324643333675,
@@ -567,6 +597,11 @@
     "multi_switch_selected/val": {
       "n_positions": 478427,
       "n_true_switches": 38876,
+      "n_switches_by_type": {
+        "Intersentential": 10044,
+        "Intrasentential": 15241,
+        "Extra-sentential / Tag switching": 13591
+      },
       "switch": {
         "anticipatory_f1": 0.7352145233128489,
         "precision": 0.8132015465203293,
@@ -705,6 +740,11 @@
     "multi_switch_selected/test": {
       "n_positions": 481277,
       "n_true_switches": 38972,
+      "n_switches_by_type": {
+        "Intersentential": 10612,
+        "Intrasentential": 15154,
+        "Extra-sentential / Tag switching": 13206
+      },
       "switch": {
         "anticipatory_f1": 0.7326397699399475,
         "precision": 0.8129262341237565,
@@ -843,6 +883,11 @@
     "xlmr_dual_head/test": {
       "n_positions": 481277,
       "n_true_switches": 38972,
+      "n_switches_by_type": {
+        "Intersentential": 10612,
+        "Intrasentential": 15154,
+        "Extra-sentential / Tag switching": 13206
+      },
       "switch": {
         "anticipatory_f1": 0.7315334092062142,
         "precision": 0.7855523161645611,

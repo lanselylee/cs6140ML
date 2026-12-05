@@ -416,7 +416,7 @@ w("- XLM-R switch-only summary numbers (confirmed by the XLM-R owner) are taken 
 w("")
 w("## Files")
 w("")
-w("`results/phase2/final/`: `performance_mbert_{dual_head,switch_only,duration_only}.json` (team format), "
+w("`results/phase2/final/`: `performance_mbert_{dual_head,switch_only,duration_only}.json` (team format; field names and order identical to the XLM-R `performance_json/`), "
   "`metrics_all.json` (every number above, unrounded), `per_pair_f1.csv`, `bootstrap_*.json`, `qualitative.{json,md}`, "
   "`nopeek_real.json`, `demo_outputs.txt`, `demo_cpu.mp4`, `figures/`. Predictions: `results/phase2/mbert/preds_{val,test}.csv.gz`, "
   "`results/phase2/single_task/*/preds_*.csv.gz`.")

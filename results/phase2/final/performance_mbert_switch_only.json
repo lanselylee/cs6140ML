@@ -2,20 +2,18 @@
   "model": "google-bert/bert-base-multilingual-cased",
   "config": "switch_only",
   "checkpoint_step": 40000,
-  "selection_rule": "max val switch F1 @0.5; evaluated every 10k steps + epoch ends",
+  "selection_rule": "validation switch F1",
   "threshold": 0.5,
   "seed": 6130,
   "data": "Shared_Phase1_Common12_v4",
   "test": {
-    "n_positions": 481277,
-    "n_true_switches": 38972,
     "anticipatory_f1": 0.745260712656075,
-    "precision": 0.8080901976071246,
-    "recall": 0.6914964589962024,
     "duration_accuracy": null,
     "duration_macro_f1": null,
     "macro_avg_accuracy_3type": 0.9610423825953126,
     "macro_avg_accuracy_2type": 0.9596871336796912,
+    "pair_mean_f1": 0.7476756458070541,
+    "sigma_universality": 0.09441592562612576,
     "per_pair_f1": {
       "Arabic-English": 0.7589707684228951,
       "Chinese-English": 0.739311084305053,
@@ -30,21 +28,44 @@
       "Russian-English": 0.68853591160221,
       "Spanish-English": 0.7944768985661179
     },
-    "pair_mean_f1": 0.7476756458070541,
-    "sigma_universality": 0.09441592562612576,
     "per_type": {
+      "Extra-sentential / Tag switching": {
+        "positions": 118906,
+        "true_switches": 13206,
+        "switch_rate": 0.11106251997376079,
+        "f1": 0.8263077295075361,
+        "accuracy": 0.9637528804265554,
+        "precision": 0.883184011026878,
+        "recall": 0.7763137967590489,
+        "always_no_switch_accuracy": 0.8889374800262392,
+        "duration_accuracy": null
+      },
       "Intersentential": {
+        "positions": 192322,
+        "true_switches": 10612,
+        "switch_rate": 0.05517829473487173,
         "f1": 0.8312709273547824,
-        "accuracy": 0.9819209450816859
+        "accuracy": 0.9819209450816859,
+        "precision": 0.8569284642321161,
+        "recall": 0.8071051639653223,
+        "always_no_switch_accuracy": 0.9448217052651283,
+        "duration_accuracy": null
       },
       "Intrasentential": {
+        "positions": 170049,
+        "true_switches": 15154,
+        "switch_rate": 0.08911549024104817,
         "f1": 0.6046096654275093,
-        "accuracy": 0.9374533222776964
-      },
-      "Extra-sentential / Tag switching": {
-        "f1": 0.8263077295075361,
-        "accuracy": 0.9637528804265554
+        "accuracy": 0.9374533222776964,
+        "precision": 0.6923207900561893,
+        "recall": 0.5366239936650389,
+        "always_no_switch_accuracy": 0.9108845097589519,
+        "duration_accuracy": null
       }
-    }
+    },
+    "n_positions": 481277,
+    "n_true_switches": 38972,
+    "precision": 0.8080901976071246,
+    "recall": 0.6914964589962024
   }
 }

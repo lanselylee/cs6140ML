@@ -2,20 +2,18 @@
   "model": "google-bert/bert-base-multilingual-cased",
   "config": "dual_head",
   "checkpoint_step": 40000,
-  "selection_rule": "max mean(val switch F1 @0.5, val duration macro-F1); evaluated every 10k steps + epoch ends",
+  "selection_rule": "mean of validation switch F1 and duration macro-F1",
   "threshold": 0.5,
   "seed": 6130,
   "data": "Shared_Phase1_Common12_v4",
   "test": {
-    "n_positions": 481277,
-    "n_true_switches": 38972,
     "anticipatory_f1": 0.7324507606197747,
-    "precision": 0.8128422567825515,
-    "recall": 0.6665298162783537,
     "duration_accuracy": 0.6593708303397311,
     "duration_macro_f1": 0.6210917083709212,
     "macro_avg_accuracy_3type": 0.9597586148260411,
     "macro_avg_accuracy_2type": 0.958829552602542,
+    "pair_mean_f1": 0.7331322490031672,
+    "sigma_universality": 0.10622535081594821,
     "per_pair_f1": {
       "Arabic-English": 0.7512834129934501,
       "Chinese-English": 0.724435318275154,
@@ -30,21 +28,44 @@
       "Russian-English": 0.6696492483894059,
       "Spanish-English": 0.7894453419493808
     },
-    "pair_mean_f1": 0.7331322490031672,
-    "sigma_universality": 0.10622535081594821,
     "per_type": {
+      "Extra-sentential / Tag switching": {
+        "positions": 118906,
+        "true_switches": 13206,
+        "switch_rate": 0.11106251997376079,
+        "f1": 0.8134096484055601,
+        "accuracy": 0.9616167392730393,
+        "precision": 0.8839523724897814,
+        "recall": 0.7532939572921399,
+        "always_no_switch_accuracy": 0.8889374800262392,
+        "duration_accuracy": 0.6849159472966834
+      },
       "Intersentential": {
+        "positions": 192322,
+        "true_switches": 10612,
+        "switch_rate": 0.05517829473487173,
         "f1": 0.8259355534847221,
-        "accuracy": 0.9815465729349736
+        "accuracy": 0.9815465729349736,
+        "precision": 0.8612048685690907,
+        "recall": 0.7934413871089333,
+        "always_no_switch_accuracy": 0.9448217052651283,
+        "duration_accuracy": 0.8129476064832265
       },
       "Intrasentential": {
+        "positions": 170049,
+        "true_switches": 15154,
+        "switch_rate": 0.08911549024104817,
         "f1": 0.5834355828220859,
-        "accuracy": 0.9361125322701104
-      },
-      "Extra-sentential / Tag switching": {
-        "f1": 0.8134096484055601,
-        "accuracy": 0.9616167392730393
+        "accuracy": 0.9361125322701104,
+        "precision": 0.6963207029104888,
+        "recall": 0.5020456645110202,
+        "always_no_switch_accuracy": 0.9108845097589519,
+        "duration_accuracy": 0.5295631516431305
       }
-    }
+    },
+    "n_positions": 481277,
+    "n_true_switches": 38972,
+    "precision": 0.8128422567825515,
+    "recall": 0.6665298162783537
   }
 }
