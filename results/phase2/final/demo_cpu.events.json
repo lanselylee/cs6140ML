@@ -1,0 +1,327 @@
+[
+ [
+  3.999999989900971e-06,
+  "$ python streaming/demo.py --run runs/kaggle_weights/runs/mbert_multi --device cpu --delay 0.3 --text \"我今天下午有一个 meeting，然后 we can grab lunch together 如果你有空的话。\"",
+  "cmd"
+ ],
+ [
+  1.20000399999999,
+  "model google-bert/bert-base-multilingual-cased (step 40000), device cpu, switch threshold 0.5",
+  "out"
+ ],
+ [
+  1.54247087499989,
+  "  t  word              P(switch next)                       anticipated duration",
+  "out"
+ ],
+ [
+  1.5920243339998708,
+  "  1  我                         0.000                       ",
+  "out"
+ ],
+ [
+  1.9763204170000792,
+  "  2  今天下午                   0.010                       ",
+  "out"
+ ],
+ [
+  2.3556648749997295,
+  "  3  有                         0.010                       ",
+  "out"
+ ],
+ [
+  2.7395794589999243,
+  "  4  一个                       0.041  #                    ",
+  "out"
+ ],
+ [
+  3.1240594170000806,
+  "  5  meeting，                  0.950  ###################  SWITCH -> 7+ words (0.48)",
+  "out"
+ ],
+ [
+  3.5094366669997727,
+  "  6  然后                       0.102  ##                   ",
+  "out"
+ ],
+ [
+  3.8934303749999346,
+  "  7  we                         0.001                       ",
+  "out"
+ ],
+ [
+  4.275231249999888,
+  "  8  can                        0.003                       ",
+  "out"
+ ],
+ [
+  4.663386625000112,
+  "  9  grab                       0.014                       ",
+  "out"
+ ],
+ [
+  5.049667500000123,
+  " 10  lunch                      0.034  #                    ",
+  "out"
+ ],
+ [
+  5.440169124999739,
+  " 11  together                   0.164  ###                  ",
+  "out"
+ ],
+ [
+  5.825117791999856,
+  " 12  如果                       0.066  #                    ",
+  "out"
+ ],
+ [
+  6.211771791999763,
+  " 13  你                         0.037  #                    ",
+  "out"
+ ],
+ [
+  6.591866083999958,
+  " 14  有空                       0.050  #                    ",
+  "out"
+ ],
+ [
+  6.976046167000004,
+  " 15  的话。                     0.383  ########             ",
+  "out"
+ ],
+ [
+  7.281324875000064,
+  "[15 words on cpu: mean 77.5 ms/word, median 79.2 ms, max 85.4 ms]",
+  "out"
+ ],
+ [
+  7.66611754200012,
+  "",
+  "out"
+ ],
+ [
+  7.666134750000038,
+  "$ python streaming/demo.py --run runs/kaggle_weights/runs/mbert_multi --device cpu --delay 0.3 --text \"Ayer fui al mercado con mi hermana and we bought so many fresh vegetables para la cena de esta noche.\"",
+  "cmd"
+ ],
+ [
+  8.866134750000038,
+  "model google-bert/bert-base-multilingual-cased (step 40000), device cpu, switch threshold 0.5",
+  "out"
+ ],
+ [
+  8.866817209000056,
+  "  t  word              P(switch next)                       anticipated duration",
+  "out"
+ ],
+ [
+  8.919302292000248,
+  "  1  Ayer                       0.000                       ",
+  "out"
+ ],
+ [
+  9.300375458999861,
+  "  2  fui                        0.004                       ",
+  "out"
+ ],
+ [
+  9.681385042000239,
+  "  3  al                         0.015                       ",
+  "out"
+ ],
+ [
+  10.056368750000184,
+  "  4  mercado                    0.005                       ",
+  "out"
+ ],
+ [
+  10.432766917000118,
+  "  5  con                        0.010                       ",
+  "out"
+ ],
+ [
+  10.811382000000231,
+  "  6  mi                         0.005                       ",
+  "out"
+ ],
+ [
+  11.190921667000021,
+  "  7  hermana                    0.007                       ",
+  "out"
+ ],
+ [
+  11.571184041999823,
+  "  8  and                        0.033  #                    ",
+  "out"
+ ],
+ [
+  11.941207959000076,
+  "  9  we                         0.010                       ",
+  "out"
+ ],
+ [
+  12.316987584000254,
+  " 10  bought                     0.009                       ",
+  "out"
+ ],
+ [
+  12.69709825000009,
+  " 11  so                         0.011                       ",
+  "out"
+ ],
+ [
+  13.07446608399996,
+  " 12  many                       0.055  #                    ",
+  "out"
+ ],
+ [
+  13.452438749999965,
+  " 13  fresh                      0.062  #                    ",
+  "out"
+ ],
+ [
+  13.829919084000176,
+  " 14  vegetables                 0.168  ###                  ",
+  "out"
+ ],
+ [
+  14.173319959000219,
+  " 15  para                       0.005                       ",
+  "out"
+ ],
+ [
+  14.513828958999875,
+  " 16  la                         0.005                       ",
+  "out"
+ ],
+ [
+  14.853006084000208,
+  " 17  cena                       0.008                       ",
+  "out"
+ ],
+ [
+  15.22956141700015,
+  " 18  de                         0.040  #                    ",
+  "out"
+ ],
+ [
+  15.610291792000135,
+  " 19  esta                       0.012                       ",
+  "out"
+ ],
+ [
+  15.989657125000031,
+  " 20  noche.                     0.750  ###############      SWITCH -> 7+ words (0.60)",
+  "out"
+ ],
+ [
+  16.29499925000018,
+  "[20 words on cpu: mean 66.3 ms/word, median 72.4 ms, max 76.0 ms]",
+  "out"
+ ],
+ [
+  16.675811500000144,
+  "",
+  "out"
+ ],
+ [
+  16.675820333999944,
+  "$ python streaming/demo.py --run runs/kaggle_weights/runs/mbert_multi --device cpu --delay 0.3 --text \"Je pense que this project is really interesting, mais on doit le finir avant vendredi.\"",
+  "cmd"
+ ],
+ [
+  17.875820333999947,
+  "model google-bert/bert-base-multilingual-cased (step 40000), device cpu, switch threshold 0.5",
+  "out"
+ ],
+ [
+  17.876469250999982,
+  "  t  word              P(switch next)                       anticipated duration",
+  "out"
+ ],
+ [
+  17.93341758400002,
+  "  1  Je                         0.000                       ",
+  "out"
+ ],
+ [
+  18.316303292999784,
+  "  2  pense                      0.000                       ",
+  "out"
+ ],
+ [
+  18.69642962599992,
+  "  3  que                        0.004                       ",
+  "out"
+ ],
+ [
+  19.084829917999834,
+  "  4  this                       0.002                       ",
+  "out"
+ ],
+ [
+  19.466177875999712,
+  "  5  project                    0.092  ##                   ",
+  "out"
+ ],
+ [
+  19.841246833999868,
+  "  6  is                         0.023                       ",
+  "out"
+ ],
+ [
+  20.224598250999954,
+  "  7  really                     0.011                       ",
+  "out"
+ ],
+ [
+  20.61004491799995,
+  "  8  interesting,               0.493  ##########           ",
+  "out"
+ ],
+ [
+  20.99336604299979,
+  "  9  mais                       0.126  ###                  ",
+  "out"
+ ],
+ [
+  21.375596500999656,
+  " 10  on                         0.004                       ",
+  "out"
+ ],
+ [
+  21.757772708999802,
+  " 11  doit                       0.001                       ",
+  "out"
+ ],
+ [
+  22.14147558399973,
+  " 12  le                         0.003                       ",
+  "out"
+ ],
+ [
+  22.54000912599995,
+  " 13  finir                      0.006                       ",
+  "out"
+ ],
+ [
+  22.927436001000025,
+  " 14  avant                      0.005                       ",
+  "out"
+ ],
+ [
+  23.3153251259997,
+  " 15  vendredi.                  0.597  ############         SWITCH -> 3-6 words (0.65)",
+  "out"
+ ],
+ [
+  23.620630168000027,
+  "[15 words on cpu: mean 77.9 ms/word, median 78.3 ms, max 93.5 ms]",
+  "out"
+ ],
+ [
+  24.012921583999834,
+  "",
+  "out"
+ ]
+]

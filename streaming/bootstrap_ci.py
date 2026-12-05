@@ -36,6 +36,9 @@ def main():
     ap.add_argument("--mbert_preds", required=True)
     ap.add_argument("--draws", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--a_name", default="XLM-R", help="label for --xlmr_preds (model A)")
+    ap.add_argument("--b_name", default="mBERT", help="label for --mbert_preds (model B)")
+    ap.add_argument("--json", help="also write observed values and CIs (unrounded) to this file")
     args = ap.parse_args()
 
     x, m = pd.read_csv(args.xlmr_preds), pd.read_csv(args.mbert_preds)
@@ -55,17 +58,24 @@ def main():
     for c, k in enumerate(KEYS):
         A[ri, pi, c] = g[k].values
 
-    names = ["pooled F1 (mBERT - XLM-R)", "sigma (mBERT - XLM-R)", "pair-mean F1 (mBERT - XLM-R)",
-             "sigma XLM-R", "sigma mBERT"]
+    a, b = args.a_name, args.b_name
+    names = [f"pooled F1 ({b} - {a})", f"sigma ({b} - {a})", f"pair-mean F1 ({b} - {a})",
+             f"sigma {a}", f"sigma {b}"]
     obs = stats(A.sum(0))
     rng = np.random.default_rng(args.seed)
     draws = np.array([stats(np.tensordot(np.bincount(rng.integers(0, len(recs), len(recs)),
                                                      minlength=len(recs)), A, 1))
                       for _ in range(args.draws)])
     print(f"{len(recs)} test records, {len(d)} positions, {args.draws} paired draws")
+    out = {"n_records": int(len(recs)), "n_positions": int(len(d)), "draws": args.draws, "seed": args.seed,
+           "method": "paired record-level bootstrap, percentile 95% interval", "stats": {}}
     for i, n in enumerate(names):
         lo, hi = np.percentile(draws[:, i], [2.5, 97.5])
-        print(f"{n:30s} {obs[i]*100:+7.2f} pp   95% CI [{lo*100:+.2f}, {hi*100:+.2f}]")
+        out["stats"][n] = {"observed": float(obs[i]), "ci_low": float(lo), "ci_high": float(hi)}
+        print(f"{n:40s} {obs[i]*100:+8.4f} pp   95% CI [{lo*100:+.4f}, {hi*100:+.4f}]")
+    if args.json:
+        import json
+        json.dump(out, open(args.json, "w"), indent=2)
 
 
 if __name__ == "__main__":

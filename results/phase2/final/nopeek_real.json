@@ -1,0 +1,15 @@
+{
+  "checkpoint": "runs/kaggle_weights/runs/mbert_multi/best.pt",
+  "model": "google-bert/bert-base-multilingual-cased",
+  "n_windows": 1200,
+  "n_pairs": 12,
+  "n_scored_positions_checked": 9755,
+  "max_abs_prob_diff": {
+    "perturb_switch": 0.0,
+    "perturb_duration": 0.0,
+    "truncate_switch": 1.1324882507324219e-06,
+    "truncate_duration": 2.086162567138672e-06
+  },
+  "device": "cpu",
+  "dtype": "float32"
+}

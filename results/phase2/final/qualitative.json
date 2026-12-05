@@ -1,0 +1,531 @@
+{
+  "auto_picked": true,
+  "cases": [
+    {
+      "category": "A success at sentence boundary",
+      "id": "zh:4329:s0",
+      "word_idx": 5,
+      "cs_type": "Extra-sentential / Tag switching",
+      "prefix": "你 知道《 阿荣 与 阿玉》 吗？",
+      "next_words": "so interesting!",
+      "sw_true": 1,
+      "dur_true": 0,
+      "p_xlmr": 0.8398653864860535,
+      "p_mbert": 0.6436933875083923,
+      "dur_pred_xlmr": 2,
+      "dur_pred_mbert": 2,
+      "per_word": [
+        {
+          "word_idx": 0,
+          "word": "你",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0008864989504218,
+          "p_mbert": 0.0003089472011197
+        },
+        {
+          "word_idx": 1,
+          "word": "知道《",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0473377183079719,
+          "p_mbert": 0.0179345365613698
+        },
+        {
+          "word_idx": 2,
+          "word": "阿荣",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0119380401447415,
+          "p_mbert": 0.0113756014034152
+        },
+        {
+          "word_idx": 3,
+          "word": "与",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0539489760994911,
+          "p_mbert": 0.0723084807395935
+        },
+        {
+          "word_idx": 4,
+          "word": "阿玉》",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0160754211246967,
+          "p_mbert": 0.0025409925729036
+        },
+        {
+          "word_idx": 5,
+          "word": "吗？",
+          "lang": "zh",
+          "sw_true": 1,
+          "p_xlmr": 0.8398653864860535,
+          "p_mbert": 0.6436933875083923
+        },
+        {
+          "word_idx": 6,
+          "word": "so",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0029292420949786,
+          "p_mbert": 0.008796120993793
+        },
+        {
+          "word_idx": 7,
+          "word": "interesting!",
+          "lang": "en",
+          "sw_true": null,
+          "p_xlmr": null,
+          "p_mbert": null
+        }
+      ]
+    },
+    {
+      "category": "B false alarm at sentence boundary",
+      "id": "zh:6459:s7",
+      "word_idx": 5,
+      "cs_type": "Intersentential",
+      "prefix": "\"He really stood out, didn't he?",
+      "next_words": "His contribution was",
+      "sw_true": 0,
+      "dur_true": -1,
+      "p_xlmr": 0.7321611642837524,
+      "p_mbert": 0.4228323101997375,
+      "dur_pred_xlmr": 2,
+      "dur_pred_mbert": 2,
+      "per_word": [
+        {
+          "word_idx": 0,
+          "word": "\"He",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0021531414240598,
+          "p_mbert": 0.0017240936867892
+        },
+        {
+          "word_idx": 1,
+          "word": "really",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0086777172982692,
+          "p_mbert": 0.0026470983866602
+        },
+        {
+          "word_idx": 2,
+          "word": "stood",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0065642488189041,
+          "p_mbert": 0.0033569515217095
+        },
+        {
+          "word_idx": 3,
+          "word": "out,",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.4897933006286621,
+          "p_mbert": 0.3776984512805938
+        },
+        {
+          "word_idx": 4,
+          "word": "didn't",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0008864989504218,
+          "p_mbert": 0.0004765612829942
+        },
+        {
+          "word_idx": 5,
+          "word": "he?",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.7321611642837524,
+          "p_mbert": 0.4228323101997375
+        },
+        {
+          "word_idx": 6,
+          "word": "His",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0014750633854418,
+          "p_mbert": 0.0006287840078584
+        },
+        {
+          "word_idx": 7,
+          "word": "contribution",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0137555636465549,
+          "p_mbert": 0.0169799905270338
+        },
+        {
+          "word_idx": 8,
+          "word": "was",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0033115192782133,
+          "p_mbert": 0.0045296167954802
+        },
+        {
+          "word_idx": 9,
+          "word": "crucial",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0563400946557521,
+          "p_mbert": 0.0463350377976894
+        },
+        {
+          "word_idx": 10,
+          "word": "to",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0055012381635606,
+          "p_mbert": 0.0035243409220129
+        },
+        {
+          "word_idx": 11,
+          "word": "our",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0015792594058439,
+          "p_mbert": 0.0007916296017356
+        },
+        {
+          "word_idx": 12,
+          "word": "win.\"",
+          "lang": "en",
+          "sw_true": null,
+          "p_xlmr": null,
+          "p_mbert": null
+        }
+      ]
+    },
+    {
+      "category": "C missed switch after 'but'",
+      "id": "zh:34:s2",
+      "word_idx": 6,
+      "cs_type": "Extra-sentential / Tag switching",
+      "prefix": "武汉三镇 的 防守 也 很 强， but",
+      "next_words": "长春 still managed",
+      "sw_true": 1,
+      "dur_true": 0,
+      "p_xlmr": 0.0309968329966068,
+      "p_mbert": 0.0204493962228298,
+      "dur_pred_xlmr": 2,
+      "dur_pred_mbert": 2,
+      "per_word": [
+        {
+          "word_idx": 0,
+          "word": "武汉三镇",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0026470983866602,
+          "p_mbert": 0.0017996543319895
+        },
+        {
+          "word_idx": 1,
+          "word": "的",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0058086696080863,
+          "p_mbert": 0.0050016725435853
+        },
+        {
+          "word_idx": 2,
+          "word": "防守",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0023967307060956,
+          "p_mbert": 0.0010923190275207
+        },
+        {
+          "word_idx": 3,
+          "word": "也",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0006865099421702,
+          "p_mbert": 0.0003966611984651
+        },
+        {
+          "word_idx": 4,
+          "word": "很",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0165136884897947,
+          "p_mbert": 0.0038920412771403
+        },
+        {
+          "word_idx": 5,
+          "word": "强，",
+          "lang": "zh",
+          "sw_true": 1,
+          "p_xlmr": 0.6068480014801025,
+          "p_mbert": 0.317902535200119
+        },
+        {
+          "word_idx": 6,
+          "word": "but",
+          "lang": "en",
+          "sw_true": 1,
+          "p_xlmr": 0.0309968329966068,
+          "p_mbert": 0.0204493962228298
+        },
+        {
+          "word_idx": 7,
+          "word": "长春",
+          "lang": "zh",
+          "sw_true": 1,
+          "p_xlmr": 0.0103082079440355,
+          "p_mbert": 0.0259080193936824
+        },
+        {
+          "word_idx": 8,
+          "word": "still",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0229335650801658,
+          "p_mbert": 0.0048863748088479
+        },
+        {
+          "word_idx": 9,
+          "word": "managed",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0413073040544986,
+          "p_mbert": 0.0048863748088479
+        },
+        {
+          "word_idx": 10,
+          "word": "to",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0038543636910617,
+          "p_mbert": 0.0032350558321923
+        },
+        {
+          "word_idx": 11,
+          "word": "score.",
+          "lang": "en",
+          "sw_true": null,
+          "p_xlmr": null,
+          "p_mbert": null
+        }
+      ]
+    },
+    {
+      "category": "D missed short insertion after 'the'",
+      "id": "zh:1590:s3",
+      "word_idx": 13,
+      "cs_type": "Extra-sentential / Tag switching",
+      "prefix": "未来 的 外交 策略 必须 保持 灵活 和 审慎， so I will weigh the",
+      "next_words": "利弊 carefully before",
+      "sw_true": 1,
+      "dur_true": 0,
+      "p_xlmr": 0.001071214210242,
+      "p_mbert": 0.0008542320574633,
+      "dur_pred_xlmr": 1,
+      "dur_pred_mbert": 0,
+      "per_word": [
+        {
+          "word_idx": 0,
+          "word": "未来",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0047551998868584,
+          "p_mbert": 0.0147569831460714
+        },
+        {
+          "word_idx": 1,
+          "word": "的",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.022586042061448,
+          "p_mbert": 0.0394904054701328
+        },
+        {
+          "word_idx": 2,
+          "word": "外交",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0011604195460677,
+          "p_mbert": 0.0007336116977967
+        },
+        {
+          "word_idx": 3,
+          "word": "策略",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0132994931191205,
+          "p_mbert": 0.0176613982766866
+        },
+        {
+          "word_idx": 4,
+          "word": "必须",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0110721606761217,
+          "p_mbert": 0.0076956474222242
+        },
+        {
+          "word_idx": 5,
+          "word": "保持",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0631348937749862,
+          "p_mbert": 0.0440186522901058
+        },
+        {
+          "word_idx": 6,
+          "word": "灵活",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0074606435373425,
+          "p_mbert": 0.029145972803235
+        },
+        {
+          "word_idx": 7,
+          "word": "和",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0379280447959899,
+          "p_mbert": 0.0116872573271393
+        },
+        {
+          "word_idx": 8,
+          "word": "审慎，",
+          "lang": "zh",
+          "sw_true": 1,
+          "p_xlmr": 0.7509639263153076,
+          "p_mbert": 0.5523265600204468
+        },
+        {
+          "word_idx": 9,
+          "word": "so",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0088644986972212,
+          "p_mbert": 0.0102288089692592
+        },
+        {
+          "word_idx": 10,
+          "word": "I",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0006011794903315,
+          "p_mbert": 0.0005976693355478
+        },
+        {
+          "word_idx": 11,
+          "word": "will",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0002178162976633,
+          "p_mbert": 0.0001145690039265
+        },
+        {
+          "word_idx": 12,
+          "word": "weigh",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0004878571780864,
+          "p_mbert": 0.0017173837404698
+        },
+        {
+          "word_idx": 13,
+          "word": "the",
+          "lang": "en",
+          "sw_true": 1,
+          "p_xlmr": 0.001071214210242,
+          "p_mbert": 0.0008542320574633
+        },
+        {
+          "word_idx": 14,
+          "word": "利弊",
+          "lang": "zh",
+          "sw_true": 1,
+          "p_xlmr": 0.0120887178927659,
+          "p_mbert": 0.049085184931755
+        },
+        {
+          "word_idx": 15,
+          "word": "carefully",
+          "lang": "en",
+          "sw_true": 0,
+          "p_xlmr": 0.0169637016952037,
+          "p_mbert": 0.0120537793263793
+        },
+        {
+          "word_idx": 16,
+          "word": "before",
+          "lang": "en",
+          "sw_true": 1,
+          "p_xlmr": 0.0045296167954802,
+          "p_mbert": 0.0051596225239336
+        },
+        {
+          "word_idx": 17,
+          "word": "做出",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.0097084771841764,
+          "p_mbert": 0.0133508499711751
+        },
+        {
+          "word_idx": 18,
+          "word": "最终",
+          "lang": "zh",
+          "sw_true": 0,
+          "p_xlmr": 0.005786154884845,
+          "p_mbert": 0.0059919515624642
+        },
+        {
+          "word_idx": 19,
+          "word": "决定。",
+          "lang": "zh",
+          "sw_true": null,
+          "p_xlmr": null,
+          "p_mbert": null
+        }
+      ]
+    }
+  ],
+  "category_summary": {
+    "A success at sentence boundary": {
+      "n_positions": 1077,
+      "mbert_same_decision": 1070,
+      "mbert_same_decision_rate": 0.9935004642525533,
+      "mean_p_xlmr": 0.969539119063867,
+      "mean_p_mbert": 0.9650292674714255
+    },
+    "B false alarm at sentence boundary": {
+      "n_positions": 35,
+      "mbert_same_decision": 32,
+      "mbert_same_decision_rate": 0.9142857142857143,
+      "mean_p_xlmr": 0.8814734424863543,
+      "mean_p_mbert": 0.8334736185414451
+    },
+    "C missed switch after 'but'": {
+      "n_positions": 3,
+      "mbert_same_decision": 3,
+      "mbert_same_decision_rate": 1.0,
+      "mean_p_xlmr": 0.01733726800496997,
+      "mean_p_mbert": 0.016680233219328
+    },
+    "D missed short insertion after 'the'": {
+      "n_positions": 1,
+      "mbert_same_decision": 1,
+      "mbert_same_decision_rate": 1.0,
+      "mean_p_xlmr": 0.001071214210242,
+      "mean_p_mbert": 0.0008542320574633
+    }
+  },
+  "error_overlap": {
+    "zh_en_positions": 53728,
+    "xlmr_errors": 2219,
+    "mbert_errors": 2013,
+    "both_wrong": 1654,
+    "share_of_xlmr_errors_also_mbert": 0.7453808021631365,
+    "share_of_mbert_errors_also_xlmr": 0.821659215101838
+  }
+}

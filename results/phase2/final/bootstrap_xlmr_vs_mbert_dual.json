@@ -1,0 +1,34 @@
+{
+  "n_records": 9307,
+  "n_positions": 481277,
+  "draws": 2000,
+  "seed": 0,
+  "method": "paired record-level bootstrap, percentile 95% interval",
+  "stats": {
+    "pooled F1 (mBERT - XLM-R)": {
+      "observed": 0.0009173514135604188,
+      "ci_low": -0.0011462452210199369,
+      "ci_high": 0.003096706172111449
+    },
+    "sigma (mBERT - XLM-R)": {
+      "observed": 0.004721977553707693,
+      "ci_low": 0.0021416912437699324,
+      "ci_high": 0.007323117437674925
+    },
+    "pair-mean F1 (mBERT - XLM-R)": {
+      "observed": -0.000836667442603134,
+      "ci_low": -0.002933661735502699,
+      "ci_high": 0.0013119449139057714
+    },
+    "sigma XLM-R": {
+      "observed": 0.10150337326224051,
+      "ci_low": 0.09666580172620938,
+      "ci_high": 0.1072348284831738
+    },
+    "sigma mBERT": {
+      "observed": 0.10622535081594821,
+      "ci_low": 0.10121258449875024,
+      "ci_high": 0.11246136982126498
+    }
+  }
+}

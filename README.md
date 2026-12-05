@@ -4,8 +4,47 @@ CS6140 Machine Learning course project: a benchmark for **code-switching predict
 a text prefix, can a language model tell whether the next token switches language?
 Data: SwitchLingua, 12 X-English pairs.
 
-Status: round 1-2 evaluated a commercial LLM (Claude) as a pilot; the project is now moving to
-open-weight models (Qwen) on all pairs.
+Status: round 1-2 evaluated a commercial LLM (Claude) as a pilot. The final phase trains causal
+multilingual encoders (XLM-R, mBERT) with a switch head and a duration head on the shared
+`Shared_Phase1_Common12_v4` word-level data (12 pairs). mBERT final report:
+[`results/phase2/final/mBERT_Final_Report.md`](results/phase2/final/mBERT_Final_Report.md).
+
+## Reproducing the mBERT final report
+
+The SwitchLingua text and the shared Phase 1 package are **not** in this repo. Put the team's
+`Shared_Phase1_Common12_v4` folder at `data/Shared_Phase1_Common12_v4/` (it contains `labels/`,
+`encoded/` and the group's `code/vendor/cs_eval.py`).
+
+```bash
+pip install -r streaming/requirements.txt
+
+# 1. training (GPU; we used Kaggle T4, ~2 h 53 min per model), see streaming/README.md
+python streaming/encode_model.py --data_root data/Shared_Phase1_Common12_v4 --model mbert
+bash streaming/run_all.sh data/Shared_Phase1_Common12_v4 runs mbert          # dual-head
+for T in switch duration multi; do bash streaming/run_single_task.sh data/Shared_Phase1_Common12_v4 runs $T; done
+
+# 2. every number, table and figure (CPU, from the committed predictions in results/phase2/)
+python streaming/final_report.py           # metrics + team Performance JSONs + alignment/cs_eval checks
+python streaming/bootstrap_ci.py --xlmr_preds results/phase2/xlmr_baseline/test_predictions.csv.gz \
+    --mbert_preds results/phase2/mbert/preds_test.csv.gz --json results/phase2/final/bootstrap_xlmr_vs_mbert_dual.json
+python streaming/bootstrap_ci.py --xlmr_preds results/phase2/single_task/mbert_multi/preds_test_switch.csv.gz \
+    --mbert_preds results/phase2/single_task/mbert_switch/preds_test_switch.csv.gz \
+    --a_name "mBERT multitask(sw-sel)" --b_name "mBERT switch-only" \
+    --json results/phase2/final/bootstrap_mbert_switchonly_vs_multitask.json
+python streaming/qualitative.py            # zh-en cases, XLM-R vs mBERT per-word probabilities
+python streaming/final_figures.py
+python streaming/write_final_report.py     # writes results/phase2/final/mBERT_Final_Report.md
+
+# 3. checks that need the trained weights (best.pt, ~700 MB, not committed; kept in the Kaggle
+#    kernel output lanselylee/cs6140-mbert-single-task, folder runs/mbert_multi)
+python streaming/tests/test_causal.py                                   # unit no-peek test
+python streaming/tests/test_nopeek_real.py --run RUN --out results/phase2/final/nopeek_real.json
+cd streaming && python demo.py --run RUN --device cpu --text "我今天下午有一个 meeting，然后 we can grab lunch together"
+```
+
+Main metrics are scored with the group's unmodified `cs_eval.py`; `final_report.py` asserts
+that its own numbers match cs_eval and that the `(id, word_idx)` positions and labels match the
+XLM-R predictions exactly (481,277 test positions, 38,972 true switches).
 
 ## Project Structure
 

@@ -1,0 +1,71 @@
+$ python streaming/demo.py --run runs/kaggle_weights/runs/mbert_multi --device cpu --text "我今天下午有一个 meeting，然后 we can grab lunch together 如果你有空的话。"
+
+model google-bert/bert-base-multilingual-cased (step 40000), device cpu, switch threshold 0.5
+
+  t  word              P(switch next)                       anticipated duration
+  1  我                         0.000                       
+  2  今天下午                   0.010                       
+  3  有                         0.010                       
+  4  一个                       0.041  #                    
+  5  meeting，                  0.950  ###################  SWITCH -> 7+ words (0.48)
+  6  然后                       0.102  ##                   
+  7  we                         0.001                       
+  8  can                        0.003                       
+  9  grab                       0.014                       
+ 10  lunch                      0.034  #                    
+ 11  together                   0.164  ###                  
+ 12  如果                       0.066  #                    
+ 13  你                         0.037  #                    
+ 14  有空                       0.050  #                    
+ 15  的话。                     0.383  ########             
+[15 words on cpu: mean 34.7 ms/word, median 33.8 ms, max 54.7 ms]
+
+$ python streaming/demo.py --run runs/kaggle_weights/runs/mbert_multi --device cpu --text "Ayer fui al mercado con mi hermana and we bought so many fresh vegetables para la cena de esta noche."
+
+model google-bert/bert-base-multilingual-cased (step 40000), device cpu, switch threshold 0.5
+
+  t  word              P(switch next)                       anticipated duration
+  1  Ayer                       0.000                       
+  2  fui                        0.004                       
+  3  al                         0.015                       
+  4  mercado                    0.005                       
+  5  con                        0.010                       
+  6  mi                         0.005                       
+  7  hermana                    0.007                       
+  8  and                        0.033  #                    
+  9  we                         0.010                       
+ 10  bought                     0.009                       
+ 11  so                         0.011                       
+ 12  many                       0.055  #                    
+ 13  fresh                      0.062  #                    
+ 14  vegetables                 0.168  ###                  
+ 15  para                       0.005                       
+ 16  la                         0.005                       
+ 17  cena                       0.008                       
+ 18  de                         0.040  #                    
+ 19  esta                       0.012                       
+ 20  noche.                     0.750  ###############      SWITCH -> 7+ words (0.60)
+[20 words on cpu: mean 33.1 ms/word, median 32.2 ms, max 52.4 ms]
+
+$ python streaming/demo.py --run runs/kaggle_weights/runs/mbert_multi --device cpu --text "Je pense que this project is really interesting, mais on doit le finir avant vendredi."
+
+model google-bert/bert-base-multilingual-cased (step 40000), device cpu, switch threshold 0.5
+
+  t  word              P(switch next)                       anticipated duration
+  1  Je                         0.000                       
+  2  pense                      0.000                       
+  3  que                        0.004                       
+  4  this                       0.002                       
+  5  project                    0.092  ##                   
+  6  is                         0.023                       
+  7  really                     0.011                       
+  8  interesting,               0.493  ##########           
+  9  mais                       0.126  ###                  
+ 10  on                         0.004                       
+ 11  doit                       0.001                       
+ 12  le                         0.003                       
+ 13  finir                      0.006                       
+ 14  avant                      0.005                       
+ 15  vendredi.                  0.597  ############         SWITCH -> 3-6 words (0.65)
+[15 words on cpu: mean 39.1 ms/word, median 37.9 ms, max 57.6 ms]
+

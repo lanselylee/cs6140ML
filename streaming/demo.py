@@ -140,8 +140,11 @@ def stream(text, model, tok, meta, device, delay=0.0, as_json=False, lang="auto"
     thr = meta.get("threshold", 0.5)
     if not as_json:
         print(f"\n{'t':>3}  {'word':<18}{'P(switch next)':>14}  {'':<20} anticipated duration")
+    times = []
     for t in range(len(words)):
+        t0 = time.perf_counter()
         p, pd = predict_prefix(model, tok, pieces[:t + 1], device)
+        times.append(time.perf_counter() - t0)
         k = max(range(3), key=lambda i: pd[i])
         if as_json:
             print(json.dumps(dict(t=t + 1, word=words[t], p_switch=round(p, 4), switch=p >= thr,
@@ -153,6 +156,11 @@ def stream(text, model, tok, meta, device, delay=0.0, as_json=False, lang="auto"
             print(f"{t + 1:>3}  {pad(words[t], 18)}{p:>14.3f}  {bar:<20} {flag}", flush=True)
         if delay:
             time.sleep(delay)
+    if times:
+        ms = sorted(x * 1000 for x in times)
+        print(f"[{len(ms)} words on {device}: mean {sum(ms) / len(ms):.1f} ms/word, "
+              f"median {ms[len(ms) // 2]:.1f} ms, max {ms[-1]:.1f} ms]", file=sys.stderr)
+    return times
 
 
 def main():
@@ -163,9 +171,10 @@ def main():
     ap.add_argument("--json", action="store_true", help="one JSON object per word")
     ap.add_argument("--lang", choices=["auto", "zh", "ja", "other"], default="auto",
                     help="word segmentation: jieba for zh, fugashi for ja (auto: from the script)")
+    ap.add_argument("--device", help="cpu / cuda / mps (default: best available)")
     args = ap.parse_args()
 
-    device = get_device()
+    device = torch.device(args.device) if args.device else get_device()
     model, tok, meta = load(args.run, device)
     if not args.json:
         print(f"model {meta['model_name']} (step {meta.get('best_step', '?')}), device {device}, "
