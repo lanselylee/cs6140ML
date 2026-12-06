@@ -1,7 +1,8 @@
 """Write results/phase2/final/mBERT_Final_Report.md from the JSON outputs (no hand-copied numbers).
 
   python streaming/final_report.py && python streaming/bootstrap_ci.py ... && \
-  python streaming/qualitative.py && python streaming/final_figures.py && python streaming/write_final_report.py
+  python streaming/qualitative.py && python streaming/error_stats.py && python streaming/final_figures.py && \
+  python streaming/write_final_report.py
 
 Section numbering mirrors the teammate's XLM-R Final Report so the two can be merged.
 All percentages are computed from unrounded scores and shown with two decimals.
@@ -17,6 +18,7 @@ BX = json.load(open(F / "bootstrap_xlmr_vs_mbert_dual.json"))
 BS = json.load(open(F / "bootstrap_mbert_switchonly_vs_multitask.json"))
 Q = json.load(open(F / "qualitative.json"))
 NP = json.load(open(F / "nopeek_real.json"))
+E = json.load(open(F / "error_stats.json"))
 TYPES = ["Intersentential", "Intrasentential", "Extra-sentential / Tag switching"]
 SHORT = {"Intersentential": "Inter", "Intrasentential": "Intra", "Extra-sentential / Tag switching": "Tag"}
 # XLM-R switch-only, from the teammate's report (pooled / 12-pair mean / sigma); confirmed by the XLM-R owner.
@@ -252,27 +254,45 @@ w("The pooled-F1 difference is indistinguishable from zero; the σ difference is
 w("")
 
 # 6 cs_type
+def gain(t, model="mBERT dual-head"):
+    e = E["by_cs_type"][t]
+    return f"{100 * (e['models'][model]['accuracy'] - e['never_switch_accuracy']):.2f}"
+
+
 w("## 6. Performance by cs_type")
 w("")
 w("cs_type is a **record-level** label (a record tagged Intersentential can still contain an intra-sentence switch). "
   "Switch metrics at threshold 0.5; duration accuracy at true switches only.")
 w("")
-w("| cs_type | positions | true switches | model | switch F1 | precision | recall | switch accuracy | duration accuracy |")
-w("|---|---|---|---|---|---|---|---|---|")
+w("| cs_type | positions | true switches | switch rate | never-switch accuracy | model | switch F1 | precision | recall | switch accuracy | duration accuracy |")
+w("|---|---|---|---|---|---|---|---|---|---|---|")
 for t in TYPES:
     for name, k, dk in (("mBERT dual-head", d, d), ("mBERT switch-only", so, None), ("mBERT duration-only", None, do),
                         ("XLM-R dual-head", x, x)):
         s = M[k]["switch"]["per_type"][t] if k else None
         dur = M[dk]["duration"]["per_type_duration_accuracy"][t] if dk else None
         base = sw(d)["per_type"][t]
-        w(f"| {SHORT[t]} | {base['n_positions']:,} | {base['n_switches']:,} | {name} | {p(s and s['f1'])} | "
+        et = E["by_cs_type"][t]
+        assert et["positions"] == base["n_positions"] and et["true_switches"] == base["n_switches"]
+        w(f"| {SHORT[t]} | {base['n_positions']:,} | {base['n_switches']:,} | {p(et['switch_rate'])} | "
+          f"{p(et['never_switch_accuracy'])} | {name} | {p(s and s['f1'])} | "
           f"{p(s and s['precision'])} | {p(s and s['recall'])} | {p(s and s['accuracy'])} | {p(dur)} |")
 w("")
 w(f"Intra-sentential switches are the hard case for both backbones: dual-head mBERT reaches "
   f"{p(sw(d)['per_type']['Intrasentential']['f1'])}% F1 there (recall {p(sw(d)['per_type']['Intrasentential']['recall'])}%) "
   f"vs {p(sw(d)['per_type']['Intersentential']['f1'])}% for Inter. Switch-only training helps Intra most "
   f"({pp(sw(so)['per_type']['Intrasentential']['f1'] - sw(d)['per_type']['Intrasentential']['f1'])} pp F1). High "
-  f"switch accuracy (≥ 93%) is driven by the 92% non-switch majority, which is why F1 is the informative column.")
+  f"switch accuracy (≥ 93%) is driven by the non-switch majority: the trivial *never-switch* predictor already scores "
+  f"{p(E['by_cs_type']['Intersentential']['never_switch_accuracy'])} / {p(E['by_cs_type']['Intrasentential']['never_switch_accuracy'])} / "
+  f"{p(E['by_cs_type']['Extra-sentential / Tag switching']['never_switch_accuracy'])}% (Inter / Intra / Tag), so the models "
+  f"add only {gain('Intersentential')} / {gain('Intrasentential')} / {gain('Extra-sentential / Tag switching')} pp accuracy "
+  f"(mBERT dual-head). F1 is the informative column. Intra is hard even though its switch rate "
+  f"({p(E['by_cs_type']['Intrasentential']['switch_rate'])}%) lies between Inter and Tag, so the difficulty is not class "
+  f"imbalance alone.")
+w("")
+w("![Switch F1 by cs_type and accuracy above the never-switch baseline](figures/fig_cs_type_f1.png)")
+w("")
+w("*Left: switch F1 per cs_type. Right: switch accuracy minus the never-switch accuracy of the same cs_type (pp).*")
 w("")
 
 # 7 Duration
@@ -338,26 +358,82 @@ for i, c in enumerate(Q["cases"], 1):
         ts = "–" if q["sw_true"] is None else q["sw_true"]
         w(f"| {q['word_idx']} | {q['word']}{mark} | {q['lang']} | {ts} | {fx} | {fm} |")
     w("")
-w("Do the two models fail in the same place? Error overlap over **all** test positions of the three pairs:")
+fa = E["false_alarm_profile"]
+w("**False alarms, quantified (all 12 pairs, all test positions).** Punctuation is the last character of word t (the last "
+  "visible word) after stripping closing quotes/brackets: sentence-final = `" + E["definitions"]["sentence_end_chars"] +
+  "`, clause = `" + E["definitions"]["clause_chars"] + "`. The base-rate columns give the same shares over all "
+  "non-switch positions, i.e. how common the context is anyway.")
 w("")
-w("| pair | positions | XLM-R errors | mBERT errors | both wrong | share of XLM-R errors | share of mBERT errors |")
+w("| model | false alarms | after sentence-final punct. | after clause punct. | after either | no punctuation | P ≥ 0.9 | base rate: sentence-final / clause |")
+w("|---|---|---|---|---|---|---|---|")
+for name, v in fa.items():
+    q = v["all"]
+    w(f"| {name} | {q['false_alarms']:,} | {p(q['fp_share_sentence_end'])}% | {p(q['fp_share_clause'])}% | "
+      f"{p(q['fp_share_sentence_end'] + q['fp_share_clause'])}% | {p(q['fp_share_no_punct'])}% | "
+      f"{p(q['fp_share_conf_ge_0.9'])}% | {p(q['base_share_sentence_end'])}% / {p(q['base_share_clause'])}% |")
+w("")
+w("False-alarm rate by context (share of non-switch positions predicted as switch):")
+w("")
+w("| model | after sentence-final punct. | after clause punct. | no punctuation |")
+w("|---|---|---|---|")
+for name, v in fa.items():
+    q = v["all"]
+    w(f"| {name} | {p(q['fp_rate_after_sentence_end'])}% | {p(q['fp_rate_after_clause'])}% | {p(q['fp_rate_no_punct'])}% |")
+w("")
+w("Per pair, dual-head models (share of the pair's false alarms after any punctuation / with P ≥ 0.9):")
+w("")
+w("| pair | XLM-R false alarms | XLM-R after punct. | XLM-R P ≥ 0.9 | mBERT false alarms | mBERT after punct. | mBERT P ≥ 0.9 |")
 w("|---|---|---|---|---|---|---|")
-for k, v in Q["error_overlap"].items():
-    w(f"| {k} | {v['positions']:,} | {v['xlmr_errors']:,} | {v['mbert_errors']:,} | {v['both_wrong']:,} | "
-      f"{p(v['share_of_xlmr_errors_also_mbert'])}% | {p(v['share_of_mbert_errors_also_xlmr'])}% |")
-o = Q["error_overlap"]["all case pairs"]
+for pr in sorted(fa["mBERT dual-head"]["per_pair"]):
+    qx, qm = fa["XLM-R dual-head"]["per_pair"][pr], fa["mBERT dual-head"]["per_pair"][pr]
+    w(f"| {pr} | {qx['false_alarms']:,} | {p(qx['fp_share_sentence_end'] + qx['fp_share_clause'])}% | {p(qx['fp_share_conf_ge_0.9'])}% | "
+      f"{qm['false_alarms']:,} | {p(qm['fp_share_sentence_end'] + qm['fp_share_clause'])}% | {p(qm['fp_share_conf_ge_0.9'])}% |")
+w("")
+fx, fm = fa["XLM-R dual-head"]["all"], fa["mBERT dual-head"]["all"]
+w(f"Punctuation is where false alarms concentrate: {p(fx['fp_share_sentence_end'] + fx['fp_share_clause'])}% of XLM-R's and "
+  f"{p(fm['fp_share_sentence_end'] + fm['fp_share_clause'])}% of mBERT's false alarms follow punctuation, although only "
+  f"{p(fx['base_share_sentence_end'] + fx['base_share_clause'])}% of non-switch positions do. Most of these are clause "
+  f"punctuation ({p(fm['fp_share_clause'])}% for mBERT), not sentence-final ({p(fm['fp_share_sentence_end'])}%), because "
+  f"commas are far more frequent; per occurrence, sentence-final punctuation is riskier: a non-switch word ending in "
+  f"`。.!?` becomes a false alarm {p(fm['fp_rate_after_sentence_end'])}% of the time for mBERT "
+  f"({p(fx['fp_rate_after_sentence_end'])}% XLM-R), vs {p(fm['fp_rate_no_punct'])}% without punctuation. Most false alarms are "
+  f"not confident: only {p(fx['fp_share_conf_ge_0.9'])}% (XLM-R) and {p(fm['fp_share_conf_ge_0.9'])}% (mBERT) have P ≥ 0.9, so "
+  f"high-confidence false alarms like cases 5–6 are the minority. The pattern holds in every pair except "
+  + ", ".join(f"{pr.replace('-English', '')} ({p(q['fp_share_sentence_end'] + q['fp_share_clause'])}%)"
+              for pr, q in fa["mBERT dual-head"]["per_pair"].items()
+              if q["fp_share_sentence_end"] + q["fp_share_clause"] < 0.5) +
+  ", where most false alarms (mBERT) occur without punctuation.")
+w("")
+w("**Do the two models fail in the same place?** Error overlap of the dual-head models over **all** test positions of every "
+  "pair, false alarms and misses counted separately (share = fraction of one model's errors that the other model also makes):")
+w("")
+w("| pair | FA XLM-R | FA mBERT | FA both | FA: % of XLM-R | FA: % of mBERT | miss XLM-R | miss mBERT | miss both | miss: % of XLM-R | miss: % of mBERT |")
+w("|---|---|---|---|---|---|---|---|---|---|---|")
+for k, v in E["error_overlap"].items():
+    f_, m_ = v["false_alarm"], v["miss"]
+    w(f"| {k} | {f_['xlmr']:,} | {f_['mbert']:,} | {f_['both']:,} | {p(f_['share_of_xlmr_also_mbert'])}% | "
+      f"{p(f_['share_of_mbert_also_xlmr'])}% | {m_['xlmr']:,} | {m_['mbert']:,} | {m_['both']:,} | "
+      f"{p(m_['share_of_xlmr_also_mbert'])}% | {p(m_['share_of_mbert_also_xlmr'])}% |")
+o = E["error_overlap"]["all 12 pairs"]
 same = sum(c["category"].split(" / ")[0].split(" ")[1] == c["category"].split(" / ")[1].split(" ")[1] for c in Q["cases"])
 w("")
-w(f"**Yes, largely in the same places.** mBERT reaches the same outcome as XLM-R on {same} of {len(Q['cases'])} cases, "
-  f"and over all Chinese/Japanese/Korean–English test positions {p(o['share_of_xlmr_errors_also_mbert'])}% of XLM-R's "
-  f"errors are also mBERT errors ({p(o['share_of_mbert_errors_also_xlmr'])}% the other way). The cases show the shared "
-  f"pattern: both models fire on sentence- or clause-final punctuation (。 . , ，). That is right when the next "
-  f"sentence starts in English (cases 1–3). It is a false alarm when English only begins a few words later (case 4: "
-  f"照片， → 然后 → share; case 5: た。 → その日のスピーチは、 → political …; case 6: 예정이다. → 특히 … → injury "
-  f"prevention): the models anticipate a switch but cannot place it exactly. Without a punctuation cue (case 7: "
-  f"强， → but → 长春), short intra-sentence insertions get near-zero probability from both. The one visible "
-  f"difference is confidence: mBERT is less sure on case 4 (0.52 vs 0.88), consistent with its higher precision and "
-  f"lower recall overall. Cases are illustrative, not a random sample; labels are silver.")
+w(f"**Misses are shared almost completely, false alarms much less.** {p(o['miss']['share_of_xlmr_also_mbert'])}% of "
+  f"XLM-R's missed switches are also missed by mBERT ({p(o['miss']['share_of_mbert_also_xlmr'])}% the other way), "
+  f"so the switches neither backbone can anticipate are the same ones. For false alarms the overlap is "
+  f"{p(o['false_alarm']['share_of_xlmr_also_mbert'])}% / {p(o['false_alarm']['share_of_mbert_also_xlmr'])}%, lowest in "
+  + ", ".join(f"{k.replace('-English', '')} ({p(v['false_alarm']['share_of_xlmr_also_mbert'])}%)"
+              for k, v in sorted(((k, v) for k, v in E["error_overlap"].items() if k != "all 12 pairs"),
+                                 key=lambda kv: kv[1]["false_alarm"]["share_of_xlmr_also_mbert"])[:3]) +
+  f": XLM-R fires on more positions ({o['false_alarm']['xlmr']:,} vs {o['false_alarm']['mbert']:,} false alarms) and "
+  f"mBERT's are mostly a subset of them, matching mBERT's higher precision / lower recall.")
+w("")
+w(f"Within the cases, mBERT reaches the same outcome as XLM-R on {same} of {len(Q['cases'])}. They illustrate the "
+  f"pattern above: a switch predicted at punctuation is right when the next sentence starts in English (cases 1–3) and "
+  f"a false alarm when English only begins a few words later (case 4: 照片， → 然后 → share; case 5: た。 → "
+  f"その日のスピーチは、 → political …; case 6: 예정이다. → 특히 … → injury prevention): the models anticipate a switch "
+  f"but cannot place it exactly. Without a punctuation cue (case 7: 强， → but → 长春), short intra-sentence insertions "
+  f"get near-zero probability from both. mBERT is less sure on case 4 (0.52 vs 0.88), consistent with its higher "
+  f"precision and lower recall. Cases are illustrative, not a random sample; labels are silver.")
 w("")
 
 # 9 Figures
@@ -417,7 +493,7 @@ w("")
 w("## Files")
 w("")
 w("`results/phase2/final/`: `performance_mbert_{dual_head,switch_only,duration_only}.json` (team format; field names and order identical to the XLM-R `performance_json/`), "
-  "`metrics_all.json` (every number above, unrounded), `per_pair_f1.csv`, `bootstrap_*.json`, `qualitative.{json,md}`, "
+  "`metrics_all.json` (every number above, unrounded), `per_pair_f1.csv`, `bootstrap_*.json`, `qualitative.{json,md}`, `error_stats.json`, "
   "`nopeek_real.json`, `demo_outputs.txt`, `demo_cpu.mp4`, `figures/`. Predictions: `results/phase2/mbert/preds_{val,test}.csv.gz`, "
   "`results/phase2/single_task/*/preds_*.csv.gz`.")
 

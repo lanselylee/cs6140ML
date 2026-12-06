@@ -123,22 +123,26 @@ The pooled-F1 difference is indistinguishable from zero; the σ difference is no
 
 cs_type is a **record-level** label (a record tagged Intersentential can still contain an intra-sentence switch). Switch metrics at threshold 0.5; duration accuracy at true switches only.
 
-| cs_type | positions | true switches | model | switch F1 | precision | recall | switch accuracy | duration accuracy |
-|---|---|---|---|---|---|---|---|---|
-| Inter | 192,322 | 10,612 | mBERT dual-head | 82.59 | 86.12 | 79.34 | 98.15 | 81.29 |
-| Inter | 192,322 | 10,612 | mBERT switch-only | 83.13 | 85.69 | 80.71 | 98.19 | N/A |
-| Inter | 192,322 | 10,612 | mBERT duration-only | N/A | N/A | N/A | N/A | 80.96 |
-| Inter | 192,322 | 10,612 | XLM-R dual-head | 81.66 | 83.82 | 79.62 | 98.03 | 81.47 |
-| Intra | 170,049 | 15,154 | mBERT dual-head | 58.34 | 69.63 | 50.20 | 93.61 | 52.96 |
-| Intra | 170,049 | 15,154 | mBERT switch-only | 60.46 | 69.23 | 53.66 | 93.75 | N/A |
-| Intra | 170,049 | 15,154 | mBERT duration-only | N/A | N/A | N/A | N/A | 52.71 |
-| Intra | 170,049 | 15,154 | XLM-R dual-head | 58.71 | 66.79 | 52.37 | 93.43 | 51.46 |
-| Tag | 118,906 | 13,206 | mBERT dual-head | 81.34 | 88.40 | 75.33 | 96.16 | 68.49 |
-| Tag | 118,906 | 13,206 | mBERT switch-only | 82.63 | 88.32 | 77.63 | 96.38 | N/A |
-| Tag | 118,906 | 13,206 | mBERT duration-only | N/A | N/A | N/A | N/A | 68.04 |
-| Tag | 118,906 | 13,206 | XLM-R dual-head | 81.66 | 85.79 | 77.92 | 96.11 | 71.36 |
+| cs_type | positions | true switches | switch rate | never-switch accuracy | model | switch F1 | precision | recall | switch accuracy | duration accuracy |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Inter | 192,322 | 10,612 | 5.52 | 94.48 | mBERT dual-head | 82.59 | 86.12 | 79.34 | 98.15 | 81.29 |
+| Inter | 192,322 | 10,612 | 5.52 | 94.48 | mBERT switch-only | 83.13 | 85.69 | 80.71 | 98.19 | N/A |
+| Inter | 192,322 | 10,612 | 5.52 | 94.48 | mBERT duration-only | N/A | N/A | N/A | N/A | 80.96 |
+| Inter | 192,322 | 10,612 | 5.52 | 94.48 | XLM-R dual-head | 81.66 | 83.82 | 79.62 | 98.03 | 81.47 |
+| Intra | 170,049 | 15,154 | 8.91 | 91.09 | mBERT dual-head | 58.34 | 69.63 | 50.20 | 93.61 | 52.96 |
+| Intra | 170,049 | 15,154 | 8.91 | 91.09 | mBERT switch-only | 60.46 | 69.23 | 53.66 | 93.75 | N/A |
+| Intra | 170,049 | 15,154 | 8.91 | 91.09 | mBERT duration-only | N/A | N/A | N/A | N/A | 52.71 |
+| Intra | 170,049 | 15,154 | 8.91 | 91.09 | XLM-R dual-head | 58.71 | 66.79 | 52.37 | 93.43 | 51.46 |
+| Tag | 118,906 | 13,206 | 11.11 | 88.89 | mBERT dual-head | 81.34 | 88.40 | 75.33 | 96.16 | 68.49 |
+| Tag | 118,906 | 13,206 | 11.11 | 88.89 | mBERT switch-only | 82.63 | 88.32 | 77.63 | 96.38 | N/A |
+| Tag | 118,906 | 13,206 | 11.11 | 88.89 | mBERT duration-only | N/A | N/A | N/A | N/A | 68.04 |
+| Tag | 118,906 | 13,206 | 11.11 | 88.89 | XLM-R dual-head | 81.66 | 85.79 | 77.92 | 96.11 | 71.36 |
 
-Intra-sentential switches are the hard case for both backbones: dual-head mBERT reaches 58.34% F1 there (recall 50.20%) vs 82.59% for Inter. Switch-only training helps Intra most (+2.12 pp F1). High switch accuracy (≥ 93%) is driven by the 92% non-switch majority, which is why F1 is the informative column.
+Intra-sentential switches are the hard case for both backbones: dual-head mBERT reaches 58.34% F1 there (recall 50.20%) vs 82.59% for Inter. Switch-only training helps Intra most (+2.12 pp F1). High switch accuracy (≥ 93%) is driven by the non-switch majority: the trivial *never-switch* predictor already scores 94.48 / 91.09 / 88.89% (Inter / Intra / Tag), so the models add only 3.67 / 2.52 / 7.27 pp accuracy (mBERT dual-head). F1 is the informative column. Intra is hard even though its switch rate (8.91%) lies between Inter and Tag, so the difficulty is not class imbalance alone.
+
+![Switch F1 by cs_type and accuracy above the never-switch baseline](figures/fig_cs_type_f1.png)
+
+*Left: switch F1 per cs_type. Right: switch accuracy minus the never-switch accuracy of the same cs_type (pp).*
 
 ## 7. Duration
 
@@ -378,16 +382,62 @@ Gloss: *Wuhan Three Towns' defence was also strong, but Changchun still managed 
 | 10 | to | en | 0 | 0.0039 | 0.0032 |
 | 11 | score. | en | – |  |  |
 
-Do the two models fail in the same place? Error overlap over **all** test positions of the three pairs:
+**False alarms, quantified (all 12 pairs, all test positions).** Punctuation is the last character of word t (the last visible word) after stripping closing quotes/brackets: sentence-final = `!.?؟।…。！？`, clause = `,:;،、，：；`. The base-rate columns give the same shares over all non-switch positions, i.e. how common the context is anyway.
 
-| pair | positions | XLM-R errors | mBERT errors | both wrong | share of XLM-R errors | share of mBERT errors |
+| model | false alarms | after sentence-final punct. | after clause punct. | after either | no punctuation | P ≥ 0.9 | base rate: sentence-final / clause |
+|---|---|---|---|---|---|---|---|
+| XLM-R dual-head | 7,282 | 7.99% | 62.22% | 70.21% | 29.79% | 8.50% | 0.27% / 3.66% |
+| mBERT dual-head | 5,981 | 7.89% | 61.18% | 69.07% | 30.93% | 9.66% | 0.27% / 3.66% |
+| mBERT switch-only | 6,400 | 6.70% | 56.64% | 63.34% | 36.66% | 15.77% | 0.27% / 3.66% |
+
+False-alarm rate by context (share of non-switch positions predicted as switch):
+
+| model | after sentence-final punct. | after clause punct. | no punctuation |
+|---|---|---|---|
+| XLM-R dual-head | 47.98% | 27.99% | 0.51% |
+| mBERT dual-head | 38.91% | 22.60% | 0.44% |
+| mBERT switch-only | 35.37% | 22.39% | 0.55% |
+
+Per pair, dual-head models (share of the pair's false alarms after any punctuation / with P ≥ 0.9):
+
+| pair | XLM-R false alarms | XLM-R after punct. | XLM-R P ≥ 0.9 | mBERT false alarms | mBERT after punct. | mBERT P ≥ 0.9 |
 |---|---|---|---|---|---|---|
-| Chinese-English | 53,728 | 2,219 | 2,013 | 1,654 | 74.54% | 82.17% |
-| Japanese-English | 61,046 | 1,415 | 1,365 | 1,182 | 83.53% | 86.59% |
-| Korean-English | 36,881 | 1,138 | 1,104 | 978 | 85.94% | 88.59% |
-| all case pairs | 151,655 | 4,772 | 4,482 | 3,814 | 79.92% | 85.10% |
+| Arabic-English | 469 | 59.91% | 11.94% | 432 | 55.56% | 12.04% |
+| Chinese-English | 930 | 83.66% | 4.52% | 602 | 77.24% | 6.81% |
+| French-English | 447 | 89.93% | 15.21% | 415 | 90.60% | 16.63% |
+| German-English | 553 | 88.43% | 4.16% | 492 | 87.40% | 4.88% |
+| Hindi-English | 756 | 18.65% | 11.77% | 584 | 21.75% | 10.96% |
+| Italian-English | 446 | 89.46% | 13.00% | 388 | 89.43% | 12.37% |
+| Japanese-English | 490 | 56.94% | 14.90% | 399 | 55.14% | 19.55% |
+| Korean-English | 461 | 63.34% | 11.71% | 421 | 62.47% | 13.78% |
+| Malay-English | 759 | 75.49% | 5.67% | 669 | 74.74% | 5.23% |
+| Philippines-English | 753 | 70.52% | 3.45% | 533 | 65.29% | 4.32% |
+| Russian-English | 723 | 71.78% | 1.80% | 584 | 72.26% | 3.08% |
+| Spanish-English | 495 | 86.67% | 14.95% | 462 | 85.06% | 14.72% |
 
-**Yes, largely in the same places.** mBERT reaches the same outcome as XLM-R on 7 of 7 cases, and over all Chinese/Japanese/Korean–English test positions 79.92% of XLM-R's errors are also mBERT errors (85.10% the other way). The cases show the shared pattern: both models fire on sentence- or clause-final punctuation (。 . , ，). That is right when the next sentence starts in English (cases 1–3). It is a false alarm when English only begins a few words later (case 4: 照片， → 然后 → share; case 5: た。 → その日のスピーチは、 → political …; case 6: 예정이다. → 특히 … → injury prevention): the models anticipate a switch but cannot place it exactly. Without a punctuation cue (case 7: 强， → but → 长春), short intra-sentence insertions get near-zero probability from both. The one visible difference is confidence: mBERT is less sure on case 4 (0.52 vs 0.88), consistent with its higher precision and lower recall overall. Cases are illustrative, not a random sample; labels are silver.
+Punctuation is where false alarms concentrate: 70.21% of XLM-R's and 69.07% of mBERT's false alarms follow punctuation, although only 3.93% of non-switch positions do. Most of these are clause punctuation (61.18% for mBERT), not sentence-final (7.89%), because commas are far more frequent; per occurrence, sentence-final punctuation is riskier: a non-switch word ending in `。.!?` becomes a false alarm 38.91% of the time for mBERT (47.98% XLM-R), vs 0.44% without punctuation. Most false alarms are not confident: only 8.50% (XLM-R) and 9.66% (mBERT) have P ≥ 0.9, so high-confidence false alarms like cases 5–6 are the minority. The pattern holds in every pair except Hindi (21.75%), where most false alarms (mBERT) occur without punctuation.
+
+**Do the two models fail in the same place?** Error overlap of the dual-head models over **all** test positions of every pair, false alarms and misses counted separately (share = fraction of one model's errors that the other model also makes):
+
+| pair | FA XLM-R | FA mBERT | FA both | FA: % of XLM-R | FA: % of mBERT | miss XLM-R | miss mBERT | miss both | miss: % of XLM-R | miss: % of mBERT |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Arabic-English | 469 | 432 | 338 | 72.07% | 78.24% | 959 | 973 | 872 | 90.93% | 89.62% |
+| Chinese-English | 930 | 602 | 517 | 55.59% | 85.88% | 1,289 | 1,411 | 1,137 | 88.21% | 80.58% |
+| French-English | 447 | 415 | 371 | 83.00% | 89.40% | 494 | 510 | 462 | 93.52% | 90.59% |
+| German-English | 553 | 492 | 430 | 77.76% | 87.40% | 340 | 391 | 309 | 90.88% | 79.03% |
+| Hindi-English | 756 | 584 | 482 | 63.76% | 82.53% | 971 | 1,089 | 905 | 93.20% | 83.10% |
+| Italian-English | 446 | 388 | 358 | 80.27% | 92.27% | 572 | 608 | 536 | 93.71% | 88.16% |
+| Japanese-English | 490 | 399 | 321 | 65.51% | 80.45% | 925 | 966 | 861 | 93.08% | 89.13% |
+| Korean-English | 461 | 421 | 360 | 78.09% | 85.51% | 677 | 683 | 618 | 91.29% | 90.48% |
+| Malay-English | 759 | 669 | 557 | 73.39% | 83.26% | 1,444 | 1,518 | 1,351 | 93.56% | 89.00% |
+| Philippines-English | 753 | 533 | 406 | 53.92% | 76.17% | 2,745 | 2,874 | 2,625 | 95.63% | 91.34% |
+| Russian-English | 723 | 584 | 483 | 66.80% | 82.71% | 1,187 | 1,262 | 1,105 | 93.09% | 87.56% |
+| Spanish-English | 495 | 462 | 405 | 81.82% | 87.66% | 694 | 711 | 642 | 92.51% | 90.30% |
+| all 12 pairs | 7,282 | 5,981 | 5,028 | 69.05% | 84.07% | 12,297 | 12,996 | 11,423 | 92.89% | 87.90% |
+
+**Misses are shared almost completely, false alarms much less.** 92.89% of XLM-R's missed switches are also missed by mBERT (87.90% the other way), so the switches neither backbone can anticipate are the same ones. For false alarms the overlap is 69.05% / 84.07%, lowest in Philippines (53.92%), Chinese (55.59%), Hindi (63.76%): XLM-R fires on more positions (7,282 vs 5,981 false alarms) and mBERT's are mostly a subset of them, matching mBERT's higher precision / lower recall.
+
+Within the cases, mBERT reaches the same outcome as XLM-R on 7 of 7. They illustrate the pattern above: a switch predicted at punctuation is right when the next sentence starts in English (cases 1–3) and a false alarm when English only begins a few words later (case 4: 照片， → 然后 → share; case 5: た。 → その日のスピーチは、 → political …; case 6: 예정이다. → 특히 … → injury prevention): the models anticipate a switch but cannot place it exactly. Without a punctuation cue (case 7: 强， → but → 长春), short intra-sentence insertions get near-zero probability from both. mBERT is less sure on case 4 (0.52 vs 0.88), consistent with its higher precision and lower recall. Cases are illustrative, not a random sample; labels are silver.
 
 ## 9. Figures
 
@@ -432,4 +482,4 @@ With `--id`, the demo streams a test sentence and adds the **true answer** (does
 
 ## Files
 
-`results/phase2/final/`: `performance_mbert_{dual_head,switch_only,duration_only}.json` (team format; field names and order identical to the XLM-R `performance_json/`), `metrics_all.json` (every number above, unrounded), `per_pair_f1.csv`, `bootstrap_*.json`, `qualitative.{json,md}`, `nopeek_real.json`, `demo_outputs.txt`, `demo_cpu.mp4`, `figures/`. Predictions: `results/phase2/mbert/preds_{val,test}.csv.gz`, `results/phase2/single_task/*/preds_*.csv.gz`.
+`results/phase2/final/`: `performance_mbert_{dual_head,switch_only,duration_only}.json` (team format; field names and order identical to the XLM-R `performance_json/`), `metrics_all.json` (every number above, unrounded), `per_pair_f1.csv`, `bootstrap_*.json`, `qualitative.{json,md}`, `error_stats.json`, `nopeek_real.json`, `demo_outputs.txt`, `demo_cpu.mp4`, `figures/`. Predictions: `results/phase2/mbert/preds_{val,test}.csv.gz`, `results/phase2/single_task/*/preds_*.csv.gz`.

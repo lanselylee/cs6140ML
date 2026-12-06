@@ -1,0 +1,867 @@
+{
+  "definitions": {
+    "sentence_end_chars": "!.?؟।…。！？",
+    "clause_chars": ",:;،、，：；",
+    "stripped_trailing": "\"'”’」』)）]】》>»",
+    "high_confidence": 0.9,
+    "punctuation_of": "last character of word t (the last visible word), after stripping closing quotes/brackets"
+  },
+  "false_alarm_profile": {
+    "XLM-R dual-head": {
+      "all": {
+        "false_alarms": 7282,
+        "non_switch_positions": 442305,
+        "fp_share_sentence_end": 0.07992309804998626,
+        "fp_share_clause": 0.6222191705575392,
+        "fp_share_no_punct": 0.29785773139247457,
+        "fp_share_conf_ge_0.9": 0.08500411974732217,
+        "fp_share_sentence_end_and_conf_ge_0.9": 0.031447404559187035,
+        "base_share_sentence_end": 0.002742451475791592,
+        "base_share_clause": 0.03660144018267937,
+        "fp_rate_after_sentence_end": 0.47980214344600164,
+        "fp_rate_after_clause": 0.2798814009512632,
+        "fp_rate_no_punct": 0.005104694483211462
+      },
+      "per_pair": {
+        "Arabic-English": {
+          "false_alarms": 469,
+          "non_switch_positions": 32094,
+          "fp_share_sentence_end": 0.03411513859275053,
+          "fp_share_clause": 0.5650319829424307,
+          "fp_share_no_punct": 0.40085287846481876,
+          "fp_share_conf_ge_0.9": 0.11940298507462686,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.0042643923240938165,
+          "base_share_sentence_end": 0.0012463388795413474,
+          "base_share_clause": 0.02495793606281548,
+          "fp_rate_after_sentence_end": 0.4,
+          "fp_rate_after_clause": 0.33083645443196,
+          "fp_rate_no_punct": 0.006015422519438134
+        },
+        "Chinese-English": {
+          "false_alarms": 930,
+          "non_switch_positions": 49671,
+          "fp_share_sentence_end": 0.03763440860215054,
+          "fp_share_clause": 0.7989247311827957,
+          "fp_share_no_punct": 0.16344086021505377,
+          "fp_share_conf_ge_0.9": 0.04516129032258064,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.02043010752688172,
+          "base_share_sentence_end": 0.001952849751363975,
+          "base_share_clause": 0.048821243784099376,
+          "fp_rate_after_sentence_end": 0.36082474226804123,
+          "fp_rate_after_clause": 0.3063917525773196,
+          "fp_rate_no_punct": 0.003223822350421006
+        },
+        "French-English": {
+          "false_alarms": 447,
+          "non_switch_positions": 37056,
+          "fp_share_sentence_end": 0.087248322147651,
+          "fp_share_clause": 0.8120805369127517,
+          "fp_share_no_punct": 0.10067114093959731,
+          "fp_share_conf_ge_0.9": 0.15212527964205816,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.042505592841163314,
+          "base_share_sentence_end": 0.0014572538860103627,
+          "base_share_clause": 0.03311204663212435,
+          "fp_rate_after_sentence_end": 0.7222222222222222,
+          "fp_rate_after_clause": 0.29584352078239606,
+          "fp_rate_no_punct": 0.0012578616352201257
+        },
+        "German-English": {
+          "false_alarms": 553,
+          "non_switch_positions": 27654,
+          "fp_share_sentence_end": 0.06148282097649186,
+          "fp_share_clause": 0.8227848101265823,
+          "fp_share_no_punct": 0.11573236889692586,
+          "fp_share_conf_ge_0.9": 0.04159132007233273,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.0325497287522604,
+          "base_share_sentence_end": 0.0018442178346712954,
+          "base_share_clause": 0.049396109061980185,
+          "fp_rate_after_sentence_end": 0.6666666666666666,
+          "fp_rate_after_clause": 0.3330893118594436,
+          "fp_rate_no_punct": 0.002439303274002363
+        },
+        "Hindi-English": {
+          "false_alarms": 756,
+          "non_switch_positions": 15085,
+          "fp_share_sentence_end": 0.022486772486772486,
+          "fp_share_clause": 0.164021164021164,
+          "fp_share_no_punct": 0.8134920634920635,
+          "fp_share_conf_ge_0.9": 0.11772486772486772,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.005291005291005291,
+          "base_share_sentence_end": 0.0012595293337752734,
+          "base_share_clause": 0.01929068611203182,
+          "fp_rate_after_sentence_end": 0.8947368421052632,
+          "fp_rate_after_clause": 0.4261168384879725,
+          "fp_rate_no_punct": 0.0416243654822335
+        },
+        "Italian-English": {
+          "false_alarms": 446,
+          "non_switch_positions": 38905,
+          "fp_share_sentence_end": 0.09641255605381166,
+          "fp_share_clause": 0.7982062780269058,
+          "fp_share_no_punct": 0.10538116591928251,
+          "fp_share_conf_ge_0.9": 0.13004484304932734,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.0515695067264574,
+          "base_share_sentence_end": 0.0015679218609433235,
+          "base_share_clause": 0.029970440817375658,
+          "fp_rate_after_sentence_end": 0.7049180327868853,
+          "fp_rate_after_clause": 0.3053173241852487,
+          "fp_rate_no_punct": 0.0012474122830298847
+        },
+        "Japanese-English": {
+          "false_alarms": 490,
+          "non_switch_positions": 57298,
+          "fp_share_sentence_end": 0.09387755102040816,
+          "fp_share_clause": 0.47551020408163264,
+          "fp_share_no_punct": 0.4306122448979592,
+          "fp_share_conf_ge_0.9": 0.1489795918367347,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.07959183673469387,
+          "base_share_sentence_end": 0.0017627142308632065,
+          "base_share_clause": 0.03445146427449475,
+          "fp_rate_after_sentence_end": 0.45544554455445546,
+          "fp_rate_after_clause": 0.11803444782168186,
+          "fp_rate_no_punct": 0.003820871738225015
+        },
+        "Korean-English": {
+          "false_alarms": 461,
+          "non_switch_positions": 33056,
+          "fp_share_sentence_end": 0.0824295010845987,
+          "fp_share_clause": 0.5509761388286334,
+          "fp_share_no_punct": 0.3665943600867679,
+          "fp_share_conf_ge_0.9": 0.11713665943600868,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.0368763557483731,
+          "base_share_sentence_end": 0.0024503872216844144,
+          "base_share_clause": 0.02072241045498548,
+          "fp_rate_after_sentence_end": 0.4691358024691358,
+          "fp_rate_after_clause": 0.3708029197080292,
+          "fp_rate_no_punct": 0.005233818519665531
+        },
+        "Malay-English": {
+          "false_alarms": 759,
+          "non_switch_positions": 39323,
+          "fp_share_sentence_end": 0.10013175230566534,
+          "fp_share_clause": 0.6548089591567853,
+          "fp_share_no_punct": 0.2450592885375494,
+          "fp_share_conf_ge_0.9": 0.05665349143610013,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.03689064558629776,
+          "base_share_sentence_end": 0.003229662029855301,
+          "base_share_clause": 0.03982402156498741,
+          "fp_rate_after_sentence_end": 0.5984251968503937,
+          "fp_rate_after_clause": 0.3173690932311622,
+          "fp_rate_no_punct": 0.004942864735583311
+        },
+        "Philippines-English": {
+          "false_alarms": 753,
+          "non_switch_positions": 41257,
+          "fp_share_sentence_end": 0.21381142098273573,
+          "fp_share_clause": 0.4913678618857902,
+          "fp_share_no_punct": 0.2948207171314741,
+          "fp_share_conf_ge_0.9": 0.034528552456839307,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.033200531208499334,
+          "base_share_sentence_end": 0.010446712073102746,
+          "base_share_clause": 0.04232009113604964,
+          "fp_rate_after_sentence_end": 0.37354988399071926,
+          "fp_rate_after_clause": 0.21191294387170675,
+          "fp_rate_no_punct": 0.005680655066530194
+        },
+        "Russian-English": {
+          "false_alarms": 723,
+          "non_switch_positions": 30172,
+          "fp_share_sentence_end": 0.017980636237897647,
+          "fp_share_clause": 0.6998616874135546,
+          "fp_share_no_punct": 0.2821576763485477,
+          "fp_share_conf_ge_0.9": 0.017980636237897647,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.005532503457814661,
+          "base_share_sentence_end": 0.001756595519024261,
+          "base_share_clause": 0.05849794511467586,
+          "fp_rate_after_sentence_end": 0.24528301886792453,
+          "fp_rate_after_clause": 0.28668555240793203,
+          "fp_rate_no_punct": 0.00719475206320096
+        },
+        "Spanish-English": {
+          "false_alarms": 495,
+          "non_switch_positions": 40734,
+          "fp_share_sentence_end": 0.1292929292929293,
+          "fp_share_clause": 0.7373737373737373,
+          "fp_share_no_punct": 0.13333333333333333,
+          "fp_share_conf_ge_0.9": 0.1494949494949495,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.06262626262626263,
+          "base_share_sentence_end": 0.0024058526047036873,
+          "base_share_clause": 0.028894780772818776,
+          "fp_rate_after_sentence_end": 0.6530612244897959,
+          "fp_rate_after_clause": 0.31011045029736617,
+          "fp_rate_no_punct": 0.0016726222154641527
+        }
+      }
+    },
+    "mBERT dual-head": {
+      "all": {
+        "false_alarms": 5981,
+        "non_switch_positions": 442305,
+        "fp_share_sentence_end": 0.07891656913559605,
+        "fp_share_clause": 0.6117706069219194,
+        "fp_share_no_punct": 0.30931282394248455,
+        "fp_share_conf_ge_0.9": 0.09663935796689517,
+        "fp_share_sentence_end_and_conf_ge_0.9": 0.035278381541548234,
+        "base_share_sentence_end": 0.002742451475791592,
+        "base_share_clause": 0.03660144018267937,
+        "fp_rate_after_sentence_end": 0.3891178895300907,
+        "fp_rate_after_clause": 0.22601766631663475,
+        "fp_rate_no_punct": 0.004353934898082622
+      },
+      "per_pair": {
+        "Arabic-English": {
+          "false_alarms": 432,
+          "non_switch_positions": 32094,
+          "fp_share_sentence_end": 0.020833333333333332,
+          "fp_share_clause": 0.5347222222222222,
+          "fp_share_no_punct": 0.4444444444444444,
+          "fp_share_conf_ge_0.9": 0.12037037037037036,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.004629629629629629,
+          "base_share_sentence_end": 0.0012463388795413474,
+          "base_share_clause": 0.02495793606281548,
+          "fp_rate_after_sentence_end": 0.225,
+          "fp_rate_after_clause": 0.2883895131086142,
+          "fp_rate_no_punct": 0.006143410232617668
+        },
+        "Chinese-English": {
+          "false_alarms": 602,
+          "non_switch_positions": 49671,
+          "fp_share_sentence_end": 0.059800664451827246,
+          "fp_share_clause": 0.7126245847176079,
+          "fp_share_no_punct": 0.22757475083056478,
+          "fp_share_conf_ge_0.9": 0.0681063122923588,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.03488372093023256,
+          "base_share_sentence_end": 0.001952849751363975,
+          "base_share_clause": 0.048821243784099376,
+          "fp_rate_after_sentence_end": 0.3711340206185567,
+          "fp_rate_after_clause": 0.17690721649484537,
+          "fp_rate_no_punct": 0.002905681986892617
+        },
+        "French-English": {
+          "false_alarms": 415,
+          "non_switch_positions": 37056,
+          "fp_share_sentence_end": 0.0819277108433735,
+          "fp_share_clause": 0.8240963855421687,
+          "fp_share_no_punct": 0.09397590361445783,
+          "fp_share_conf_ge_0.9": 0.16626506024096385,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.043373493975903614,
+          "base_share_sentence_end": 0.0014572538860103627,
+          "base_share_clause": 0.03311204663212435,
+          "fp_rate_after_sentence_end": 0.6296296296296297,
+          "fp_rate_after_clause": 0.2787286063569682,
+          "fp_rate_no_punct": 0.001090146750524109
+        },
+        "German-English": {
+          "false_alarms": 492,
+          "non_switch_positions": 27654,
+          "fp_share_sentence_end": 0.05894308943089431,
+          "fp_share_clause": 0.8150406504065041,
+          "fp_share_no_punct": 0.12601626016260162,
+          "fp_share_conf_ge_0.9": 0.04878048780487805,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.03048780487804878,
+          "base_share_sentence_end": 0.0018442178346712954,
+          "base_share_clause": 0.049396109061980185,
+          "fp_rate_after_sentence_end": 0.5686274509803921,
+          "fp_rate_after_clause": 0.2935578330893119,
+          "fp_rate_no_punct": 0.0023630750466897893
+        },
+        "Hindi-English": {
+          "false_alarms": 584,
+          "non_switch_positions": 15085,
+          "fp_share_sentence_end": 0.0273972602739726,
+          "fp_share_clause": 0.19006849315068494,
+          "fp_share_no_punct": 0.7825342465753424,
+          "fp_share_conf_ge_0.9": 0.1095890410958904,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.00684931506849315,
+          "base_share_sentence_end": 0.0012595293337752734,
+          "base_share_clause": 0.01929068611203182,
+          "fp_rate_after_sentence_end": 0.8421052631578947,
+          "fp_rate_after_clause": 0.38144329896907214,
+          "fp_rate_no_punct": 0.030930626057529612
+        },
+        "Italian-English": {
+          "false_alarms": 388,
+          "non_switch_positions": 38905,
+          "fp_share_sentence_end": 0.08247422680412371,
+          "fp_share_clause": 0.8118556701030928,
+          "fp_share_no_punct": 0.1056701030927835,
+          "fp_share_conf_ge_0.9": 0.12371134020618557,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.04896907216494845,
+          "base_share_sentence_end": 0.0015679218609433235,
+          "base_share_clause": 0.029970440817375658,
+          "fp_rate_after_sentence_end": 0.5245901639344263,
+          "fp_rate_after_clause": 0.2701543739279588,
+          "fp_rate_no_punct": 0.001088168161792027
+        },
+        "Japanese-English": {
+          "false_alarms": 399,
+          "non_switch_positions": 57298,
+          "fp_share_sentence_end": 0.11779448621553884,
+          "fp_share_clause": 0.43358395989974935,
+          "fp_share_no_punct": 0.44862155388471175,
+          "fp_share_conf_ge_0.9": 0.19548872180451127,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.10526315789473684,
+          "base_share_sentence_end": 0.0017627142308632065,
+          "base_share_clause": 0.03445146427449475,
+          "fp_rate_after_sentence_end": 0.46534653465346537,
+          "fp_rate_after_clause": 0.08763931104356636,
+          "fp_rate_no_punct": 0.003241403038588994
+        },
+        "Korean-English": {
+          "false_alarms": 421,
+          "non_switch_positions": 33056,
+          "fp_share_sentence_end": 0.09026128266033254,
+          "fp_share_clause": 0.5344418052256532,
+          "fp_share_no_punct": 0.3752969121140142,
+          "fp_share_conf_ge_0.9": 0.1377672209026128,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.04513064133016627,
+          "base_share_sentence_end": 0.0024503872216844144,
+          "base_share_clause": 0.02072241045498548,
+          "fp_rate_after_sentence_end": 0.4691358024691358,
+          "fp_rate_after_clause": 0.3284671532846715,
+          "fp_rate_no_punct": 0.004893155775781976
+        },
+        "Malay-English": {
+          "false_alarms": 669,
+          "non_switch_positions": 39323,
+          "fp_share_sentence_end": 0.10014947683109118,
+          "fp_share_clause": 0.6472346786248132,
+          "fp_share_no_punct": 0.2526158445440957,
+          "fp_share_conf_ge_0.9": 0.052316890881913304,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.0343796711509716,
+          "base_share_sentence_end": 0.003229662029855301,
+          "base_share_clause": 0.03982402156498741,
+          "fp_rate_after_sentence_end": 0.5275590551181102,
+          "fp_rate_after_clause": 0.2765006385696041,
+          "fp_rate_no_punct": 0.004491097528567632
+        },
+        "Philippines-English": {
+          "false_alarms": 533,
+          "non_switch_positions": 41257,
+          "fp_share_sentence_end": 0.19324577861163228,
+          "fp_share_clause": 0.4596622889305816,
+          "fp_share_no_punct": 0.34709193245778613,
+          "fp_share_conf_ge_0.9": 0.043151969981238276,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.03377110694183865,
+          "base_share_sentence_end": 0.010446712073102746,
+          "base_share_clause": 0.04232009113604964,
+          "fp_rate_after_sentence_end": 0.23897911832946636,
+          "fp_rate_after_clause": 0.14032073310423826,
+          "fp_rate_no_punct": 0.0047338792221084955
+        },
+        "Russian-English": {
+          "false_alarms": 584,
+          "non_switch_positions": 30172,
+          "fp_share_sentence_end": 0.023972602739726026,
+          "fp_share_clause": 0.6986301369863014,
+          "fp_share_no_punct": 0.2773972602739726,
+          "fp_share_conf_ge_0.9": 0.030821917808219176,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.010273972602739725,
+          "base_share_sentence_end": 0.001756595519024261,
+          "base_share_clause": 0.05849794511467586,
+          "fp_rate_after_sentence_end": 0.2641509433962264,
+          "fp_rate_after_clause": 0.2311614730878187,
+          "fp_rate_no_punct": 0.005713479579600762
+        },
+        "Spanish-English": {
+          "false_alarms": 462,
+          "non_switch_positions": 40734,
+          "fp_share_sentence_end": 0.10173160173160173,
+          "fp_share_clause": 0.7489177489177489,
+          "fp_share_no_punct": 0.14935064935064934,
+          "fp_share_conf_ge_0.9": 0.1471861471861472,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.05194805194805195,
+          "base_share_sentence_end": 0.0024058526047036873,
+          "base_share_clause": 0.028894780772818776,
+          "fp_rate_after_sentence_end": 0.47959183673469385,
+          "fp_rate_after_clause": 0.2939677145284622,
+          "fp_rate_no_punct": 0.0017486504979852505
+        }
+      }
+    },
+    "mBERT switch-only": {
+      "all": {
+        "false_alarms": 6400,
+        "non_switch_positions": 442305,
+        "fp_share_sentence_end": 0.06703125,
+        "fp_share_clause": 0.56640625,
+        "fp_share_no_punct": 0.3665625,
+        "fp_share_conf_ge_0.9": 0.15765625,
+        "fp_share_sentence_end_and_conf_ge_0.9": 0.03625,
+        "base_share_sentence_end": 0.002742451475791592,
+        "base_share_clause": 0.03660144018267937,
+        "fp_rate_after_sentence_end": 0.3536685902720528,
+        "fp_rate_after_clause": 0.22391747482858732,
+        "fp_rate_no_punct": 0.005521260146433421
+      },
+      "per_pair": {
+        "Arabic-English": {
+          "false_alarms": 450,
+          "non_switch_positions": 32094,
+          "fp_share_sentence_end": 0.015555555555555555,
+          "fp_share_clause": 0.44222222222222224,
+          "fp_share_no_punct": 0.5422222222222223,
+          "fp_share_conf_ge_0.9": 0.2511111111111111,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.008888888888888889,
+          "base_share_sentence_end": 0.0012463388795413474,
+          "base_share_clause": 0.02495793606281548,
+          "fp_rate_after_sentence_end": 0.175,
+          "fp_rate_after_clause": 0.2484394506866417,
+          "fp_rate_no_punct": 0.007807250503951621
+        },
+        "Chinese-English": {
+          "false_alarms": 646,
+          "non_switch_positions": 49671,
+          "fp_share_sentence_end": 0.04643962848297214,
+          "fp_share_clause": 0.7074303405572755,
+          "fp_share_no_punct": 0.24613003095975233,
+          "fp_share_conf_ge_0.9": 0.11609907120743033,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.030959752321981424,
+          "base_share_sentence_end": 0.001952849751363975,
+          "base_share_clause": 0.048821243784099376,
+          "fp_rate_after_sentence_end": 0.30927835051546393,
+          "fp_rate_after_clause": 0.1884536082474227,
+          "fp_rate_no_punct": 0.0033722878534009205
+        },
+        "French-English": {
+          "false_alarms": 423,
+          "non_switch_positions": 37056,
+          "fp_share_sentence_end": 0.07801418439716312,
+          "fp_share_clause": 0.7588652482269503,
+          "fp_share_no_punct": 0.16312056737588654,
+          "fp_share_conf_ge_0.9": 0.28841607565011823,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.04964539007092199,
+          "base_share_sentence_end": 0.0014572538860103627,
+          "base_share_clause": 0.03311204663212435,
+          "fp_rate_after_sentence_end": 0.6111111111111112,
+          "fp_rate_after_clause": 0.2616136919315403,
+          "fp_rate_no_punct": 0.0019287211740041928
+        },
+        "German-English": {
+          "false_alarms": 475,
+          "non_switch_positions": 27654,
+          "fp_share_sentence_end": 0.05263157894736842,
+          "fp_share_clause": 0.7768421052631579,
+          "fp_share_no_punct": 0.1705263157894737,
+          "fp_share_conf_ge_0.9": 0.14105263157894737,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.023157894736842106,
+          "base_share_sentence_end": 0.0018442178346712954,
+          "base_share_clause": 0.049396109061980185,
+          "fp_rate_after_sentence_end": 0.49019607843137253,
+          "fp_rate_after_clause": 0.27013177159590046,
+          "fp_rate_no_punct": 0.0030872432061592407
+        },
+        "Hindi-English": {
+          "false_alarms": 624,
+          "non_switch_positions": 15085,
+          "fp_share_sentence_end": 0.022435897435897436,
+          "fp_share_clause": 0.16025641025641027,
+          "fp_share_no_punct": 0.8173076923076923,
+          "fp_share_conf_ge_0.9": 0.16826923076923078,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.008012820512820512,
+          "base_share_sentence_end": 0.0012595293337752734,
+          "base_share_clause": 0.01929068611203182,
+          "fp_rate_after_sentence_end": 0.7368421052631579,
+          "fp_rate_after_clause": 0.3436426116838488,
+          "fp_rate_no_punct": 0.03451776649746193
+        },
+        "Italian-English": {
+          "false_alarms": 404,
+          "non_switch_positions": 38905,
+          "fp_share_sentence_end": 0.07178217821782178,
+          "fp_share_clause": 0.7896039603960396,
+          "fp_share_no_punct": 0.13861386138613863,
+          "fp_share_conf_ge_0.9": 0.18316831683168316,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.04207920792079208,
+          "base_share_sentence_end": 0.0015679218609433235,
+          "base_share_clause": 0.029970440817375658,
+          "fp_rate_after_sentence_end": 0.47540983606557374,
+          "fp_rate_after_clause": 0.27358490566037735,
+          "fp_rate_no_punct": 0.0014862784648866712
+        },
+        "Japanese-English": {
+          "false_alarms": 430,
+          "non_switch_positions": 57298,
+          "fp_share_sentence_end": 0.11627906976744186,
+          "fp_share_clause": 0.40930232558139534,
+          "fp_share_no_punct": 0.4744186046511628,
+          "fp_share_conf_ge_0.9": 0.2302325581395349,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.09534883720930233,
+          "base_share_sentence_end": 0.0017627142308632065,
+          "base_share_clause": 0.03445146427449475,
+          "fp_rate_after_sentence_end": 0.49504950495049505,
+          "fp_rate_after_clause": 0.08915906788247213,
+          "fp_rate_no_punct": 0.0036941129601796353
+        },
+        "Korean-English": {
+          "false_alarms": 400,
+          "non_switch_positions": 33056,
+          "fp_share_sentence_end": 0.0775,
+          "fp_share_clause": 0.49,
+          "fp_share_no_punct": 0.4325,
+          "fp_share_conf_ge_0.9": 0.195,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.04,
+          "base_share_sentence_end": 0.0024503872216844144,
+          "base_share_clause": 0.02072241045498548,
+          "fp_rate_after_sentence_end": 0.38271604938271603,
+          "fp_rate_after_clause": 0.28613138686131384,
+          "fp_rate_no_punct": 0.005357695881077733
+        },
+        "Malay-English": {
+          "false_alarms": 707,
+          "non_switch_positions": 39323,
+          "fp_share_sentence_end": 0.07779349363507779,
+          "fp_share_clause": 0.5968882602545968,
+          "fp_share_no_punct": 0.32531824611032534,
+          "fp_share_conf_ge_0.9": 0.09193776520509193,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.042432814710042434,
+          "base_share_sentence_end": 0.003229662029855301,
+          "base_share_clause": 0.03982402156498741,
+          "fp_rate_after_sentence_end": 0.4330708661417323,
+          "fp_rate_after_clause": 0.26947637292464877,
+          "fp_rate_no_punct": 0.006112144565506245
+        },
+        "Philippines-English": {
+          "false_alarms": 681,
+          "non_switch_positions": 41257,
+          "fp_share_sentence_end": 0.1527165932452276,
+          "fp_share_clause": 0.46255506607929514,
+          "fp_share_no_punct": 0.38472834067547723,
+          "fp_share_conf_ge_0.9": 0.07488986784140969,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.04552129221732746,
+          "base_share_sentence_end": 0.010446712073102746,
+          "base_share_clause": 0.04232009113604964,
+          "fp_rate_after_sentence_end": 0.24129930394431554,
+          "fp_rate_after_clause": 0.18041237113402062,
+          "fp_rate_no_punct": 0.006704196519959058
+        },
+        "Russian-English": {
+          "false_alarms": 665,
+          "non_switch_positions": 30172,
+          "fp_share_sentence_end": 0.013533834586466165,
+          "fp_share_clause": 0.6165413533834586,
+          "fp_share_no_punct": 0.3699248120300752,
+          "fp_share_conf_ge_0.9": 0.0887218045112782,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.009022556390977444,
+          "base_share_sentence_end": 0.001756595519024261,
+          "base_share_clause": 0.05849794511467586,
+          "fp_rate_after_sentence_end": 0.16981132075471697,
+          "fp_rate_after_clause": 0.23229461756373937,
+          "fp_rate_no_punct": 0.008676024546801157
+        },
+        "Spanish-English": {
+          "false_alarms": 495,
+          "non_switch_positions": 40734,
+          "fp_share_sentence_end": 0.08484848484848485,
+          "fp_share_clause": 0.6888888888888889,
+          "fp_share_no_punct": 0.22626262626262628,
+          "fp_share_conf_ge_0.9": 0.20404040404040405,
+          "fp_share_sentence_end_and_conf_ge_0.9": 0.06060606060606061,
+          "base_share_sentence_end": 0.0024058526047036873,
+          "base_share_clause": 0.028894780772818776,
+          "fp_rate_after_sentence_end": 0.42857142857142855,
+          "fp_rate_after_clause": 0.2897196261682243,
+          "fp_rate_no_punct": 0.0028383892141209863
+        }
+      }
+    }
+  },
+  "error_overlap": {
+    "Arabic-English": {
+      "false_alarm": {
+        "xlmr": 469,
+        "mbert": 432,
+        "both": 338,
+        "share_of_xlmr_also_mbert": 0.720682302771855,
+        "share_of_mbert_also_xlmr": 0.7824074074074074,
+        "jaccard": 0.6003552397868561
+      },
+      "miss": {
+        "xlmr": 959,
+        "mbert": 973,
+        "both": 872,
+        "share_of_xlmr_also_mbert": 0.9092805005213764,
+        "share_of_mbert_also_xlmr": 0.8961973278520041,
+        "jaccard": 0.8226415094339623
+      }
+    },
+    "Chinese-English": {
+      "false_alarm": {
+        "xlmr": 930,
+        "mbert": 602,
+        "both": 517,
+        "share_of_xlmr_also_mbert": 0.5559139784946237,
+        "share_of_mbert_also_xlmr": 0.8588039867109635,
+        "jaccard": 0.50935960591133
+      },
+      "miss": {
+        "xlmr": 1289,
+        "mbert": 1411,
+        "both": 1137,
+        "share_of_xlmr_also_mbert": 0.8820791311093871,
+        "share_of_mbert_also_xlmr": 0.8058114812189936,
+        "jaccard": 0.727447216890595
+      }
+    },
+    "French-English": {
+      "false_alarm": {
+        "xlmr": 447,
+        "mbert": 415,
+        "both": 371,
+        "share_of_xlmr_also_mbert": 0.8299776286353467,
+        "share_of_mbert_also_xlmr": 0.8939759036144578,
+        "jaccard": 0.7556008146639511
+      },
+      "miss": {
+        "xlmr": 494,
+        "mbert": 510,
+        "both": 462,
+        "share_of_xlmr_also_mbert": 0.9352226720647774,
+        "share_of_mbert_also_xlmr": 0.9058823529411765,
+        "jaccard": 0.8523985239852399
+      }
+    },
+    "German-English": {
+      "false_alarm": {
+        "xlmr": 553,
+        "mbert": 492,
+        "both": 430,
+        "share_of_xlmr_also_mbert": 0.7775768535262206,
+        "share_of_mbert_also_xlmr": 0.8739837398373984,
+        "jaccard": 0.6991869918699187
+      },
+      "miss": {
+        "xlmr": 340,
+        "mbert": 391,
+        "both": 309,
+        "share_of_xlmr_also_mbert": 0.9088235294117647,
+        "share_of_mbert_also_xlmr": 0.7902813299232737,
+        "jaccard": 0.7322274881516587
+      }
+    },
+    "Hindi-English": {
+      "false_alarm": {
+        "xlmr": 756,
+        "mbert": 584,
+        "both": 482,
+        "share_of_xlmr_also_mbert": 0.6375661375661376,
+        "share_of_mbert_also_xlmr": 0.8253424657534246,
+        "jaccard": 0.5617715617715617
+      },
+      "miss": {
+        "xlmr": 971,
+        "mbert": 1089,
+        "both": 905,
+        "share_of_xlmr_also_mbert": 0.9320288362512873,
+        "share_of_mbert_also_xlmr": 0.8310376492194674,
+        "jaccard": 0.7835497835497836
+      }
+    },
+    "Italian-English": {
+      "false_alarm": {
+        "xlmr": 446,
+        "mbert": 388,
+        "both": 358,
+        "share_of_xlmr_also_mbert": 0.8026905829596412,
+        "share_of_mbert_also_xlmr": 0.9226804123711341,
+        "jaccard": 0.7521008403361344
+      },
+      "miss": {
+        "xlmr": 572,
+        "mbert": 608,
+        "both": 536,
+        "share_of_xlmr_also_mbert": 0.9370629370629371,
+        "share_of_mbert_also_xlmr": 0.881578947368421,
+        "jaccard": 0.8322981366459627
+      }
+    },
+    "Japanese-English": {
+      "false_alarm": {
+        "xlmr": 490,
+        "mbert": 399,
+        "both": 321,
+        "share_of_xlmr_also_mbert": 0.6551020408163265,
+        "share_of_mbert_also_xlmr": 0.8045112781954887,
+        "jaccard": 0.5651408450704225
+      },
+      "miss": {
+        "xlmr": 925,
+        "mbert": 966,
+        "both": 861,
+        "share_of_xlmr_also_mbert": 0.9308108108108109,
+        "share_of_mbert_also_xlmr": 0.8913043478260869,
+        "jaccard": 0.8359223300970874
+      }
+    },
+    "Korean-English": {
+      "false_alarm": {
+        "xlmr": 461,
+        "mbert": 421,
+        "both": 360,
+        "share_of_xlmr_also_mbert": 0.7809110629067245,
+        "share_of_mbert_also_xlmr": 0.8551068883610451,
+        "jaccard": 0.6896551724137931
+      },
+      "miss": {
+        "xlmr": 677,
+        "mbert": 683,
+        "both": 618,
+        "share_of_xlmr_also_mbert": 0.912850812407681,
+        "share_of_mbert_also_xlmr": 0.9048316251830161,
+        "jaccard": 0.8328840970350404
+      }
+    },
+    "Malay-English": {
+      "false_alarm": {
+        "xlmr": 759,
+        "mbert": 669,
+        "both": 557,
+        "share_of_xlmr_also_mbert": 0.7338603425559947,
+        "share_of_mbert_also_xlmr": 0.8325859491778774,
+        "jaccard": 0.6394948335246843
+      },
+      "miss": {
+        "xlmr": 1444,
+        "mbert": 1518,
+        "both": 1351,
+        "share_of_xlmr_also_mbert": 0.935595567867036,
+        "share_of_mbert_also_xlmr": 0.8899868247694335,
+        "jaccard": 0.8386095592799503
+      }
+    },
+    "Philippines-English": {
+      "false_alarm": {
+        "xlmr": 753,
+        "mbert": 533,
+        "both": 406,
+        "share_of_xlmr_also_mbert": 0.5391766268260292,
+        "share_of_mbert_also_xlmr": 0.7617260787992496,
+        "jaccard": 0.46136363636363636
+      },
+      "miss": {
+        "xlmr": 2745,
+        "mbert": 2874,
+        "both": 2625,
+        "share_of_xlmr_also_mbert": 0.9562841530054644,
+        "share_of_mbert_also_xlmr": 0.9133611691022965,
+        "jaccard": 0.8767535070140281
+      }
+    },
+    "Russian-English": {
+      "false_alarm": {
+        "xlmr": 723,
+        "mbert": 584,
+        "both": 483,
+        "share_of_xlmr_also_mbert": 0.6680497925311203,
+        "share_of_mbert_also_xlmr": 0.827054794520548,
+        "jaccard": 0.5861650485436893
+      },
+      "miss": {
+        "xlmr": 1187,
+        "mbert": 1262,
+        "both": 1105,
+        "share_of_xlmr_also_mbert": 0.9309182813816343,
+        "share_of_mbert_also_xlmr": 0.875594294770206,
+        "jaccard": 0.8221726190476191
+      }
+    },
+    "Spanish-English": {
+      "false_alarm": {
+        "xlmr": 495,
+        "mbert": 462,
+        "both": 405,
+        "share_of_xlmr_also_mbert": 0.8181818181818182,
+        "share_of_mbert_also_xlmr": 0.8766233766233766,
+        "jaccard": 0.7336956521739131
+      },
+      "miss": {
+        "xlmr": 694,
+        "mbert": 711,
+        "both": 642,
+        "share_of_xlmr_also_mbert": 0.9250720461095101,
+        "share_of_mbert_also_xlmr": 0.9029535864978903,
+        "jaccard": 0.8414154652686763
+      }
+    },
+    "all 12 pairs": {
+      "false_alarm": {
+        "xlmr": 7282,
+        "mbert": 5981,
+        "both": 5028,
+        "share_of_xlmr_also_mbert": 0.6904696511947267,
+        "share_of_mbert_also_xlmr": 0.840662096639358,
+        "jaccard": 0.6105646630236794
+      },
+      "miss": {
+        "xlmr": 12297,
+        "mbert": 12996,
+        "both": 11423,
+        "share_of_xlmr_also_mbert": 0.9289257542490038,
+        "share_of_mbert_also_xlmr": 0.878962757771622,
+        "jaccard": 0.823576063446287
+      }
+    }
+  },
+  "by_cs_type": {
+    "Intersentential": {
+      "positions": 192322,
+      "true_switches": 10612,
+      "switch_rate": 0.05517829473487173,
+      "never_switch_accuracy": 0.9448217052651283,
+      "models": {
+        "XLM-R dual-head": {
+          "f1": 0.8166441136671178,
+          "accuracy": 0.9802726677135221
+        },
+        "mBERT dual-head": {
+          "f1": 0.8259355534847221,
+          "accuracy": 0.9815465729349736
+        },
+        "mBERT switch-only": {
+          "f1": 0.8312709273547824,
+          "accuracy": 0.9819209450816859
+        }
+      }
+    },
+    "Intrasentential": {
+      "positions": 170049,
+      "true_switches": 15154,
+      "switch_rate": 0.08911549024104817,
+      "never_switch_accuracy": 0.9108845097589519,
+      "models": {
+        "XLM-R dual-head": {
+          "f1": 0.5870690930611037,
+          "accuracy": 0.9343483348917077
+        },
+        "mBERT dual-head": {
+          "f1": 0.5834355828220859,
+          "accuracy": 0.9361125322701104
+        },
+        "mBERT switch-only": {
+          "f1": 0.6046096654275093,
+          "accuracy": 0.9374533222776964
+        }
+      }
+    },
+    "Extra-sentential / Tag switching": {
+      "positions": 118906,
+      "true_switches": 13206,
+      "switch_rate": 0.11106251997376079,
+      "never_switch_accuracy": 0.8889374800262392,
+      "models": {
+        "XLM-R dual-head": {
+          "f1": 0.8166342605452165,
+          "accuracy": 0.9611373690141792
+        },
+        "mBERT dual-head": {
+          "f1": 0.8134096484055601,
+          "accuracy": 0.9616167392730393
+        },
+        "mBERT switch-only": {
+          "f1": 0.8263077295075361,
+          "accuracy": 0.9637528804265554
+        }
+      }
+    }
+  }
+}
