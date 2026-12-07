@@ -180,7 +180,7 @@ button.go{background:var(--blue);color:#fff;border-color:var(--blue);font-weight
 <div class="free">
   <input id="txt" placeholder="…or type your own code-switched sentence and press Enter">
   <button class="go" id="go">Stream ▶</button>
-  <label class="speed">delay <input type="range" id="delay" min="0" max="1.2" step="0.1" value="0.5"><span id="dv">0.5 s</span></label>
+  <label class="speed">delay <input type="range" id="delay" min="0" max="1.2" step="0.1" value="0.3"><span id="dv">0.3 s</span></label>
 </div>
 <div class="card">
   <div class="meta" id="meta">Pick a test sentence or type one. Each word is revealed in turn; the model sees only the words up to it.</div>
@@ -213,7 +213,7 @@ function resetForecast(){for(const [i,v] of [["fp","–"],["fs","–"],["ft","�
   $("fp").className="big";$("fs").className="big";$("fw").textContent="P(next word is in the other language)";
   $("fd").textContent="run length if it switches";$("fr").textContent=current&&current.gold?"":"no labels for typed text";}
 function show(t,select=true){
-  const r=results[t]; if(!r) return null;
+  const r=results[t]; if(!r||(r.last&&select)) return null;
   els.forEach((e,i)=>e.classList.toggle("sel",select&&i===t));
   const on=r.p>=info.threshold && !r.last;
   $("fw").textContent=`after “${r.word}”: P(next word switches)`;
@@ -252,9 +252,10 @@ async function start(src,btn){
     if(my!==run) return;
     times.push(r.ms); results[t]=r;
     const on=r.p>=info.threshold && !r.last;
-    const bar=els[t].querySelector(".bar"); bar.style.height=(r.p*100)+"%"; bar.classList.toggle("on",on);
-    const pv=els[t].querySelector(".pv"); pv.textContent=r.p.toFixed(3); pv.classList.toggle("on",on);
-    const res=show(t,false);
+    const bar=els[t].querySelector(".bar"), pv=els[t].querySelector(".pv");
+    if(r.last){ els[t].querySelector(".barbox").style.visibility="hidden"; pv.innerHTML="&nbsp;"; }
+    else{ bar.style.height=(r.p*100)+"%"; bar.classList.toggle("on",on); pv.textContent=r.p.toFixed(3); pv.classList.toggle("on",on); }
+    const res=r.last?null:show(t,false);
     const tags=els[t].querySelector(".tags");
     if(r.last) tags.innerHTML=`<div class="tag end">end of text</div>`;
     else if(res) tags.innerHTML=`<div class="tag ${res.cls}">${res.res}</div>`;
@@ -263,6 +264,7 @@ async function start(src,btn){
     await new Promise(res=>setTimeout(res,parseFloat($("delay").value)*1000));
   }
   els.forEach(e=>e.querySelector(".chip").classList.remove("now"));
+  if(prep.words.length>1) show(prep.words.length-2,false);
 }
 </script></body></html>"""
 
