@@ -16,8 +16,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-# test-set sentences: two correct sentence-boundary switches, one sentence with missed intra-sentence switches
-TEST_IDS = ["zh:4329:s0", "zh:7899:s2", "zh:34:s2"]
+# test-set sentences: one correct switch, one false alarm (early, before a 1-word lead-in), one missed switch
+TEST_IDS = ["zh:7899:s2", "zh:1845:s3", "zh:34:s2"]
 NOISE = ("UNEXPECTED", "Loading", "Key  ", "-----", "Notes:", "can be ignored", "LOAD REPORT", "Redirects")
 W, H, FS, LH, CW = 1600, 900, 18, 25, 10.8
 BG, FG, DIM, ACC, GRN = (24, 26, 33), (220, 223, 228), (130, 136, 150), (255, 196, 92), (126, 211, 140)

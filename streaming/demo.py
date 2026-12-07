@@ -6,7 +6,7 @@ word, print the next-word switch probability and the anticipated burst duration.
   python streaming/demo.py --run RUN                     # interactive: type a sentence per line
   python streaming/demo.py --run RUN --text "..." --delay 0.4   # reveal one word at a time
   python streaming/demo.py --run RUN --text "..." --json        # one JSON object per word
-  python streaming/demo.py --run RUN --id zh:4329:s0 --delay 0.4  # a test sentence + its true answers
+  python streaming/demo.py --run RUN --id zh:1845:s3 --delay 0.4  # a test sentence + its true answers
 
 --run is a training output folder holding best.pt and meta.json (train.py writes both).
 

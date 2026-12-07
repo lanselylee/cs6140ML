@@ -37,3 +37,6 @@ kaggle/upload/
 kaggle/*.zip
 runs/
 runs_kaggle/
+
+# Local demo outputs (contain SwitchLingua test text; do not commit)
+demo_local/
