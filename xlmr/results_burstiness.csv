@@ -1,0 +1,31 @@
+config,group,metric,value
+duration_only,1-2 words,F1,0.7213221208480795
+duration_only,3-6 words,F1,0.3901910828025478
+duration_only,7+ words,F1,0.7374145333121322
+duration_only,Arabic-English,macro_F1,0.595754766825598
+duration_only,Chinese-English,macro_F1,0.5969878861135521
+duration_only,French-English,macro_F1,0.6038639370815679
+duration_only,German-English,macro_F1,0.6115436440833956
+duration_only,Hindi-English,macro_F1,0.5803762648552809
+duration_only,Italian-English,macro_F1,0.6031070797700187
+duration_only,Japanese-English,macro_F1,0.6340161254334238
+duration_only,Korean-English,macro_F1,0.6664769549860695
+duration_only,Malay-English,macro_F1,0.5982322774757276
+duration_only,Philippines-English,macro_F1,0.5312970170771592
+duration_only,Russian-English,macro_F1,0.63152906755363
+duration_only,Spanish-English,macro_F1,0.629281292074515
+duration_matched_multitask,1-2 words,F1,0.7258749878361284
+duration_matched_multitask,3-6 words,F1,0.3901628872564676
+duration_matched_multitask,7+ words,F1,0.7399872854418309
+duration_matched_multitask,Arabic-English,macro_F1,0.5996352139150494
+duration_matched_multitask,Chinese-English,macro_F1,0.6020527331023561
+duration_matched_multitask,French-English,macro_F1,0.611458883697848
+duration_matched_multitask,German-English,macro_F1,0.6152745705613939
+duration_matched_multitask,Hindi-English,macro_F1,0.5804709499547104
+duration_matched_multitask,Italian-English,macro_F1,0.6011772936831816
+duration_matched_multitask,Japanese-English,macro_F1,0.6474209371865963
+duration_matched_multitask,Korean-English,macro_F1,0.668394605360227
+duration_matched_multitask,Malay-English,macro_F1,0.5955594435417634
+duration_matched_multitask,Philippines-English,macro_F1,0.5367667110088434
+duration_matched_multitask,Russian-English,macro_F1,0.6305970509430264
+duration_matched_multitask,Spanish-English,macro_F1,0.6339386683539517

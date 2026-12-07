@@ -1,0 +1,71 @@
+{
+  "model": "FacebookAI/xlm-roberta-base",
+  "config": "switch_only",
+  "checkpoint_step": 40000,
+  "selection_rule": "validation switch F1",
+  "threshold": 0.5,
+  "seed": 6130,
+  "data": "Shared_Phase1_Common12_v4",
+  "test": {
+    "anticipatory_f1": 0.7433877950006982,
+    "duration_accuracy": null,
+    "duration_macro_f1": null,
+    "macro_avg_accuracy_3type": 0.9611115527921833,
+    "macro_avg_accuracy_2type": 0.959832938997704,
+    "pair_mean_f1": 0.7456840706603448,
+    "sigma_universality": 0.0986358437220404,
+    "per_pair_f1": {
+      "Arabic-English": 0.7573361447900193,
+      "Chinese-English": 0.7308310991957104,
+      "French-English": 0.8341708542713567,
+      "German-English": 0.8037974683544303,
+      "Hindi-English": 0.7251135172895564,
+      "Italian-English": 0.811152857425351,
+      "Japanese-English": 0.8097084589975585,
+      "Korean-English": 0.8537517053206003,
+      "Malay-English": 0.6621084433137224,
+      "Philippines-English": 0.4762653253693807,
+      "Russian-English": 0.691493116837275,
+      "Spanish-English": 0.7924798567591763
+    },
+    "per_type": {
+      "Extra-sentential / Tag switching": {
+        "positions": 118906,
+        "true_switches": 13206,
+        "switch_rate": 0.11106251997376079,
+        "f1": 0.8247037818535952,
+        "accuracy": 0.9636687803811415,
+        "precision": 0.8884420353208603,
+        "recall": 0.7694987127063456,
+        "always_no_switch_accuracy": 0.8889374800262392,
+        "duration_accuracy": null
+      },
+      "Intersentential": {
+        "positions": 192322,
+        "true_switches": 10612,
+        "switch_rate": 0.05517829473487173,
+        "f1": 0.8328517557177139,
+        "accuracy": 0.9822537203232079,
+        "precision": 0.8670337514020597,
+        "recall": 0.8012627214474181,
+        "always_no_switch_accuracy": 0.9448217052651283,
+        "duration_accuracy": null
+      },
+      "Intrasentential": {
+        "positions": 170049,
+        "true_switches": 15154,
+        "switch_rate": 0.08911549024104817,
+        "f1": 0.5990884092364486,
+        "accuracy": 0.9374121576722003,
+        "precision": 0.6979724392170631,
+        "recall": 0.5247459416655669,
+        "always_no_switch_accuracy": 0.9108845097589519,
+        "duration_accuracy": null
+      }
+    },
+    "n_positions": 481277,
+    "n_true_switches": 38972,
+    "precision": 0.8155217844230651,
+    "recall": 0.6829775223237196
+  }
+}

@@ -1,0 +1,7 @@
+case,category,id,word_idx,pair,record_type,sw_prob,sw_true,sw_pred,dur_true,dur_pred,actual_run_words
+1,TP,zh:7899:s2,13,Chinese-English,Intersentential,0.9911527037620544,1,1,2,2.0,10.0
+2,TP,ja:7524:s1,19,Japanese-English,Intrasentential,0.9974836707115173,1,1,2,0.0,9.0
+3,TP,ko:1051:s1,6,Korean-English,Intrasentential,0.9966495633125305,1,1,2,0.0,7.0
+4,FP,zh:1845:s3,6,Chinese-English,Intrasentential,0.8755211234092712,0,1,-1,,
+5,FP,ja:6526:s2,12,Japanese-English,Intersentential,0.9883801937103271,0,1,-1,,
+6,FP,ko:6520:s0,8,Korean-English,Intrasentential,0.9942250847816467,0,1,-1,,

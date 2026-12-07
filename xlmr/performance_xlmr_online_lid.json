@@ -1,0 +1,71 @@
+{
+  "model": "FacebookAI/xlm-roberta-base",
+  "config": "online_lid",
+  "checkpoint_step": 28920,
+  "selection_rule": "mean of validation switch F1 and duration macro-F1",
+  "threshold": 0.5,
+  "seed": 6130,
+  "data": "Shared_Phase1_Common12_v4",
+  "test": {
+    "anticipatory_f1": 0.7313042395050451,
+    "duration_accuracy": 0.6657087139484759,
+    "duration_macro_f1": 0.6183792784889528,
+    "macro_avg_accuracy_3type": 0.9589411896551016,
+    "macro_avg_accuracy_2type": 0.9576034148461328,
+    "pair_mean_f1": 0.7331963044382045,
+    "sigma_universality": 0.10256217615449795,
+    "per_pair_f1": {
+      "Arabic-English": 0.7447257383966245,
+      "Chinese-English": 0.7194949104496843,
+      "French-English": 0.8281596452328159,
+      "German-English": 0.7921984107873826,
+      "Hindi-English": 0.7017605633802817,
+      "Italian-English": 0.7996876220226474,
+      "Japanese-English": 0.8001142204454598,
+      "Korean-English": 0.8454496499730748,
+      "Malay-English": 0.6490087232355274,
+      "Philippines-English": 0.45445920303605314,
+      "Russian-English": 0.6762714806457212,
+      "Spanish-English": 0.7870254856531812
+    },
+    "per_type": {
+      "Extra-sentential / Tag switching": {
+        "positions": 118906,
+        "true_switches": 13206,
+        "switch_rate": 0.11106251997376079,
+        "f1": 0.8172792057010169,
+        "accuracy": 0.9616167392730393,
+        "precision": 0.8670574243968739,
+        "recall": 0.7729062547326973,
+        "always_no_switch_accuracy": 0.8889374800262392,
+        "duration_accuracy": 0.7102074814478267
+      },
+      "Intersentential": {
+        "positions": 192322,
+        "true_switches": 10612,
+        "switch_rate": 0.05517829473487173,
+        "f1": 0.8193099420896394,
+        "accuracy": 0.9806938363785734,
+        "precision": 0.8471369628660561,
+        "recall": 0.7932529212212589,
+        "always_no_switch_accuracy": 0.9448217052651283,
+        "duration_accuracy": 0.8202977761025254
+      },
+      "Intrasentential": {
+        "positions": 170049,
+        "true_switches": 15154,
+        "switch_rate": 0.08911549024104817,
+        "f1": 0.5832647256941845,
+        "accuracy": 0.934512993313692,
+        "precision": 0.6736687413554634,
+        "recall": 0.5142536623993665,
+        "always_no_switch_accuracy": 0.9108845097589519,
+        "duration_accuracy": 0.5186749373102811
+      }
+    },
+    "n_positions": 481277,
+    "n_true_switches": 38972,
+    "precision": 0.7938816600054092,
+    "recall": 0.6778712922097917
+  }
+}

@@ -1,0 +1,73 @@
+from pathlib import Path
+import re,json,html,base64,shutil,zipfile
+from html.parser import HTMLParser
+import pandas as pd
+R=Path(__file__).resolve().parent;O=R/'outputs/XLMR_Final_Integrated';O.mkdir(exist_ok=True)
+old=(R/'outputs/XLMR_Final_Report/Final_Report.html').read_text(encoding='utf-8')
+S=R/'outputs/XLMR_Final_Supplement';C=R/'outputs/XLMR_CJK_Case_Review'
+summary=pd.read_csv(S/'tables/final_summary.csv');pairs=pd.read_csv(S/'tables/per_pair_f1.csv');burst=pd.read_csv(S/'tables/burstiness.csv');types=pd.read_csv(S/'tables/per_type.csv');cases=json.loads((C/'cases.json').read_text(encoding='utf-8'))
+class Tables(HTMLParser):
+    def __init__(self):super().__init__();self.all=[];self.table=None;self.row=None;self.cell=None
+    def handle_starttag(self,t,a):
+        if t=='table':self.table=[]
+        elif t=='tr' and self.table is not None:self.row=[]
+        elif t in ['td','th'] and self.row is not None:self.cell=''
+    def handle_data(self,s):
+        if self.cell is not None:self.cell+=s
+    def handle_endtag(self,t):
+        if t in ['td','th'] and self.cell is not None:self.row.append(self.cell.strip());self.cell=None
+        elif t=='tr' and self.row is not None:self.table.append(self.row);self.row=None
+        elif t=='table' and self.table is not None:self.all.append(self.table);self.table=None
+mbert=Path(r'C:/Users/Hao Chen/xwechat_files/wxid_evi7e10xibo422_0c2e/msg/file/2026-12/mBERT_Final_Report(1).html');mp=Tables();mp.feed(mbert.read_text(encoding='utf-8'))
+case_tables=[t for t in mp.all if t and t[0][0]=='idx' and any('P XLM-R' in c for c in t[0])]
+for c,t in zip(cases,case_tables):
+    row=next(r for r in t[1:] if re.match(r'^'+str(c['word_idx'])+r'(?:\s|$)',r[0]))
+    assert abs(float(row[4])-c['sw_prob'])<.00006,(c['id'],row)
+def fig(path,caption):
+    src='data:image/png;base64,'+base64.b64encode(Path(path).read_bytes()).decode()
+    return '<figure><img src="'+src+'"><figcaption>'+html.escape(caption)+'</figcaption></figure>'
+def table(df,percent=True):
+    return df.to_html(index=False,na_rep='N/A',float_format=(lambda x:f'{100*x:.2f}') if percent else (lambda x:f'{x:.6f}'))
+parts=[]
+def section(title,text):parts.append('<h2>'+html.escape(title)+'</h2>'+text)
+def original(title):
+    m=re.search(r'<h2>'+re.escape(title)+r'</h2>(.*?)(?=<h2>|$)',old,re.S);assert m,title;return m.group(1)
+section('Scope and principal findings','<p>This report consolidates causal XLM-R-base experiments on the shared common 12-pair v4 dataset. The standard dual-head configuration is the reference for matched backbone comparisons; duration-loss weight 0.5 is separately reported as an improved variant. The reference achieves 73.15% Anticipatory F1 and 66.38% Duration Accuracy. Switch-only training improves switch F1 to 74.34%, while multitask training yields a small conditional duration gain. All primary XLM-R results derive from saved word-level predictions scored with the shared evaluation script. Values are percentages unless specified otherwise.</p>')
+section('0 Verification and metric definitions',original('Shared metrics and verification')+'<p>There are 481,277 test prediction positions and 38,972 true switches. JSON values are unrounded fractions. Three-type macro accuracy is the shared scorer output; the two-type variant is supplemental. Single-task untrained outputs are N/A. The five machine-readable JSONs are included in the delivery folder and fully embedded in Appendix A.</p>')
+data=original('Data preparation and label construction');data=data.replace(' This is all eligible positions, not the earlier GPT design with one sampled prediction point per record.','')
+section('1 Data model and training setup',data+original('Architecture training and validation'))
+section('2 Final performance', '<p>These rows include neural training configurations, count baselines, and threshold post-processing. The count baseline duration prediction is a constant training-majority class. Threshold variants reuse the reference model probabilities and are not newly trained models.</p>'+table(summary))
+section('3 Single task controls and burstiness',original('Does multitask learning improve burstiness prediction'))
+controls=pd.read_csv(R/'outputs/SingleTask_Controls/comparison.csv');parts.append(table(controls,False))
+b=burst.pivot(index='group',columns='config',values='value').reset_index();b['multitask_minus_single_pp']=(b.duration_matched_multitask-b.duration_only)*100
+parts.append('<h3>Duration class and language pair evidence</h3><p>The two score columns are fractions; the difference column is percentage points. Tiny nonzero differences must not be described as exactly zero merely because rounded percentages coincide.</p>'+table(b,False))
+section('4 Universality', '<p>Population standard deviation uses ddof=0 across the twelve per-pair switch F1 scores. Sigma alone cannot identify a useful predictor: always-no-switch has sigma zero, and the tuned count baseline has sigma 8.19 points. Variance is compared alongside mean performance, separating models whose pooled F1 exceeds the strongest count baseline (54.32%). Among trained XLM-R switch configurations, switch-only has the lowest sigma (9.86 points) and highest equal-pair mean F1 (74.57%). Per-pair threshold post-processing lowers sigma further to 9.15 points but reduces pooled F1 to 72.52%. It cannot be treated as a free improvement.</p>'+table(pairs)+fig(S/'figures/universality_scatter.png','Figure 1. Mean performance and cross-pair variability distinguish useful uniformity from uniformly weak prediction.'))
+sens=pd.read_csv(S/'tables/sigma_sensitivity.csv');parts.append('<h3>Sensitivity to Philippines-English</h3>'+table(sens)+'<p>Removing this pair lowers reference sigma from 10.15 to 6.09 points and switch-only sigma from 9.86 to 5.84 points. This quantifies sensitivity; it does not justify excluding the pair or establish annotation noise.</p>')
+section('5 Backbone comparison and teammate bootstrap evidence','<p>The following mBERT figures are transcribed from the supplied mBERT Final Experimental Report, not independently recomputed here from mBERT prediction files. Its report states exact label/position alignment with XLM-R. Dual-head mBERT obtains 73.25% F1, 65.94% Duration Accuracy, pair mean 73.31%, and sigma 10.62 points; switch-only mBERT obtains 74.53% F1, pair mean 74.77%, and sigma 9.44 points. Thus the variance ranking depends on training regime: XLM-R has lower dual-head variance, while mBERT has lower switch-only variance.</p><p>The teammate reports 2,000 paired source-record bootstrap resamples: dual-head pooled F1 difference (mBERT minus XLM-R) +0.09 points, 95% interval [-0.11,+0.31]; sigma difference +0.47 points, interval [+0.21,+0.73]. These intervals describe test-sample uncertainty only, not training-seed uncertainty. They do not establish superiority over all training regimes. No independent XLM-R-side bootstrap was run for this consolidation.</p>')
+section('6 Performance by source record type', '<p>Record-level cs_type can differ from the local switch boundary. The table includes every known type, and never-switch accuracy exposes the effect of class imbalance. Intrasentential records are harder: reference F1 58.71% versus 81.66% for intersentential records; Duration Accuracy 51.46% versus 81.47%. Inter and Tag F1 round to the same 81.66% by coincidence.</p>'+table(types[types.config.isin(['dual_head','switch_only'])]))
+section('7 Ablations and duration errors',original('Experiments and interpretation'))
+dc=pd.read_csv(R/'outputs/XLMR_12pair_Baseline_Results/duration_classes.csv');parts.append(table(dc[dc['split']=='test'] if 'split' in dc else dc,False))
+section('8 Qualitative analysis Chinese Japanese and Korean English','<p>The six primary cases were purposefully selected from XLM-R reference predictions for clear local language boundaries and presenter readability, not sampled to estimate error frequencies. Each pair contributes one TP and one FP. Translations are assistant-generated drafts requiring presenter confirmation. The immediate next word determines correctness; a later language switch does not rescue an early false alarm. Only the visible prefix is model input. Non-English source text is retained here for case explanation.</p>')
+for n,c in enumerate(cases):
+    parts.append('<h3>Case '+str(n+1)+' '+c['category']+' '+c['pair']+'</h3><p>'+html.escape(c['id'])+'; word_idx '+str(c['word_idx'])+'; source type '+html.escape(c['record_type'])+'</p><p><b>Visible prefix</b></p><blockquote>'+html.escape(c['visible_prefix'])+'</blockquote><p><b>Unseen continuation</b></p><blockquote>'+html.escape(c['unseen_continuation'])+'</blockquote><p><b>English gloss draft:</b> '+html.escape(c['english_gloss_draft'])+'</p><p>Local boundary: '+html.escape(c['current_word'])+' → '+html.escape(c['next_word'])+f"; P(switch)={c['sw_prob']:.6f}. "+html.escape(c['interpretation'])+'</p>')
+    if c['sw_true']:parts.append(f"<p>True duration class {c['dur_true']}; predicted class {c['dur_pred']}; actual run {c['actual_run_words']} shared words (0=1–2, 1=3–6, 2=7+).</p>")
+    else:parts.append('<p>Local label inspection: both boundary words remain in the same language. Duration is not scored because no true switch occurs. This inspection is not an independent human annotation audit.</p>')
+    parts.append(fig(C/f'case_{n+1}.png',f'Case {n+1}. Frozen XLM-R switch probabilities over the last visible words.'))
+    if n<len(case_tables):
+        t=case_tables[n];parts.append('<p>Aligned XLM-R and mBERT probabilities below are reproduced from the teammate report. Future-word rows are shown for analysis, each with its own prefix prediction; they are not input to the selected earlier prediction.</p>'+table(pd.DataFrame(t[1:],columns=t[0]),False))
+section('9 Error patterns and supplementary teammate analysis','<p>The mBERT report independently extends these same six cases with a seventh missed-switch example. It reports 70.21% of XLM-R false alarms after its defined sentence/clause punctuation, versus 3.93% of non-switch positions occurring in such contexts. Its error-overlap analysis reports 92.89% of XLM-R missed switches also missed by mBERT and 69.05% of XLM-R false alarms shared by mBERT. These are attributed teammate analyses rather than new calculations here. The definitions and underlying scripts should be cited from the mBERT report when incorporated into the merged paper. Punctuation association is descriptive evidence, not proof of a learned causal mechanism.</p>')
+section('10 Figures and convergence','<p>Training curves show sampled last-microbatch component losses smoothed over 25 logging points; validation losses are full-set averages. They must not be interpreted as complete training-set averages.</p>')
+for p in sorted((R/'outputs/XLMR_Final_Report/figures').glob('*.png')):
+    if p.name.startswith('11_'):continue
+    parts.append(fig(p,'XLM-R '+p.stem.split('_',1)[-1].replace('_',' ')+'.'))
+section('11 Project demo','<p>The team demo is supplied by the mBERT track. According to its final report, streaming/demo.py re-encodes only the currently visible prefix after each word and displays next-switch probability and duration bin, with optional test-reference answers. Its CPU run was recorded on a MacBook Air M2. No separate XLM-R demo is claimed or required for this report; the team should use the existing verified mBERT demonstration.</p>')
+section('12 Limitations','<p>One training seed per model limits conclusions about training variance. Language labels are automatic silver references, and SwitchLingua is synthetic. Names, loanwords and ambiguous words can produce label errors. Source-record types are not event-level boundary annotations. The six cases are illustrative; translations still require human confirmation. No Romanized Hindi exclusion or license-specific quotation permission is asserted without source verification. The cross-backbone statistics and bootstrap intervals are attributed to the teammate report and were not independently recomputed here. No decoder-only backbone is included in the final encoder comparison.</p>')
+section('13 Machine readable deliverables','<p>Five standardized XLM-R Performance JSON files accompany this report: dual_head, lambda_dur_0.5, online_lid, switch_only and duration_only. Values are unrounded fractions, untrained task fields are null, and checkpoints retain their original validation-selection rules. Final deployment configuration and repository submission status remain team decisions; the reference configuration is not a new test-selected model.</p>')
+for p in sorted((S/'performance_json').glob('*.json')):parts.append('<h3>Appendix A '+p.name+'</h3><details><summary>Full unrounded JSON</summary><pre>'+html.escape(p.read_text(encoding='utf-8'))+'</pre></details>')
+style='body{max-width:1080px;margin:35px auto;padding:20px;font:15px/1.6 Arial,"Microsoft YaHei";color:#182e43}h1,h2,h3{line-height:1.3}h2,h3{break-after:avoid}table{width:100%;border-collapse:collapse;font-size:10px;table-layout:auto}td,th{border:1px solid #ccc;padding:5px;overflow-wrap:anywhere}figure{margin:20px 0;break-inside:avoid}img{max-width:100%;max-height:650px}figcaption{font-size:12px}blockquote{background:#f0f3f6;padding:12px;margin:10px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px}@media print{body{margin:0;padding:0}details{display:block}details>pre{display:block}thead{display:table-header-group}}'
+doc='<html lang="en"><meta charset="utf-8"><title>XLM-R Integrated Final Report</title><style>'+style+'</style><h1>XLM-R Final Experimental Report</h1><p>Integrated edition · December 5, 2026 · CS6140 · Common 12-pair v4</p>'+''.join(parts)+'</html>'
+(O/'XLMR_Final_Report.html').write_text(doc,encoding='utf-8')
+for sub in ['tables','performance_json']:shutil.copytree(S/sub,O/sub,dirs_exist_ok=True)
+shutil.copytree(C,O/'case_review',dirs_exist_ok=True)
+(O/'README.txt').write_text('This integrated report supersedes the Dec 1 report and incorporates the Dec 4 supplement and CJK case review. Start with XLMR_Final_Report.pdf or the self-contained XLMR_Final_Report.html. HTML images are embedded and do not require external figure folders. Teammate mBERT numbers are attributed, not independently recomputed here. No model training, checkpoint selection or demo implementation was performed. Five standardized JSONs are in performance_json and are also included in Appendix A. Case translations remain drafts for presenter confirmation.\n',encoding='utf-8')
+print('case comparison tables',len(case_tables),'embedded figures',doc.count('data:image/png;base64,'))

@@ -45,6 +45,31 @@ These files are snapshots of the experiment code and currently depend on the ori
 Training data, model checkpoints, and full prediction files are not included in this directory. Language labels are automatically generated silver references.
 
 
-## Final experimental results
+## Final results and analysis
 
-See [final/README.md](final/README.md) for the integrated report, standardized Performance JSON files, tables, plots and the final six CJK-English cases. Analysis scripts document local input requirements and are not a standalone training installation.
+The final artifacts are stored alongside the existing training code in this directory.
+
+- [Integrated final report PDF](XLMR_Final_Report.pdf) and [self-contained HTML](XLMR_Final_Report.html).
+- `performance_xlmr_*.json`: five standardized performance files with unrounded fractions; untrained tasks are null.
+- `results_final_summary.csv`: all experiment configurations and baselines.
+- `results_per_pair_f1.csv`, `results_universality.csv`, `results_sigma_sensitivity.csv`: per-pair performance and population standard deviations.
+- `results_burstiness.csv`, `results_per_type.csv`: duration controls and record-type breakdowns.
+- `figure_*.png`: model, convergence and performance figures.
+- `qualitative_cases.csv`, `qualitative_case_ids.txt`, `qualitative_case_*.png`: six CJK-English case positions, probabilities and illustrative plots. Case selection was purposive, not an estimate of population error frequencies. Source language labels are silver; translation drafts require presenter confirmation.
+
+The standard dual-head baseline scores 73.15% switch F1 and 66.38% conditional duration accuracy. Switch-only scores 74.34% F1. In the task-matched duration comparison, multitask scores 66.41% accuracy versus duration-only at 66.11%. The matched duration checkpoint differs from the standard jointly selected baseline; do not mix their rows. All configurations use one training seed (6130).
+
+Primary metrics follow the archived shared cs_eval.py. Duration is scored at all true switches, including missed switches. Standard deviation uses ddof=0 across twelve per-pair F1 values. Three-type macro accuracy is primary; two-type values are supplemental. The integrated report attributes teammate mBERT analyses rather than claiming independent recomputation of their predictions.
+
+### Analysis script requirements
+
+`analyze_cases.py`, `supplement_final.py`, `review_cjk_cases.py`, and `merge_xlmr_final_report.py` are original analysis source snapshots, not standalone reproduction tools. They expect the original local workspace layout and saved prediction artifacts in `outputs/`. Copy them to that workspace root before running; the supplement also requires `shared_phase1/vendor/cs_eval.py`. The report merger's teammate HTML path must be set to an available local copy. No raw dataset, weights or complete prediction dumps are included. The older supplement script generates superseded Spanish/Filipino candidates; final cases use `review_cjk_cases.py`.
+
+```sh
+python analyze_cases.py
+python supplement_final.py
+python review_cjk_cases.py
+python merge_xlmr_final_report.py
+```
+
+These commands analyze saved outputs; they do not train models. Obtain restricted input artifacts from the experiment owner and the dataset's original access process. PDF export uses browser printing of the generated HTML.
