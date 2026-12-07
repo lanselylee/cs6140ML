@@ -156,19 +156,19 @@ button.go{background:var(--blue);color:#fff;border-color:var(--blue);font-weight
 .chip.hidden{border-style:dashed;border-color:#c9d1dc;background:transparent;color:transparent}
 .chip.now{box-shadow:0 0 0 3px rgba(47,111,222,.35)}
 .barbox{height:64px;width:22px;background:#f1f4f8;border-radius:5px;margin-top:8px;position:relative;overflow:hidden}
-.bar{position:absolute;bottom:0;left:0;right:0;background:#a9bcd9;transition:height .25s}
-.bar.on{background:var(--orange)}
+.bar{position:absolute;bottom:0;left:0;right:0;background:#b9c0ca;transition:height .25s}
+.bar.on{background:var(--red)}
 .thr{position:absolute;left:0;right:0;bottom:50%;border-top:1.5px dashed #8795aa}
 .pv{font-size:13px;margin-top:3px;font-variant-numeric:tabular-nums;color:var(--muted)}
-.pv.on{color:var(--orange);font-weight:700}
+.pv.on{color:var(--red);font-weight:700}
 .tag{font-size:11px;font-weight:700;margin-top:4px;padding:2px 6px;border-radius:5px;white-space:nowrap}
-.tag.correct{background:#e3f4ea;color:var(--green)}.tag.fa{background:#fdeee4;color:var(--orange)}
+.tag.correct{background:#e3f4ea;color:var(--green)}.tag.fa{background:#f1e8fb;color:#7b3fb5}
 .tag.miss{background:#fbe6e6;color:var(--red)}.tag.truth,.tag.end{background:#eef1f5;color:var(--muted);font-weight:600}
 .forecast{margin-top:18px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}
 .box{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:#fbfcfe}
 .box h3{margin:0 0 6px;font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .big{font-size:30px;font-weight:700;font-family:Georgia,"Times New Roman",serif}
-.big.on{color:var(--orange)}.big.off{color:var(--blue)}
+.big.on{color:var(--red)}.big.off{color:var(--navy)}
 .small{font-size:14px;color:var(--muted);margin-top:2px}
 .legend{font-size:12px;color:var(--muted);margin-top:14px}
 .err{color:var(--red);font-size:14px;margin-top:8px}
@@ -186,11 +186,11 @@ button.go{background:var(--blue);color:#fff;border-color:var(--blue);font-weight
   <div class="meta" id="meta">Pick a test sentence or type one. Each word is revealed in turn; the model sees only the words up to it.</div>
   <div class="words" id="words"></div>
   <div class="forecast">
-    <div class="box"><h3>After the latest word</h3><div class="big" id="fp">–</div><div class="small" id="fw">P(next word is in the other language)</div></div>
+    <div class="box"><h3 id="fh">After the latest word</h3><div class="big" id="fp">–</div><div class="small" id="fw">P(next word is in the other language)</div></div>
     <div class="box"><h3>Model says</h3><div class="big" id="fs">–</div><div class="small" id="fd">run length if it switches</div></div>
     <div class="box"><h3>True answer</h3><div class="big" id="ft" style="color:var(--navy)">–</div><div class="small" id="fr">test sentences only</div></div>
   </div>
-  <div class="legend" id="legend">Bars: P(switch next); dashed line = threshold 0.5. Blue chips = Han script, orange = Latin script.</div>
+  <div class="legend" id="legend">Bars: P(switch next); dashed line = threshold 0.5. Grey bar = below threshold, red = above (switch predicted). Blue chips = CJK script, orange = Latin script.</div>
   <div class="err" id="err"></div>
 </div></div>
 <script>
@@ -209,33 +209,41 @@ $("go").onclick=()=>{const t=$("txt").value.trim(); if(t) start({text:t},null);}
 $("txt").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("go").click();}});
 document.addEventListener("keydown",e=>{ if(e.target.tagName==="INPUT")return;
   const m={"1":"c_hit","2":"c_fa","3":"c_miss"}[e.key]; if(m&&$(m)) $(m).click(); });
-function resetForecast(){for(const [i,v] of [["fp","–"],["fs","–"],["ft","–"]]) $(i).textContent=v;
+function resetForecast(){$("fh").textContent="After the latest word";for(const [i,v] of [["fp","–"],["fs","–"],["ft","–"]]) $(i).textContent=v;
   $("fp").className="big";$("fs").className="big";$("fw").textContent="P(next word is in the other language)";
   $("fd").textContent="run length if it switches";$("fr").textContent=current&&current.gold?"":"no labels for typed text";}
 function show(t,select=true){
-  const r=results[t]; if(!r||(r.last&&select)) return null;
+  const r=results[t]; if(!r) return null;
   els.forEach((e,i)=>e.classList.toggle("sel",select&&i===t));
-  const on=r.p>=info.threshold && !r.last;
+  $("fh").textContent=select?"After the selected word":"After the latest word";
+  const gold=current&&current.gold;
+  if(r.last){  // no next word: nothing to predict, and the test set has no label here
+    $("fp").textContent="—";$("fp").className="big";$("fw").textContent="end of text: no next word to predict";
+    $("fs").textContent="end of text";$("fs").className="big";$("fd").textContent="not scored";
+    $("ft").textContent="—";$("fr").textContent=gold?"no label at the last word":"no labels for typed text";return null;}
+  const on=r.p>=info.threshold;
   $("fw").textContent=`after “${r.word}”: P(next word switches)`;
   $("fp").textContent=r.p.toFixed(3); $("fp").className="big "+(on?"on":"off");
-  if(r.last){$("fs").textContent="end of text";$("fs").className="big";$("fd").textContent="no next word";}
-  else{$("fs").textContent=on?"SWITCH":"no switch";$("fs").className="big "+(on?"on":"off");
-       $("fd").textContent=on?`run of ${r.dur}`:"stays in the same language";}
-  const gold=current&&current.gold;
+  $("fs").textContent=on?"SWITCH":"no switch";$("fs").className="big "+(on?"on":"off");
+  $("fd").textContent=on?`run of ${r.dur}`:"stays in the same language";
   if(!gold){$("ft").textContent="–";$("fr").textContent="no labels for typed text";return null;}
-  if(r.last){$("ft").textContent="–";$("fr").textContent="";return null;}
   const g=gold[t]; $("ft").textContent=g.sw?"SWITCH":"no switch";
   let res="",cls="";
   if(g.sw&&on){res=r.dur===g.dur?"correct":"correct · dur ✗";cls="correct";}
   else if(g.sw&&!on){res="MISSED";cls="miss";} else if(!g.sw&&on){res="FALSE ALARM";cls="fa";}
-  $("fr").textContent=g.sw?`run of ${g.dur}`+(res?` → ${res}`:""):(res?`→ ${res}`:"model agrees");
+  let note=g.sw?`run of ${g.dur}`+(res?` → ${res}`:""):(res?`→ ${res}`:"model agrees");
+  if(res==="FALSE ALARM"){  // say where the real switch is if it comes soon after
+    const NUM=["","one","two"];
+    for(let j=t+1;j<=Math.min(t+2,gold.length-1);j++) if(gold[j].sw){
+      note=`no switch here — real switch ${NUM[j-t]} word${j>t+1?"s":""} later (after ${current.words[j]})`;break;}}
+  $("fr").textContent=note;
   return res?{res,cls,g}:null;
 }
 async function start(src,btn){
   const my=++run; $("err").textContent="";
   document.querySelectorAll("button.case").forEach(b=>b.classList.toggle("active",b===btn));
   let prep; try{prep=await post("/api/prepare",src);}catch(e){$("err").textContent=e.message;return;}
-  current={src,gold:prep.gold}; resetForecast();
+  current={src,gold:prep.gold,words:prep.words}; resetForecast();
   $("meta").textContent=prep.gold?`Test sentence ${src.id} · ${prep.pair} · ${prep.cs_type} · true answers from the labelled test set`
                                   :"Typed sentence · no labels (constructed, not from the test set)";
   const W=$("words"); W.innerHTML="";
@@ -255,16 +263,15 @@ async function start(src,btn){
     const bar=els[t].querySelector(".bar"), pv=els[t].querySelector(".pv");
     if(r.last){ els[t].querySelector(".barbox").style.visibility="hidden"; pv.innerHTML="&nbsp;"; }
     else{ bar.style.height=(r.p*100)+"%"; bar.classList.toggle("on",on); pv.textContent=r.p.toFixed(3); pv.classList.toggle("on",on); }
-    const res=r.last?null:show(t,false);
+    const res=show(t,false);
     const tags=els[t].querySelector(".tags");
     if(r.last) tags.innerHTML=`<div class="tag end">end of text</div>`;
     else if(res) tags.innerHTML=`<div class="tag ${res.cls}">${res.res}</div>`;
     const mean=times.reduce((a,b)=>a+b,0)/times.length;
-    $("legend").textContent=`Bars: P(switch next); dashed line = threshold ${info.threshold}. Blue chips = Han script, orange = Latin script. Model time: ${r.ms.toFixed(0)} ms for this word, mean ${mean.toFixed(0)} ms/word. Click a word to see its forecast.`;
+    $("legend").textContent=`Bars: P(switch next); dashed line = threshold ${info.threshold}. Grey bar = below, red = above. Blue chips = CJK script, orange = Latin script. Model time: ${r.ms.toFixed(0)} ms for this word, mean ${mean.toFixed(0)} ms/word. Click a word to see its forecast.`;
     await new Promise(res=>setTimeout(res,parseFloat($("delay").value)*1000));
   }
   els.forEach(e=>e.querySelector(".chip").classList.remove("now"));
-  if(prep.words.length>1) show(prep.words.length-2,false);
 }
 </script></body></html>"""
 
