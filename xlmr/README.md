@@ -43,3 +43,8 @@ Experiments include loss-weight adjustment, threshold tuning, prefix language-ID
 These files are snapshots of the experiment code and currently depend on the original project directory structure, validated dataset files, and preflight artifacts. They are not yet a standalone installation package.
 
 Training data, model checkpoints, and full prediction files are not included in this directory. Language labels are automatically generated silver references.
+
+
+## Final experimental results
+
+See [final/README.md](final/README.md) for the integrated report, standardized Performance JSON files, tables, plots and the final six CJK-English cases. Analysis scripts document local input requirements and are not a standalone training installation.
